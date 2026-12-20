@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>题材库 · A股动态看板</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand">📈 A股动态看板</div>
+  <nav class="nav">
+    <a href="index.html">大盘</a>
+    <a href="tck.html" class="on">题材库</a>
+    <a href="ztyy.html">涨停原因</a>
+    <a href="lhb.html">龙虎榜</a>
+  </nav>
+  <div class="hstat"><span id="clock" class="mono">--:--:--</span></div>
+</header>
+
+<main class="tck-main">
+  <section class="card tck-left">
+    <div class="card-h">题材库 <span class="hint" id="tck-cnt"></span></div>
+    <input id="tck-q" class="inp" placeholder="搜索题材…">
+    <div id="tck-list" class="tck-list"></div>
+  </section>
+  <section class="card tck-right">
+    <div id="tck-detail"><span class="hint">加载中…</span></div>
+  </section>
+</main>
+
+<script src="tck.js"></script>
+</body>
+</html>

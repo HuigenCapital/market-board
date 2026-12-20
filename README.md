@@ -1,0 +1,57 @@
+# A股动态看板
+
+零依赖静态看板（GitHub Pages）。行情为浏览器直连公开行情接口，新闻/兜底快照由 GitHub Actions 定时生成。
+**运行时不消耗任何 token**，数据接口均免费无 key。
+
+## 部署步骤（一次性）
+
+1. GitHub 新建 **public** 仓库，例如 `market-board`
+2. 把本目录全部文件上传到仓库根目录（保留 `.github/`、`data/`、`scripts/` 目录结构）
+3. 仓库 **Settings → Actions → General → Workflow permissions** → 选 **Read and write permissions** → Save
+4. 仓库 **Settings → Pages** → Source: **Deploy from a branch** → Branch: `main` / `/ (root)` → Save
+5. 等 1-2 分钟，访问 `https://<你的用户名>.github.io/market-board/`
+6. 打开页面 → 点右上 `🔔 开启通知` → 允许浏览器通知（建议 Chrome / Edge）
+
+Actions 会自动跑两个 workflow：
+- `update-data.yml`：北京时间 09:00-15:59 每 5 分钟（`slow.json` 涨停池/资金/异动 + `news.json` + `ztyy.json`），其余时段每30 分钟补新闻。
+- `update-daily.yml`：北京时间 16:30 与 19:30（`tck.json` 题材库 + `lhb.json` 龙虎榜快照）。
+
+## 页面模块
+
+| 模块 | 数据源 | 刷新 | 说明 |
+|---|---|---|---|
+| 大盘 6 指数 + 成交额 | 腾讯 qt.gtimg.cn（CORS `*`） | 3s | 上证/深成/创业板/科创50/中证500/北证50 |
+| 涨跌家数 | 东财 push2delay ulist（失败回退 `slow.json`） | 15s | 沪深全市场 |
+| 涨停/跌停/炸板/封板率 | 东财 push2ex 涨停池（Actions 生成） | 60s（slow.json） | 非交易日自动取最近交易日 |
+| 行业/概念主力资金双榜 | 东财 push2delay clist（po=1+po=0 合并，失败回退新浪/快照） | 30s | Top10 流入 / Top10 流出 |
+| 自选监控 | 腾讯 qt.gtimg.cn（与指数同一请求） | 3s | 点「编辑」填代码；涨跌超阈值弹窗 |
+| 盘中异动 | 东财 push2ex getAllStockChanges | 15s | 涨停/跌停/火箭发射/高台跳水/大笔买卖等 |
+| 新闻流 | 财联社电报（Actions 抓取 → `data/news.json`） | 60s | 保留 48h 内最多 300 条，红色圆点=重要 |
+| 题材库 `tck.html` | 复盘网聚合（Actions 日更 → `data/tck.json`） | 日更 | 256 个题材按涨停数排序；预载 Top60 题材个股+人气值+细分理由 |
+| 涨停原因 `ztyy.html` | 复盘网聚合（Actions 5 分钟 → `data/ztyy.json`） | 2-10min | 按板块分组，每只带连板/时间/封单/净额/换手/原因长文本，可搜索 |
+| 龙虎榜 `lhb.html` | 东财 datacenter（浏览器直连，CORS `*`）+ `data/lhb.json` 兜底 | 实时 | 全市场净买额排序、上榜原因、点击行展开买卖席位前 5 |
+
+## 通知规则
+
+- 浏览器弹窗依赖 **Notification API**：只在页面打开（含后台标签页）时能弹，页面关闭后不会推。
+- 默认弹：涨停、跌停、火箭发射、高台跳水、加速下跌；幅度阈值（默认 3%）在 ⚙ 设置里改。
+- 指数异动：上证/创业板 3 分钟变动 ≥0.6% 弹。
+- 板块异动：新进入资金流入前 6 且涨幅 ≥1.5% 弹。
+- 自选异动：|涨跌| ≥ 阈值（默认 7%）弹，每只每天一次。
+- 去重记录存 localStorage（`mb_seen`），刷新页面不会重复弹旧异动。
+
+## 本地调试
+
+```bash
+cd market-board
+python -m http.server 8000
+# 打开 http://localhost:8000/
+```
+
+`python scripts/build_data.py` 生成本地 `data/*.json`（纯标准库，无需 pip install）。
+
+## 数据源容错
+
+- 东财 `push2delay` 有间歇性 WAF（连续请求会断），前端失败时自动降级到 `data/slow.json`（显示"快照"）。
+- Actions 里东财失败会自动切换新浪备胎（行情 `hs_a` 分页 + `bkzj` 板块资金）。
+- 新浪接口无 CORS 头，只能由 Actions 侧抓取。

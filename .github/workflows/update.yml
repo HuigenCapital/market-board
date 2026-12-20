@@ -1,0 +1,40 @@
+name: update-data
+
+on:
+  schedule:
+    # 北京时间 09:00-15:59 每 5 分钟（UTC 1-7 点）
+    - cron: '*/5 1-7 * * 1-5'
+    # 其余时段每 30 分钟（补新闻）
+    - cron: '*/30 0,8-23 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-update
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: build data
+        run: python scripts/build_data.py
+      - name: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          if git diff --staged --quiet; then
+            echo "no change"
+          else
+            git commit -m "data: $(TZ=Asia/Shanghai date +%Y%m%d-%H%M)"
+            git pull --rebase --autostash || true
+            git push
+          fi

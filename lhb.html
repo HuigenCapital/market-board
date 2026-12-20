@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>龙虎榜 · A股动态看板</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand">📈 A股动态看板</div>
+  <nav class="nav">
+    <a href="index.html">大盘</a>
+    <a href="tck.html">题材库</a>
+    <a href="ztyy.html">涨停原因</a>
+    <a href="lhb.html" class="on">龙虎榜</a>
+  </nav>
+  <div class="hstat"><span id="clock" class="mono">--:--:--</span></div>
+</header>
+
+<main>
+  <section class="card">
+    <div class="card-h">龙虎榜 <span class="hint" id="lhb-date"></span><span class="hint" id="lhb-src"></span></div>
+    <div class="row" id="lhb-sorts">
+      <button class="tab on" data-sort="net">净买额</button>
+      <button class="tab" data-sort="netasc">净卖额</button>
+      <button class="tab" data-sort="pct">涨跌幅</button>
+      <button class="tab" data-sort="turn">换手率</button>
+      <button class="tab" data-sort="amt">成交额</button>
+      <input id="lhb-q" class="inp" placeholder="搜索名称/代码/营业部…">
+    </div>
+    <div class="hint" style="margin-top:6px">点击任意行查看买卖席位（前5）</div>
+  </section>
+  <div id="lhb-list"></div>
+</main>
+
+<script src="lhb.js"></script>
+</body>
+</html>

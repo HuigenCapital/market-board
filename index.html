@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A股动态看板</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand">📈 A股动态看板</div>
+  <nav class="nav">
+    <a href="index.html" class="on">大盘</a>
+    <a href="tck.html">题材库</a>
+    <a href="ztyy.html">涨停原因</a>
+    <a href="lhb.html">龙虎榜</a>
+  </nav>
+  <div class="hstat">
+    <span id="clock" class="mono">--:--:--</span>
+    <span id="mkt" class="badge">休市</span>
+  </div>
+  <div class="hbtns">
+    <button id="btn-bell" class="btn">🔔 开启通知</button>
+    <button id="btn-set" class="btn">⚙</button>
+  </div>
+</header>
+
+<main>
+  <section class="card">
+    <div class="card-h">大盘 <span class="hint" id="idx-src"></span></div>
+    <div id="idx-grid" class="idx-grid"></div>
+    <div class="breadth">
+      <div class="bbar"><span id="b-up" class="bu"></span><span id="b-flat" class="bf"></span><span id="b-dn" class="bd"></span></div>
+      <div class="btext">
+        <span class="up">涨 <b id="n-up">-</b></span>
+        <span class="flat">平 <b id="n-flat">-</b></span>
+        <span class="down">跌 <b id="n-dn">-</b></span>
+        <span class="sep">|</span>
+        涨停 <b id="n-zt">-</b> 跌停 <b id="n-dt">-</b> 炸板 <b id="n-zb">-</b> 封板率 <b id="n-fb">-</b>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-h">板块资金 <span class="hint" id="board-src"></span></div>
+    <div class="tabs">
+      <button data-tab="hy" class="tab on">行业</button>
+      <button data-tab="gn" class="tab">概念</button>
+    </div>
+    <div class="board-wrap">
+      <div class="bcol"><div class="bcol-h up">主力净流入 Top</div><div id="b-in" class="blist"></div></div>
+      <div class="bcol"><div class="bcol-h down">主力净流出 Top</div><div id="b-out" class="blist"></div></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-h">自选监控 <button id="btn-watch" class="mini">编辑</button></div>
+    <div id="watch-list" class="wlist"></div>
+  </section>
+
+  <div class="two">
+    <section class="card">
+      <div class="card-h">盘中异动 <span class="hint" id="chg-src"></span></div>
+      <div id="chg-list" class="feed"></div>
+    </section>
+    <section class="card">
+      <div class="card-h">新闻流 <span class="hint" id="news-src"></span></div>
+      <div id="news-list" class="feed"></div>
+    </section>
+  </div>
+</main>
+
+<div id="toasts"></div>
+
+<div id="settings" class="modal hidden">
+  <div class="modal-box">
+    <div class="modal-h"><span>通知设置</span><button id="btn-close">✕</button></div>
+    <label class="row"><input type="checkbox" id="set-on"> 开启浏览器通知弹窗</label>
+    <div class="row">异动类型：</div>
+    <div id="set-types" class="types"></div>
+    <div class="row">火箭发射/跳水触发最小幅度(%)：<input id="set-pct" type="number" min="1" max="20" step="0.5"></div>
+    <div class="row">自选涨跌提醒阈值(%)：<input id="set-wpct" type="number" min="1" max="20" step="0.5"></div>
+    <div class="hint" style="margin-top:8px">提示：浏览器通知需要页面保持打开（Chrome/Edge 中打开并授权）。页面关闭后不会弹窗。</div>
+    <button id="btn-save" class="btn primary">保存</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
