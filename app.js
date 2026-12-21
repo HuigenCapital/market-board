@@ -150,13 +150,13 @@ function paintBell() {
   const granted = Notification.permission === 'granted';
   const on = granted && CFG.notifyOn;
   if (on) {
-    b.textContent = '🔔 通知已开';
+    b.textContent = '🔔 已开 · 点此关闭';
     b.style.borderColor = '#2b6e46';
-    b.title = '点击关闭通知';
+    b.title = '点击即关闭通知';
   } else if (granted) {
-    b.textContent = '🔕 通知已关';
+    b.textContent = '🔕 已关 · 点此开启';
     b.style.borderColor = '';
-    b.title = '点击重新开启通知';
+    b.title = '点击即重新开启通知';
   } else {
     b.textContent = '🔔 开启通知';
     b.style.borderColor = '';
