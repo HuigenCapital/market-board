@@ -1,0 +1,38 @@
+name: update-calendar
+
+on:
+  schedule:
+    # 北京时间 07:00（每天）：刷新投资日历（当月 + 未来两个月）
+    - cron: '0 23 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: calendar-update
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: build calendar data
+        run: python scripts/build_calendar.py
+      - name: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/calendar.json
+          if git diff --staged --quiet; then
+            echo "no change"
+          else
+            git commit -m "calendar: $(TZ=Asia/Shanghai date +%Y%m%d-%H%M)"
+            git pull --rebase --autostash || true
+            git push
+          fi

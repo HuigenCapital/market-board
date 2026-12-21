@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>投资日历 · A股动态看板</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand">📈 A股动态看板</div>
+  <nav class="nav">
+    <a href="index.html">大盘</a>
+    <a href="tck.html">题材库</a>
+    <a href="ztyy.html">涨停原因</a>
+    <a href="lhb.html">龙虎榜</a>
+    <a href="calendar.html" class="on">投资日历</a>
+  </nav>
+  <div class="hstat"><span id="clock" class="mono">--:--:--</span></div>
+</header>
+
+<main class="cal-main">
+  <section class="card">
+    <div class="card-h">
+      <button id="cal-prev" class="cal-nav">‹</button>
+      <span id="cal-title" class="cal-title">----年--月</span>
+      <button id="cal-next" class="cal-nav">›</button>
+      <button id="cal-today" class="mini">今天</button>
+      <span class="hint" id="cal-updated"></span>
+    </div>
+    <div class="cal-filters" id="cal-filters"></div>
+  </section>
+
+  <div class="cal-wrap">
+    <section class="card">
+      <div class="cal-grid-h">
+        <div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div>六</div><div>日</div>
+      </div>
+      <div id="cal-grid" class="cal-grid"></div>
+      <div class="hint cal-legend" id="cal-legend"></div>
+    </section>
+    <section class="card cal-side">
+      <div class="card-h">当日事件 <span class="hint" id="cal-day"></span></div>
+      <div id="cal-detail" class="cal-detail"><span class="hint">点击日历中的日期查看当日事件</span></div>
+    </section>
+  </div>
+</main>
+
+<script src="calendar.js"></script>
+</body>
+</html>
