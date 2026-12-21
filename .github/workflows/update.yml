@@ -18,7 +18,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -33,8 +33,9 @@ jobs:
         run: |
           CN_H=$(TZ=Asia/Shanghai date +%H)
           N=1
-          # 08:00-23:59 连续自循环 25 轮（≈25 分钟，约 1 分钟一轮）；凌晨只跑 1 轮
-          if [ "$CN_H" -ge 8 ] && [ "$CN_H" -lt 24 ]; then N=25; fi
+          # 08:00-23:59：自循环 5.5 小时（≈330 轮 × 60s），不依赖 cron 触发是否到位
+          # 00:00-07:59：只跑 1 小时（60 轮）
+          if [ "$CN_H" -ge 8 ] && [ "$CN_H" -lt 24 ]; then N=330; else N=60; fi
           echo "cn_hour=$CN_H iters=$N"
           START=$(date +%s)
           for i in $(seq 1 "$N"); do
@@ -54,7 +55,7 @@ jobs:
               [ "$sl" -lt 5 ] && sl=5
               echo "sleep ${sl}s"
               sleep "$sl"
-              # 作业超过 40 分钟就提前收尾，避免被强杀
-              if [ $(( $(date +%s) - START )) -gt 2400 ]; then echo 'time budget reached'; break; fi
+              # 作业跑满 5 小时 20 分就提前收尾，给排队中的下一棒留时间
+              if [ $(( $(date +%s) - START )) -gt 19200 ]; then echo 'time budget reached'; break; fi
             fi
           done

@@ -320,7 +320,14 @@ function renderChg() {
 async function loadNews() {
   try {
     const d = await jget('data/news.json?_=' + Date.now());
-    if (d && d.items) { S.news = d.items; $('#news-src').textContent = (d.updated || '').slice(11, 16) || ''; }
+    if (d && d.items) {
+      S.news = d.items;
+      // 显示「最新一条电报的时间」，而不是文件写入时间（没新消息时文件不重写）
+      const t0 = (d.items[0] || {}).ts || 0;
+      const dd = new Date(t0 * 1000);
+      $('#news-src').textContent = t0 ? ('最新 ' + pad2(dd.getHours()) + ':' + pad2(dd.getMinutes())) : '';
+      $('#news-src').title = '数据文件更新于 ' + (d.updated || '');
+    }
   } catch (e) { }
   renderNews();
 }
