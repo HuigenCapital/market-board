@@ -24,6 +24,7 @@ OUT_FILE = os.path.join(DATA, 'alert.json')
 
 IDX = {'sh': 'sh000001', 'sz': 'sz399001', 'cy': 'sz399006', 'kc': 'sh000688', 'bj': 'bj899050'}
 IDX_CODE = sorted(set(IDX.values())) + ['sz399001']
+NEED_BARS = 32      # 至少 31 根前复权收盘（算 30 日累计偏离）
 KEEP_POOL_DAYS = 40
 
 
@@ -154,7 +155,7 @@ def fetch_serious():
 
 
 # ---------------- 日线缓存 ----------------
-def fetch_closes(code, n=13):
+def fetch_closes(code, n=40):
     try:
         u = 'https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=%s,day,,,%d,qfq' % (code, n)
         d = jget(u)
@@ -197,6 +198,31 @@ def batch_quote(codes):
             except Exception:
                 continue
     return out
+
+
+def cap_of(code, name):
+    """涨跌幅限制（%）：ST 5 / 北交所 30 / 科创创业板 20 / 主板 10"""
+    if 'ST' in (name or ''):
+        return 5
+    if code.startswith('bj'):
+        return 30
+    if code.startswith('sh688') or code.startswith('sz300') or code.startswith('sz301'):
+        return 20
+    return 10
+
+
+def cum_dev(cl, icl, days):
+    """最近 days 个交易日的日偏离值简单累加（不含明日）"""
+    n = min(len(cl), len(icl), days + 1)
+    s = 0.0
+    for i in range(1, n):
+        try:
+            a = cl[-1 - i] / cl[-2 - i] - 1
+            b = icl[-1 - i] / icl[-2 - i] - 1
+        except Exception:
+            break
+        s += (a - b) * 100
+    return s
 
 
 def main():
@@ -264,17 +290,18 @@ def main():
 
     # 指数日线（缓存）
     for ic in IDX_CODE:
-        if not pool['idx'].get(ic):
+        if len(pool['idx'].get(ic) or []) < NEED_BARS:
             try:
                 pool['idx'][ic] = fetch_closes(ic)
                 time.sleep(0.4)
             except Exception as e:
                 print('idx kline fail', ic, e)
 
-    # 个股日线（缓存，缺的补，单轮最多补 30 只）
+    # 个股日线（缓存，缺的补，单轮最多补 12 只）
     fetched = 0
     for c in pool_codes:
-        if pool['stocks'].get(c):
+        got = pool['stocks'].get(c)
+        if got and len(got.get('c') or []) >= NEED_BARS:
             continue
         if fetched >= 12:
             break
@@ -333,6 +360,34 @@ def main():
                         'days': len(ds), 'why': v.get('why') or '', 'px': q.get('px'), 'pct': q.get('pct')})
     monitor.sort(key=lambda x: x['last'], reverse=True)
 
+    # ---- 明日触发严重异动所需涨幅（10日累计100% / 30日累计200%）----
+    trigger = []
+    for c in pool_codes:
+        q = quotes.get(c)
+        st = pool['stocks'].get(c)
+        if not q or not q['px'] or not st:
+            continue
+        cl = st.get('c') or []
+        ic = bench_of(c)
+        icl = pool['idx'].get(ic) or []
+        if len(cl) < NEED_BARS or len(icl) < NEED_BARS:
+            continue
+        name = q['n'] or st.get('n') or meta.get(c, '')
+        c9 = cum_dev(cl, icl, 9)      # 明日回看 10 日 = 今日前 9 日 + 明日
+        c29 = cum_dev(cl, icl, 29)
+        need10 = round(100 - c9, 2)
+        need30 = round(200 - c29, 2)
+        need = min(need10, need30)
+        cap = cap_of(c, name)
+        trigger.append({
+            'c': c, 'n': name, 'px': q['px'], 'pct': q['pct'],
+            'c10': round(c9, 2), 'c30': round(c29, 2),
+            'need10': need10, 'need30': need30, 'need': need,
+            'tpx': round(q['px'] * (1 + need / 100), 2), 'cap': cap,
+            'ok': need <= cap,
+        })
+    trigger.sort(key=lambda x: x['need'])
+
     out = {
         'updated': stamp,
         'trade_date': today,
@@ -340,10 +395,11 @@ def main():
         'serious': {'date': lhb_date, 'items': serious},
         'monitor': monitor[:40],
         'dev': dev[:40],
+        'trigger': trigger[:40],
     }
     ch1 = save_if_changed(OUT_FILE, out)
     ch2 = save_if_changed(POOL_FILE, pool)
-    print('alert', 'serious', len(serious), 'monitor', len(monitor), 'dev', len(dev),
+    print('alert', 'serious', len(serious), 'monitor', len(monitor), 'dev', len(dev), 'trigger', len(trigger),
           'saved' if ch1 else 'unchanged', '| pool', 'saved' if ch2 else 'unchanged')
 
 

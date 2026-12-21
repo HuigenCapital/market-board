@@ -89,10 +89,31 @@ function renderMonitor(d) {
   }).join('');
 }
 
+function renderTrigger(d) {
+  const box = $('#al-trg');
+  if (!box) return;
+  const items = d.trigger || [];
+  $('#al-trg-src').textContent = items.length ? (items.length + ' 只') : '';
+  if (!items.length) { box.innerHTML = '<div class="hint">日线数据补齐中（40 根前复权收盘）…</div>'; return; }
+  box.innerHTML = items.map(r => {
+    const lv = r.ok ? ' lvl-hot' : ((r.need - r.cap) <= 10 ? ' lvl-warn' : '');
+    const pc = cls(num(r.pct));
+    return '<div class="al-row trg' + lv + '">' +
+      '<span class="al-name">' + (r.ok ? '🔥 ' : '') + esc(r.n) +
+      '<span class="al-code">' + esc(r.c) + ' · ' + num(r.px).toFixed(2) + '</span></span>' +
+      '<span class="al-pct ' + pc + '">' + (num(r.pct) > 0 ? '+' : '') + num(r.pct).toFixed(2) + '%</span>' +
+      '<span class="al-need">+' + num(r.need).toFixed(1) + '%</span>' +
+      '<span class="al-tpx">' + num(r.tpx).toFixed(2) + '</span>' +
+      '<span class="al-why">10日 ' + num(r.c10).toFixed(1) + '%（空间 ' + num(r.need10).toFixed(0) + '%） · 30日 ' +
+      num(r.c30).toFixed(1) + '%（空间 ' + num(r.need30).toFixed(0) + '%） · 涨停 ' + num(r.cap) + '%</span>' +
+      '</div>';
+  }).join('');
+}
+
 async function load() {
   try {
     const d = await jget('data/alert.json?_=' + Date.now());
-    renderSerious(d); renderDev(d); renderMonitor(d);
+    renderSerious(d); renderTrigger(d); renderDev(d); renderMonitor(d);
   } catch (e) { }
 }
 

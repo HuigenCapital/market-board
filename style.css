@@ -259,7 +259,11 @@ main{padding:10px;display:grid;gap:10px;max-width:1280px;margin:0 auto}
 .al-dev{flex:0 0 76px;text-align:right;font-variant-numeric:tabular-nums}
 .al-why{flex:1;color:#9aa4b2;font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .al-amt{flex:0 0 76px;text-align:right;color:#9aa4b2;font-variant-numeric:tabular-nums;font-size:11.5px}
-@media(max-width:620px){ .al-why{display:none} .al-name,.al-c-name{flex:1} }
+.al-need{flex:0 0 86px;text-align:right;font-variant-numeric:tabular-nums;font-weight:600;color:#f0c674}
+.al-tpx{flex:0 0 68px;text-align:right;font-variant-numeric:tabular-nums;color:#cbd5e1}
+.al-c-need{flex:0 0 86px;text-align:right}.al-c-tpx{flex:0 0 68px;text-align:right}
+@media(max-width:620px){ .al-why{display:none} .al-name,.al-c-name{flex:1}
+  .al-row.trg{flex-wrap:wrap} .al-row.trg .al-why{display:block;flex:1 0 100%;white-space:normal;font-size:11px;color:#6b7280} }
 
 /* ---- 龙虎榜 多上榜原因合并 ---- */
 .lhb-mtag{font-size:11px;color:#7cc4ff;margin-left:6px}

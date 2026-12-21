@@ -29,6 +29,19 @@
   </section>
 
   <section class="card">
+    <div class="card-h">明日触发严重异动 <span class="hint" id="al-trg-src"></span></div>
+    <div class="al-head">
+      <span class="al-c-name">名称 / 现价</span>
+      <span class="al-c-pct">今日</span>
+      <span class="al-c-need">需涨</span>
+      <span class="al-c-tpx">触发价</span>
+      <span class="al-why">偏离值空间（10日 100% / 30日 200%）</span>
+    </div>
+    <div id="al-trg" class="al-list"></div>
+    <div class="hint" style="margin-top:6px">偏离值＝个股涨幅−对应指数涨幅，取最近 9/29 个交易日逐日累加（明日回看 10/30 日）；假设明日指数平盘。🔥=明日涨停也能触发</div>
+  </section>
+
+  <section class="card">
     <div class="card-h">热门股偏离值 <span class="hint" id="al-dev-src"></span></div>
     <div class="al-head">
       <span class="al-c-name">名称</span>
