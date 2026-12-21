@@ -15,7 +15,7 @@
 6. 打开页面 → 点右上 `🔔 开启通知` → 允许浏览器通知（建议 Chrome / Edge）
 
 Actions 会自动跑三个 workflow：
-- `update.yml`：北京时间 08:00-23:59 约 **1 分钟**一档（cron 只是“接力棒”，作业内部自循环 ≈5.5 小时、每轮 60s，不依赖 cron 是否漏触发），凌晨（00:00-07:59）作业自循环 1 小时；内容无实质变化时不写盘（不产生空提交）。产出 `slow.json` 涨停池/资金/异动 + `news.json` + `ztyy.json`。
+- `update.yml`：北京时间 08:00-23:59 约 **1 分钟**一档（cron 只是“接力棒”，作业内部自循环 ≈5.5 小时、每轮 60s，不依赖 cron 是否漏触发），凌晨（00:00-07:59）作业自循环 1 小时；内容无实质变化时不写盘（不产生空提交）。产出 `slow.json` 涨停池/资金/异动 + `news.json` + `ztyy.json` + `alert.json`（异动提醒，由 `scripts/build_alert.py` 顺带跑）。
 - `update-daily.yml`：北京时间 16:30 与 19:30（`tck.json` 题材库 + `lhb.json` 龙虎榜快照）。
 - `update-calendar.yml`：北京时间每天 07:00（`calendar.json` 投资日历，覆盖当月 + 未来两个月）。
 - `update-review.yml`：北京时间 15:45 与 16:15（`review_YYYYMMDD.json` 收盘复盘，需 `pip install cnlunar`）。

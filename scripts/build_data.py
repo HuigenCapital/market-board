@@ -490,6 +490,13 @@ def main():
     except Exception as e:
         print('ztyy fail', e)
 
+    # ---- 异动提醒（严重异动/偏离值/监管期观察）----
+    try:
+        import build_alert
+        build_alert.main()
+    except Exception as e:
+        print('alert fail', e)
+
 
 if __name__ == '__main__':
     main()

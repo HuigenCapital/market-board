@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>异动提醒 · 金融动态看板</title>
+<link rel="stylesheet" href="style.css?v=202612211939">
+</head>
+<body>
+<header>
+  <div class="brand">📈 金融动态看板</div>
+  <nav class="nav">
+    <a href="index.html">大盘</a>
+    <a href="tck.html">题材库</a>
+    <a href="ztyy.html">涨停原因</a>
+    <a href="lhb.html">龙虎榜</a>
+    <a href="alert.html" class="on">异动提醒</a>
+    <a href="calendar.html">投资日历</a>
+    <a href="review.html">收盘复盘</a>
+  </nav>
+  <div class="hstat"><span id="clock" class="mono">--:--:--</span></div>
+</header>
+
+<main>
+  <section class="card">
+    <div class="card-h">严重异动 <span class="hint" id="al-src"></span></div>
+    <div id="al-serious" class="al-list"></div>
+    <div class="hint" style="margin-top:6px">口径=交易所龙虎榜「严重异常波动」上榜原因（盘后披露）</div>
+  </section>
+
+  <section class="card">
+    <div class="card-h">热门股偏离值 <span class="hint" id="al-dev-src"></span></div>
+    <div class="al-head">
+      <span class="al-c-name">名称</span>
+      <span class="al-c-pct">今日</span>
+      <span class="al-c-dev">3日偏离</span>
+      <span class="al-c-dev">10日偏离</span>
+    </div>
+    <div id="al-dev" class="al-list"></div>
+    <div class="hint" style="margin-top:6px">偏离值＝个股区间涨幅−对应指数同期涨幅（前复权）；🔴3日≥20%／🟠3日≥30%或10日≥70%／🔥10日≥100% 仅为常见参考线，以交易所公告为准</div>
+  </section>
+
+  <section class="card">
+    <div class="card-h">重点监控观察池 <span class="hint" id="al-mon-src"></span></div>
+    <div id="al-monitor" class="al-list"></div>
+    <div class="hint" style="margin-top:6px">交易所未开放名单接口 → 此处按近 40 日「严重异常波动」记录推算监管观察期（同股反复上榜计数）</div>
+  </section>
+</main>
+
+<script src="alert.js?v=202612211939"></script>
+</body>
+</html>
