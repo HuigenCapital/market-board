@@ -211,18 +211,34 @@ def cap_of(code, name):
     return 10
 
 
-def cum_dev(cl, icl, days):
-    """最近 days 个交易日的日偏离值简单累加（不含明日）"""
-    n = min(len(cl), len(icl), days + 1)
-    s = 0.0
-    for i in range(1, n):
-        try:
-            a = cl[-1 - i] / cl[-2 - i] - 1
-            b = icl[-1 - i] / icl[-2 - i] - 1
-        except Exception:
-            break
-        s += (a - b) * 100
-    return s
+def window_dev(cl, icl, n):
+    """窗口内最大涨幅偏离（复利）：起点取近 n 个交易日中收盘最低那天（对齐开盘啦口径）
+
+    返回 (已累偏离%, base 价, 指数起点到今天的涨幅, 距低点交易日数)
+    """
+    n = min(n, len(cl), len(icl))
+    if n < 3:
+        return None
+    w = cl[-n:]
+    iw = icl[-n:]
+    j = min(range(n), key=lambda k: w[k])
+    base = w[j]
+    ib = iw[j]
+    if not base or not ib or not cl[-1]:
+        return None
+    idxret = iw[-1] / ib - 1
+    dev = (cl[-1] / base - 1 - idxret) * 100
+    return dev, base, idxret, n - 1 - j
+
+
+def need_pct(cl, icl, n, thr):
+    """明日需涨多少（%）才能让 n 日偏离值累计达到 thr（→ 严重异动）"""
+    r = window_dev(cl, icl, n)
+    if not r:
+        return None, None
+    dev, base, idxret, _ = r
+    need = ((base / cl[-1]) * (1 + thr / 100.0 + idxret) - 1) * 100
+    return round(need, 2), round(dev, 2)
 
 
 def main():
@@ -373,15 +389,15 @@ def main():
         if len(cl) < NEED_BARS or len(icl) < NEED_BARS:
             continue
         name = q['n'] or st.get('n') or meta.get(c, '')
-        c9 = cum_dev(cl, icl, 9)      # 明日回看 10 日 = 今日前 9 日 + 明日
-        c29 = cum_dev(cl, icl, 29)
-        need10 = round(100 - c9, 2)
-        need30 = round(200 - c29, 2)
+        need10, c10 = need_pct(cl, icl, 10, 100)
+        need30, c30 = need_pct(cl, icl, 30, 200)
+        if need10 is None or need30 is None:
+            continue
         need = min(need10, need30)
         cap = cap_of(c, name)
         trigger.append({
             'c': c, 'n': name, 'px': q['px'], 'pct': q['pct'],
-            'c10': round(c9, 2), 'c30': round(c29, 2),
+            'c10': c10, 'c30': c30,
             'need10': need10, 'need30': need30, 'need': need,
             'tpx': round(q['px'] * (1 + need / 100), 2), 'cap': cap,
             'ok': need <= cap,
