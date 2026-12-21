@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>A股动态看板</title>
-<link rel="stylesheet" href="style.css?v=202612211909">
+<link rel="stylesheet" href="style.css?v=202612211931">
 </head>
 <body>
 <header>
@@ -41,6 +41,12 @@
         涨停 <b id="n-zt">-</b> 跌停 <b id="n-dt">-</b> 炸板 <b id="n-zb">-</b> 封板率 <b id="n-fb">-</b>
       </div>
     </div>
+    <div class="volrow">
+      <span class="vk">量能</span>
+      <span>两市 <b id="v-today">-</b></span>
+      <span>较昨日 <b id="v-diff">-</b> <span class="hint" id="v-yday"></span></span>
+      <span id="v-estwrap">预计全天 <b id="v-est">-</b></span>
+    </div>
   </section>
 
   <section class="card">
@@ -60,10 +66,14 @@
     <div id="watch-list" class="wlist"></div>
   </section>
 
-  <div class="two">
+  <div class="three">
     <section class="card">
       <div class="card-h">盘中异动 <span class="hint" id="chg-src"></span></div>
       <div id="chg-list" class="feed"></div>
+    </section>
+    <section class="card">
+      <div class="card-h">板块异动 <span class="hint" id="bchg-src"></span></div>
+      <div id="bchg-list" class="feed"></div>
     </section>
     <section class="card">
       <div class="card-h">新闻流 <span class="hint" id="news-src"></span></div>
@@ -88,6 +98,6 @@
   </div>
 </div>
 
-<script src="app.js?v=202612211909"></script>
+<script src="app.js?v=202612211931"></script>
 </body>
 </html>

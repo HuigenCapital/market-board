@@ -33,6 +33,8 @@ const S = {
   idx: {}, breadth: null, zt: null,
   boards: { hy: null, gn: null }, tab: 'hy',
   chg: [], news: [], slow: null,
+  vol: null,
+  bchg: [], bpct: { hy: {}, gn: {} }, bts: { hy: 0, gn: 0 },
   seen: new Set(JSON.parse(localStorage.getItem('mb_seen') || '[]')),
   hist: {}, boardPrev: {}, watchNotified: {}
 };
@@ -169,8 +171,55 @@ async function loadIdx() {
   const codes = TX_IDX.map(x => x[0]).concat(watchCodes());
   const d = await txGet(codes);
   S.idx = d;
-  renderIdx(); renderWatch(); checkIdxMove(); checkWatch();
+  renderIdx(); renderVol(); renderWatch(); checkIdxMove(); checkWatch();
 }
+/* 已交易分钟数（0-240） */
+function elapsedMin() {
+  const d = new Date(); const w = d.getDay();
+  if (w === 0 || w === 6) return 240;
+  const m = d.getHours() * 60 + d.getMinutes();
+  if (m < 570) return 0;
+  if (m <= 690) return m - 570;
+  if (m < 780) return 120;
+  if (m <= 900) return 120 + (m - 780);
+  return 240;
+}
+function fmtDate(d) { return d.length === 8 ? (+d.slice(4, 6)) + '-' + (+d.slice(6, 8)) : d; }
+function renderVol() {
+  const v = S.vol;
+  const elT = $('#v-today'), elD = $('#v-diff'), elY = $('#v-yday'), elE = $('#v-est'), elW = $('#v-estwrap');
+  if (!elT) return;
+  if (!v || !v.amt) { elT.textContent = '-'; elD.textContent = '-'; elE.textContent = '-'; return; }
+  const t = num(v.amt);
+  elT.textContent = Math.round(t).toLocaleString() + '亿';
+  elT.title = '行情日 ' + fmtDate(String(v.d || ''));
+  // 昨日 = hist 里比 d 早的最近一天
+  const hist = v.hist || {};
+  const keys = Object.keys(hist).filter(k => String(k) < String(v.d)).sort();
+  const y = keys.length ? num(hist[keys[keys.length - 1]]) : 0;
+  if (y > 0) {
+    const dv = t - y, dp = y ? dv / y * 100 : 0;
+    elD.textContent = (dv > 0 ? '+' : '') + Math.round(dv).toLocaleString() + '亿 (' + (dp > 0 ? '+' : '') + dp.toFixed(1) + '%)';
+    elD.className = dv > 0 ? 'up' : (dv < 0 ? 'down' : 'flat');
+    elY.textContent = '昨 ' + Math.round(y).toLocaleString() + '亿（' + fmtDate(keys[keys.length - 1]) + '）';
+  } else {
+    elD.textContent = '-'; elD.className = ''; elY.textContent = '';
+  }
+  const d = new Date();
+  const today = d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate());
+  const em = elapsedMin();
+  if (String(v.d) !== today || em >= 240) {
+    elW.firstChild.textContent = '全天 ';
+    elE.textContent = Math.round(t).toLocaleString() + '亿';
+  } else if (em >= 5) {
+    elW.firstChild.textContent = '预计全天 ';
+    elE.textContent = '≈' + Math.round(t * 240 / em).toLocaleString() + '亿';
+  } else {
+    elW.firstChild.textContent = '预计全天 ';
+    elE.textContent = '开盘后测算';
+  }
+}
+/* 昨日成交额已改由 slow.json 的 turnover.hist 提供（见 renderVol） */
 function renderIdx() {
   const el = $('#idx-grid');
   let html = '';
@@ -253,12 +302,65 @@ async function loadBoards() {
       const sorted = Object.values(map).sort((x, y) => y.net - x.net);
       S.boards[key] = { in: sorted.slice(0, 10), out: sorted.slice(-10).reverse(), live: true };
       checkBoardMove(key, sorted);
+      detectBoardChg(key, sorted);
     } catch (e) {
       const fb = S.slow && S.slow.boards && S.slow.boards[key];
       if (fb) S.boards[key] = { in: fb.in, out: fb.out, live: false };
     }
   }
   renderBoards();
+}
+/* ---- 板块异动（自算：每次快照对比涨速） ---- */
+function pushBchg(x, kind, delta, key) {
+  const now = Date.now();
+  const k = key + x.n;
+  const dup = S.bchg.find(e => e.k === k && now - e.ts < 180000);
+  if (dup) {
+    dup.ts = now; dup.pct = x.pct; dup.net = x.net; dup.kind = kind; dup.delta = delta;
+    S.bchg.sort((a, b) => b.ts - a.ts); renderBchg(); return;
+  }
+  S.bchg.unshift({ ts: now, k: k, n: x.n, kind: kind, pct: x.pct, net: x.net, delta: delta, tab: key });
+  if (S.bchg.length > 60) S.bchg.length = 60;
+  renderBchg();
+}
+function detectBoardChg(key, sorted) {
+  const now = Date.now();
+  const prev = S.bpct[key] || {};
+  const last = S.bts[key] || 0;
+  const cur = {};
+  sorted.forEach(x => { cur[x.n] = x.pct; });
+  if (!last) {
+    // 首次快照：先把当前最强/最弱记下来当种子，页面一打开就有内容
+    sorted.slice(0, 4).forEach(x => pushBchg(x, '走强', 0, key));
+    sorted.slice(-3).forEach(x => { if (x.pct < 0) pushBchg(x, '走弱', 0, key); });
+  } else {
+    const dt = Math.max(15000, now - last);
+    sorted.forEach(x => {
+      const p0 = prev[x.n]; if (p0 == null) return;
+      const dv = x.pct - p0;
+      const spd = dv / (dt / 60000);              // 折算成 %/分钟
+      if (spd >= 0.6) pushBchg(x, '急拉', dv, key);
+      else if (spd <= -0.6) pushBchg(x, '跳水', dv, key);
+    });
+  }
+  S.bpct[key] = cur; S.bts[key] = now;
+}
+function renderBchg() {
+  const el = $('#bchg-list'); if (!el) return;
+  const src = $('#bchg-src');
+  if (src) src.textContent = (S.boards.hy && S.boards.hy.live) ? '实时' : '快照';
+  if (!S.bchg.length) { el.innerHTML = '<span class="hint">每 30 秒对比板块快照，自动标记急拉/跳水…</span>'; return; }
+  el.innerHTML = S.bchg.slice(0, 50).map(e => {
+    const d = new Date(e.ts);
+    const hm = pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+    const buy = e.kind === '急拉' || e.kind === '走强';
+    const cls = e.pct > 0 ? 'up' : (e.pct < 0 ? 'down' : 'flat');
+    return '<div class="fitem"><span class="ft">' + hm + '</span>' +
+      '<span class="fn">' + esc(e.n) + '</span>' +
+      '<span class="fl ' + (buy ? 'buy' : 'sell') + '">' + e.kind + '</span>' +
+      '<span class="fv ' + (e.net >= 0 ? 'pos' : 'neg') + '">' + (e.net > 0 ? '+' : '') + fmtYi(e.net) + '</span>' +
+      '<span class="fp ' + cls + '">' + (e.pct > 0 ? '+' : '') + e.pct.toFixed(2) + '%</span></div>';
+  }).join('');
 }
 function checkBoardMove(key, sorted) {
   const now = Date.now();
@@ -288,6 +390,7 @@ function renderBoards() {
     $('#b-in').innerHTML = build(b.in);
     $('#b-out').innerHTML = build(b.out);
   }
+  renderBchg();
 }
 
 /* ---------------- 盘中异动 ---------------- */
@@ -409,7 +512,8 @@ async function loadSlow() {
     if (!S.boards.hy && d.boards && d.boards.hy) S.boards.hy = Object.assign({ live: false }, d.boards.hy);
     if (!S.boards.gn && d.boards && d.boards.gn) S.boards.gn = Object.assign({ live: false }, d.boards.gn);
     if (!S.chg.length && d.chg) S.chg = d.chg;
-    renderBreadth(); renderBoards(); renderChg();
+    if (d.turnover) S.vol = d.turnover;
+    renderBreadth(); renderBoards(); renderChg(); renderVol();
   } catch (e) { }
 }
 
@@ -470,7 +574,7 @@ function tickClock() {
     b.classList.add('on'); S.tab = b.getAttribute('data-tab'); renderBoards();
   }));
 
-  loadSlow(); loadNews();
+  loadSlow(); loadNews(); renderVol(); renderBchg();
   loop('idx', 3000, loadIdx);
   loop('breadth', 15000, loadBreadth);
   loop('boards', 30000, loadBoards);

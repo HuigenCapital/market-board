@@ -37,6 +37,11 @@ main{padding:10px;display:grid;gap:10px;max-width:1280px;margin:0 auto}
 
 .up{color:#ff5c5c}.down{color:#22c55e}.flat{color:#9aa4b2}
 
+/* 量能行 */
+.volrow{margin-top:8px;padding-top:8px;border-top:1px dashed #1c2232;font-size:12px;color:#9aa4b2;font-variant-numeric:tabular-nums;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
+.volrow .vk{color:#6b7280;font-size:11px;background:#1a1f2e;border-radius:3px;padding:1px 6px}
+.volrow b{color:#e5e7eb;font-weight:600}
+
 .tabs{display:flex;gap:6px;margin-bottom:8px}
 .tab{background:#1a1f2e;border:1px solid #232838;color:#9aa4b2;border-radius:6px;padding:3px 12px;font-size:12px;cursor:pointer}
 .tab.on{background:#1e3a5f;border-color:#2b4f7f;color:#cfe3ff}
@@ -58,6 +63,9 @@ main{padding:10px;display:grid;gap:10px;max-width:1280px;margin:0 auto}
 
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media(max-width:900px){.two{grid-template-columns:1fr}}
+.three{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:900px){.three{grid-template-columns:270px 290px 1fr}}
+@media(min-width:1180px){.three{grid-template-columns:300px 320px 1fr}}
 .feed{max-height:420px;overflow-y:auto;display:flex;flex-direction:column}
 .fitem{display:flex;gap:8px;padding:4px 0;font-size:12px;border-bottom:1px dashed #1c2232;line-height:1.45}
 .fitem .ft{color:#6b7280;font-variant-numeric:tabular-nums;flex:0 0 auto;font-size:11px;padding-top:1px}
@@ -66,6 +74,8 @@ main{padding:10px;display:grid;gap:10px;max-width:1280px;margin:0 auto}
 .fitem .fl.buy{background:#3b1d1d;color:#ff8a8a}
 .fitem .fl.sell{background:#14331f;color:#7ee787}
 .fitem .fp{font-variant-numeric:tabular-nums;margin-left:auto;flex:0 0 auto}
+.fitem .fv{font-variant-numeric:tabular-nums;flex:0 0 auto;font-size:11px;color:#9aa4b2}
+.fitem .fv.pos{color:#ff8a8a}.fitem .fv.neg{color:#7ee787}
 .fitem .ftx{flex:1;color:#b6c0cf;overflow:hidden}
 .nitem{display:flex;gap:8px;padding:4px 0;font-size:12px;border-bottom:1px dashed #1c2232;line-height:1.45}
 .nitem .nt{color:#6b7280;font-size:11px;flex:0 0 auto;padding-top:1px}

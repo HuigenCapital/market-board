@@ -8,7 +8,9 @@
 1. GitHub 新建 **public** 仓库，例如 `market-board`
 2. 把本目录全部文件上传到仓库根目录（保留 `.github/`、`data/`、`scripts/` 目录结构）
 3. 仓库 **Settings → Actions → General → Workflow permissions** → 选 **Read and write permissions** → Save
-4. 仓库 **Settings → Pages** → Source: **Deploy from a branch** → Branch: `main` / `/ (root)` → Save
+4. 仓库 **Settings → Pages** → Source 选 **GitHub Actions**（不要选 Deploy from a branch）→ 由 `.github/workflows/pages.yml` 部署
+   - 自定义 pages.yml 的意义：legacy 的 pages-build-deployment 碰到相邻提交会互相 cancel（数据 1 分钟一提交时几乎排不上，站点内容会滞后几分钟）；改用 concurrency 排队后串行部署，稳定 ≤ 1-2 分钟
+   - 注意：**用 GITHUB_TOKEN 推的 commit 不会自动触发其它 workflow**（只有 workflow_dispatch / repository_dispatch 例外），所以各数据 workflow 在 push 成功后都会 dispatch 一次 `pages.yml`（见 `PAGES_WF_ID` 环境变量，若重建了 pages.yml 要改成新 id）
 5. 等 1-2 分钟，访问 `https://<你的用户名>.github.io/market-board/`
 6. 打开页面 → 点右上 `🔔 开启通知` → 允许浏览器通知（建议 Chrome / Edge）
 

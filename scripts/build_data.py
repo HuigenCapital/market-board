@@ -311,6 +311,48 @@ def jsons_in(html):
     return out
 
 
+# ---------------- 两市成交额 ----------------
+def fetch_turnover():
+    """腾讯指数快照：沪市=上证指数 amt，深市=深证成指 amt（=深证综指口径），单位万元→亿
+    用 f[30] 里的行情时间当交易日 key（盘前未开盘时拿到的还是上一交易日的数据）"""
+    raw = get('https://qt.gtimg.cn/q=sh000001,sz399001').decode('gbk', 'ignore')
+    amt = 0.0
+    d = ''
+    for seg in raw.split(';'):
+        if '~' not in seg:
+            continue
+        f = seg.split('"')[1].split('~')
+        if len(f) < 38:
+            continue
+        amt += float(f[37] or 0) / 1e4
+        if not d:
+            d = (f[30] or '')[:8]
+    if amt <= 0:
+        raise RuntimeError('turnover empty')
+    return d, round(amt, 1)
+
+
+def fetch_turnover_hist():
+    """腾讯分时接口返最近 5 个交易日：末行累积成交额 = 当日全天成交额（元）
+    用来把 hist 补齐（首次上车也能拿到昨天/前天的对比基数）"""
+    tot = {}
+    for code in ('sh000001', 'sz399001'):
+        d = jget('https://web.ifzq.gtimg.cn/appstock/app/day/query?code=' + code)
+        days = (((d.get('data') or {}).get(code) or {}).get('data') or [])
+        for day in days:
+            rows = day.get('data') or []
+            if not rows:
+                continue
+            try:
+                amt = float(rows[-1].split()[-1]) / 1e8
+            except Exception:
+                continue
+            ds = str(day.get('date') or '')
+            if ds and amt > 0:
+                tot[ds] = round(tot.get(ds, 0) + amt, 1)
+    return tot
+
+
 def fetch_ztyy():
     html = get('https://gp.domekj.top/ztyy.php', {'Referer': 'https://gp.domekj.top/'}, timeout=30).decode('utf-8', 'replace')
     pd = jsons_in(html).get('plateData') or {}
@@ -391,6 +433,27 @@ def main():
             slow[k] = prev_slow[k]
     if not slow.get('trade_date'):
         slow['trade_date'] = prev_slow.get('trade_date')
+
+    # ---- 两市成交额 + 历史（前端算「较昨日」用）----
+    try:
+        pkv = (prev_slow.get('turnover') or {})
+        hist = dict(pkv.get('hist') or {})
+        try:
+            for k2, v2 in fetch_turnover_hist().items():
+                hist[k2] = v2
+        except Exception as e:
+            print('turnover hist fail', e)
+        td, amt = fetch_turnover()
+        if td:
+            hist[td] = amt
+        slow['turnover'] = {'d': td, 'amt': amt,
+                            'hist': dict(sorted(hist.items())[-40:])}
+        print('turnover', td, amt, 'hist', len(slow['turnover']['hist']),
+              'prev', list(slow['turnover']['hist'].items())[-2:])
+    except Exception as e:
+        print('turnover fail', e)
+        if prev_slow.get('turnover'):
+            slow['turnover'] = prev_slow['turnover']
     print('slow saved' if save_smart('slow.json', slow) else 'slow unchanged')
 
     # ---- news ----
