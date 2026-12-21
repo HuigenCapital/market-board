@@ -110,8 +110,11 @@ def swings(series, w=2):
     return hi, lo
 
 
-def analyze(code, name):
+def analyze(code, name, ds=None):
     s = kline(code)
+    if ds:
+        lim = ds[:4] + '-' + ds[4:6] + '-' + ds[6:8]
+        s = [x for x in s if x['d'] <= lim]
     if len(s) < 60:
         return {'n': name, 'c': code, 'err': '数据不足'}
     closes = [x['c'] for x in s]
@@ -241,9 +244,10 @@ def find_front_month(prefix, ds):
         if m > 12:
             m = 1
             y += 1
+    lim = ds[:4] + '-' + ds[4:6] + '-' + ds[6:8]
     for code in cands:
         q = fut_quote('CFF_' + code)
-        if q and q['px'] and (ds[:4] + '-' + ds[4:6] + '-' + ds[6:8])[:7] in (q.get('date') or '')[:7]:
+        if q and q['px'] and (q.get('date') or '')[:10] == lim:
             # 交割日 = 合约月第三个周五
             yy = 2000 + int(code[-4:-2])
             mm = int(code[-2:])
@@ -415,36 +419,50 @@ def main(target=None):
     print('trade_date', ds)
 
     rev = {'date': ds, 'updated': stamp}
+    today_s = datetime.datetime.now(CN_NOW).strftime('%Y%m%d')
+    is_today = (ds == today_s)
+    intraday = is_today and datetime.datetime.now(CN_NOW).hour < 15
+    rev['is_today'] = is_today
+    rev['intraday'] = bool(intraday)
 
-    # 指数快照
+    # 指数快照（像素优先：日K 截到目标日，避免历史日期被当成当日）
+    q = {}
     try:
         q = tx_quotes(['sh000001', 'sz399001', 'sz399006', 'sh000688', 'sh000905', 'sh000852'])
-        rev['indices'] = [
-            {'c': 'sh000001', 'n': '上证', 'px': q['sh000001']['px'], 'pct': q['sh000001']['pct'], 'amt': round(q['sh000001']['amt'] / 1e4, 0)},
-            {'c': 'sz399001', 'n': '深成', 'px': q['sz399001']['px'], 'pct': q['sz399001']['pct'], 'amt': round(q['sz399001']['amt'] / 1e4, 0)},
-            {'c': 'sz399006', 'n': '创业板', 'px': q['sz399006']['px'], 'pct': q['sz399006']['pct'], 'amt': round(q['sz399006']['amt'] / 1e4, 0)},
-            {'c': 'sh000688', 'n': '科创50', 'px': q['sh000688']['px'], 'pct': q['sh000688']['pct'], 'amt': round(q['sh000688']['amt'] / 1e4, 0)},
-            {'c': 'sh000905', 'n': '中证500', 'px': q['sh000905']['px'], 'pct': q['sh000905']['pct'], 'amt': round(q['sh000905']['amt'] / 1e4, 0)},
-        ]
     except Exception as e:
         print('idx quote fail', e)
-        q = {}
-        rev['indices'] = []
-
-    # 涨跌家数
-    br = None
-    try:
-        br = bd.fetch_breadth()
-    except Exception as e:
-        print('breadth em fail', e)
+    idx_out = []
+    lim = ds[:4] + '-' + ds[4:6] + '-' + ds[6:8]
+    for code, nm in (('sh000001', '上证'), ('sz399001', '深成'), ('sz399006', '创业板'), ('sh000688', '科创50'), ('sh000905', '中证500')):
         try:
-            br = bd.fetch_breadth_sina()
-        except Exception as e2:
-            print('breadth sina fail', e2)
+            s = [x for x in kline(code, 30) if x['d'] <= lim]
+            if len(s) < 2:
+                continue
+            px, pct = s[-1]['c'], (s[-1]['c'] / s[-2]['c'] - 1) * 100
+            it = {'c': code, 'n': nm, 'px': round(px, 2), 'pct': round(pct, 2)}
+            if is_today and code in q:
+                it['amt'] = round(q[code]['amt'] / 1e4, 0)
+            idx_out.append(it)
+        except Exception as e:
+            print('idx fail', nm, e)
+    rev['indices'] = idx_out
+
+    # 涨跌家数（只有当日可取；历史复盘置空）
+    br = None
+    if is_today:
+        try:
+            br = bd.fetch_breadth()
+        except Exception as e:
+            print('breadth em fail', e)
+            try:
+                br = bd.fetch_breadth_sina()
+            except Exception as e2:
+                print('breadth sina fail', e2)
     rev['breadth'] = br
 
     # 涨停/跌停/炸板/连板梯队
     zt = None
+    cp, zb, dt = 0, 0, 0
     try:
         tc, pool = bd.fetch_pool('TopicZTPool', ds)
         zb, _ = bd.fetch_pool('TopicZBPool', ds)
@@ -468,7 +486,7 @@ def main(target=None):
     tech = {}
     for code, nm in (('sh000001', '上证指数'), ('sh000905', '中证500')):
         try:
-            tech[code] = analyze(code, nm)
+            tech[code] = analyze(code, nm, ds)
             print('tech', nm, 'ok')
         except Exception as e:
             print('tech fail', nm, e)
@@ -476,16 +494,29 @@ def main(target=None):
 
     # 基差
     try:
-        rev['basis'] = build_basis(ds, q)
+        spot_px = {}
+        for sc in ('sh000852', 'sh000905'):
+            try:
+                sv = [x for x in kline(sc, 30) if x['d'] <= lim]
+                if sv:
+                    spot_px[sc] = {'px': sv[-1]['c']}
+            except Exception:
+                pass
+            if sc not in spot_px and is_today and sc in q:
+                spot_px[sc] = {'px': q[sc]['px']}
+        rev['basis'] = build_basis(ds, spot_px)
     except Exception as e:
         print('basis fail', e)
         rev['basis'] = {}
 
-    # 跨资产
-    try:
-        rev['cross'] = build_cross()
-    except Exception as e:
-        print('cross fail', e)
+    # 跨资产（实时报价，仅当日保留）
+    if is_today:
+        try:
+            rev['cross'] = build_cross()
+        except Exception as e:
+            print('cross fail', e)
+            rev['cross'] = []
+    else:
         rev['cross'] = []
 
     # 板块资金
@@ -517,21 +548,23 @@ def main(target=None):
     prev = None
     idx_prev = load_json('review_index.json') or {}
     prev_dates = [d for d in (idx_prev.get('dates') or []) if d < ds]
+    if not prev_dates and ds != today_s:
+        print('no prev review, skip compare')
     if prev_dates:
         prev = load_json('review_%s.json' % prev_dates[-1])
     if prev:
         rev['prev_date'] = prev.get('date')
-        # 基差环比
+        # 基差环比（仅同一合约才比较，换月则不标环比）
         for k in ('im', 'ic'):
             a = (rev.get('basis') or {}).get(k)
             b = (prev.get('basis') or {}).get(k)
-            if a and b:
+            if a and b and a.get('code') == b.get('code') and b.get('prem_pct') is not None:
                 a['prem_pct_prev'] = b.get('prem_pct')
                 a['prem_pct_chg'] = round(a['prem_pct'] - (b.get('prem_pct') or 0), 2)
         # 上证成交额环比
         psh = next((x for x in (prev.get('indices') or []) if x['c'] == 'sh000001'), None)
-        if psh and idx_sh:
-            idx_sh['amt_chg'] = round((idx_sh['amt'] / psh['amt'] - 1) * 100, 1) if psh.get('amt') else None
+        if psh and idx_sh and psh.get('amt') and idx_sh.get('amt'):
+            idx_sh['amt_chg'] = round((idx_sh['amt'] / psh['amt'] - 1) * 100, 1)
         # 涨停数环比
         if zt and prev.get('zt'):
             zt['count_prev'] = prev['zt'].get('count')

@@ -25,7 +25,7 @@ function render() {
   const d = S.data;
   if (!d) return;
   $('#rv-date').textContent = d.date.slice(0, 4) + '-' + d.date.slice(4, 6) + '-' + d.date.slice(6, 8);
-  $('#rv-updated').textContent = '生成 ' + (d.updated || '').slice(5, 16);
+  $('#rv-updated').textContent = (d.intraday ? '⚠ 盘中快照（未收盘）· ' : '') + '生成 ' + (d.updated || '').slice(5, 16);
   $('#rv-summary').innerHTML = '<b>' + esc(d.summary || '') + '</b>' +
     (d.prev_date ? '<div class="hint">上一交易日 ' + esc(d.prev_date) + '：' + esc(d.prev_summary || '') + '</div>' : '');
 
