@@ -13,7 +13,7 @@
 6. 打开页面 → 点右上 `🔔 开启通知` → 允许浏览器通知（建议 Chrome / Edge）
 
 Actions 会自动跑三个 workflow：
-- `update.yml`：北京时间 09:00-15:59 每 1 分钟（`slow.json` 涨停池/资金/异动 + `news.json` + `ztyy.json`），其余时段每30 分钟补新闻。
+- `update.yml`：北京时间 09:00-15:59 每 1 分钟调度、作业内每 ~60 秒构建一次（约 1 分钟刷新）（`slow.json` 涨停池/资金/异动 + `news.json` + `ztyy.json`），其余时段每30 分钟补新闻。
 - `update-daily.yml`：北京时间 16:30 与 19:30（`tck.json` 题材库 + `lhb.json` 龙虎榜快照）。
 - `update-calendar.yml`：北京时间每天 07:00（`calendar.json` 投资日历，覆盖当月 + 未来两个月）。
 
