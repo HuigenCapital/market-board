@@ -1,0 +1,36 @@
+name: pages
+
+# 自定义 Pages 部署：legacy 的 pages-build-deployment 遇到相邻提交会互相 cancel（数据 1 分钟一提交时几乎排不上）
+# 这里用 concurrency(cancel-in-progress: false) 让它排队串行部署，保证站点最多落后 1-2 分钟
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - name: upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deployment
+        name: deploy to GitHub Pages
+        uses: actions/deploy-pages@v4
