@@ -79,8 +79,8 @@ function renderDev(d) {
     const lc = cls(r.pct);
     return '<div class="al-row">' + nameBlock(r) +
       '<span class="al-pct ' + lc + '">' + (num(r.pct) > 0 ? '+' : '') + num(r.pct).toFixed(2) + '%</span>' +
-      '<span class="al-dev ' + cls(r.d3) + '">' + d2(r.d3) + '</span>' +
       '<span class="al-dev ' + cls(r.d10) + '">' + d2(r.d10) + '</span>' +
+      '<span class="al-dev ' + cls(r.d30) + '">' + d2(r.d30) + '</span>' +
       '</div>';
   }).join('');
 }

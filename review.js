@@ -93,16 +93,6 @@ function render() {
         ' <span class="' + cls(x.pct) + '">' + pctStr(x.pct) + '</span></span>').join('') + '</div>';
   }).join('');
 
-  // 板块资金
-  const bd = d.boards || {};
-  const brow2 = arr => (arr || []).map(x =>
-    '<div class="brow"><span class="bn">' + esc(x.n) + '</span><span class="bp ' + cls(x.pct) + '">' + pctStr(x.pct) + '</span>' +
-    '<span class="bv ' + (x.net >= 0 ? 'pos' : 'neg') + '">' + fmtNet(x.net) + '</span></div>').join('');
-  $('#rv-hy-in').innerHTML = brow2((bd.hy || {}).in);
-  $('#rv-hy-out').innerHTML = brow2((bd.hy || {}).out);
-  $('#rv-gn-in').innerHTML = brow2((bd.gn || {}).in);
-  $('#rv-gn-out').innerHTML = brow2((bd.gn || {}).out);
-
   // 黄历
   const hl = d.huangli || {};
   const hbox = (lab, x) => {

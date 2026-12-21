@@ -385,6 +385,119 @@ def build_month(y, m):
     return ev
 
 
+VALUE_COUNTRY = {'美国': 'USANEW', '德国': 'GER', '瑞士': 'CH', '日本': 'JPAN', '英国': 'BRITAIN',
+                 '澳大利亚': 'AUSTRALIA', '欧元区': 'EURONEW', '加拿大': 'CA', '中国香港': 'HK'}
+
+# 中国指标（东财按行业分表，字段各异）→ (reportName, 字段, 是否指数型)
+CN_FIELD = {
+    '中国:CPI:累计同比': ('RPT_ECONOMY_CPI', 'NATIONAL_ACCUMULATE', True),
+    '中国:PPI:全部工业品:累计同比': ('RPT_ECONOMY_PPI', 'BASE_ACCUMULATE', True),
+    '中国:工业增加值:同比': ('RPT_ECONOMY_INDUS_GROW', 'BASE_SAME', False),
+    '中国:社会消费品零售总额:同比': ('RPT_ECONOMY_TOTAL_RETAIL', 'RETAIL_TOTAL_SAME', False),
+    '中国:央行外汇储备': ('RPT_ECONOMY_GOLD_CURRENCY', 'FOREX', False),
+    '中国:利润总额:规模以上工业企业:累计同比': ('RPT_ECONOMY_INCOME', 'ACCUMULATE_SAME', False),
+}
+
+
+def _norm_period(s):
+    return (s or '').replace('份', '').strip()
+
+
+def _dc_rows(report, ps=500, sort='REPORT_DATE'):
+    url = ('https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=%s&columns=ALL&pageNumber=1'
+           '&pageSize=%d&sortColumns=%s&sortTypes=-1&source=WEB&client=WEB' % (report, ps, sort))
+    d = json.loads(get(url))
+    return (d.get('result') or {}).get('data') or []
+
+
+def hydrate_macro(events):
+    """给 macro 事件补上 公布值(a) / 前值(p)。
+
+    海外（美国/欧洲等）：东财 RPT_ECONOMICVALUE_<国别>（VALUE / PRE_VALUE，按 INDICATOR_NAME + 报告期）
+    中国：东财 RPT_ECONOMY_* 分表字段（CN_FIELD）
+    注：预期值东财公开接口未提供
+    """
+    need = []          # (event, name, period)
+    for day, items in events.items():
+        for it in items:
+            if it.get('k') != 'macro':
+                continue
+            m = re.match(r'^(.*?)\(报告期:(\d{4}年\d{1,2}月)\)$', (it.get('s') or '').strip())
+            if m:
+                need.append((it, m.group(1).strip(), _norm_period(m.group(2))))
+    if not need:
+        return 0
+
+    # 海外：按国别一次性拉
+    country_map = {}    # (name, period) -> (a, p)
+    codes = set()
+    for it, nm, pd in need:
+        cc = VALUE_COUNTRY.get(nm.split(':')[0])
+        if cc:
+            codes.add(cc)
+    for cc in codes:
+        try:
+            rows = _dc_rows('RPT_ECONOMICVALUE_' + cc, ps=800)
+        except Exception as e:
+            print('val fail', cc, e)
+            continue
+        for r in rows:
+            k = ((r.get('INDICATOR_NAME') or '').strip(), _norm_period(r.get('REPORT_DATE_CH') or ''))
+            if k[0] and k[1] and k not in country_map:
+                country_map[k] = (r.get('VALUE'), r.get('PRE_VALUE'))
+
+    # 中国：按表拉一次
+    cn_rows = {}        # report -> {期: (value, prev)}
+    for it, nm, pd in need:
+        spec = CN_FIELD.get(nm)
+        if not spec:
+            continue
+        rp, fld, is_idx = spec
+        if rp in cn_rows:
+            continue
+        try:
+            rows = _dc_rows(rp, ps=30)
+        except Exception as e:
+            print('cn val fail', rp, e)
+            cn_rows[rp] = {}
+            continue
+        tbl = {}
+        for i, r in enumerate(rows):
+            per = _norm_period(r.get('TIME') or '')
+            if not per or per in tbl:
+                continue
+            v = r.get(fld)
+            pv = None
+            for r2 in rows[i + 1:]:
+                if r2.get(fld) is not None:
+                    pv = r2.get(fld)
+                    break
+            if v is not None and is_idx:
+                v = round(float(v) - 100, 2)
+            if pv is not None and is_idx:
+                pv = round(float(pv) - 100, 2)
+            tbl[per] = (v, pv)
+        cn_rows[rp] = tbl
+
+    hit = 0
+    for it, nm, pd in need:
+        spec = CN_FIELD.get(nm)
+        if spec:
+            v = (cn_rows.get(spec[0]) or {}).get(pd)
+        else:
+            v = country_map.get((nm, pd))
+        if not v:
+            continue
+        a, p = v
+        if a is not None:
+            it['a'] = a
+        if p is not None:
+            it['p'] = p
+        if a is not None or p is not None:
+            hit += 1
+    return hit
+
+
 def main():
     global STATS_CACHE
     STATS_CACHE = stats_schedule()
@@ -394,6 +507,11 @@ def main():
         events.update(ev)
         cnt = sum(len(v) for v in ev.values())
         print('%d-%02d 事件 %d 条（%d 天）' % (y, m, cnt, len(ev)))
+    try:
+        n = hydrate_macro(events)
+        print('宏观数据已公布值回填 %d 条' % n)
+    except Exception as e:
+        print('hydrate fail', e)
     out = {'updated': datetime.datetime.now(CN_NOW).strftime('%Y-%m-%d %H:%M:%S'),
            'events': events}
     with open(os.path.join(DATA, 'calendar.json'), 'w', encoding='utf-8') as f:

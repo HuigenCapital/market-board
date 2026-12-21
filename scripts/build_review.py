@@ -6,7 +6,7 @@
   data/review_latest.json     最新一份（= 最新日期那份）
 
 内容: 指数收盘/情绪(涨跌家数·涨停·跌停·炸板·封板率·连板梯队) / 上证+中证500 技术面 /
-      股指期货基差(IM/IC) / 跨资产 6 组 / 板块资金行业+概念双榜 / 黄历(今·明) / 规则化一句话
+      股指期货基差(IM/IC) / 跨资产 6 组 / 黄历(今·明) / 规则化一句话
 依赖: 标准库 + cnlunar（黄历）
 """
 import json, os, sys, math, time, urllib.request, datetime, calendar
@@ -519,20 +519,7 @@ def main(target=None):
     else:
         rev['cross'] = []
 
-    # 板块资金
-    boards = {}
-    for key, t, fl in (('hy', 2, 9), ('gn', 3, 10)):
-        try:
-            b = bd.fetch_board(t)
-            boards[key] = {'in': b['in'][:5], 'out': b['out'][:5]}
-        except Exception as e:
-            print('board em fail', key, e)
-            try:
-                b = bd.fetch_board_sina(fl)
-                boards[key] = {'in': b['in'][:5], 'out': b['out'][:5]}
-            except Exception as e2:
-                print('board sina fail', key, e2)
-    rev['boards'] = boards
+    rev.pop('boards', None)   # 板块资金已按 Elliot 12/21 要求移除
 
     # 黄历
     rev['huangli'] = {'today': ganzhi_day(day), 'next': ganzhi_day(day + datetime.timedelta(days=1))}

@@ -381,6 +381,8 @@ def main():
             i3 = (ipx / icl[-4] - 1) * 100
             p10 = (q['px'] / cl[-11] - 1) * 100 if len(cl) >= 11 and len(icl) >= 11 else None
             i10 = (ipx / icl[-11] - 1) * 100 if len(icl) >= 11 else None
+            p30 = (q['px'] / cl[-31] - 1) * 100 if len(cl) >= 31 and len(icl) >= 31 else None
+            i30 = (ipx / icl[-31] - 1) * 100 if len(icl) >= 31 else None
         except Exception:
             continue
         row = {
@@ -392,8 +394,17 @@ def main():
             row['d10'] = round(p10 - i10, 2)
             row['p10'] = round(p10, 2)
             row['i10'] = round(i10, 2)
+        if p30 is not None and i30 is not None:
+            row['d30'] = round(p30 - i30, 2)
+            row['p30'] = round(p30, 2)
+            row['i30'] = round(i30, 2)
         dev.append(row)
-    dev.sort(key=lambda x: -(x.get('d10') if x.get('d10') is not None else x.get('d3', 0)))
+    # 排序：按距严重异动线的完成度（10日/100% 与 30日/200% 取大）
+    def _prog(x):
+        a = x.get('d10')
+        b = x.get('d30')
+        return max((a or 0) / 100.0, (b or 0) / 200.0)
+    dev.sort(key=lambda x: -_prog(x))
 
     # 观察池（近 30 日严重异动）
     monitor = []

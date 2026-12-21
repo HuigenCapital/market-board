@@ -3,6 +3,7 @@
 const $ = s => document.querySelector(s);
 const pad2 = n => (n < 10 ? '0' + n : '' + n);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const fmtVal = v => (Math.abs(v) >= 1000 ? (+v).toFixed(2).replace(/\.00$/, '') : String(+v.toFixed(3)));
 
 const CATS = [
   { k: 'expiry', n: '交割日', c: '#f59e0b' },
@@ -142,11 +143,17 @@ function renderDetail() {
       items = '<div class="cal-stocks">' + names + (e.n > e.items.length ? '<span class="hint">等 ' + e.n + ' 家</span>' : '') + '</div>';
     }
     const dim = !S.cats.has(e.k) ? ' dim' : '';
+    let val = '';
+    if (e.k === 'macro' && (e.a != null || e.p != null)) {
+      const f = v => (v == null ? '—' : esc(fmtVal(v)));
+      val = '<div class="cal-val">公布 <b>' + f(e.a) + '</b><span class="sep">｜</span>预期 ' + f(e.f) +
+            '<span class="sep">｜</span>前值 ' + f(e.p) + '</div>';
+    }
     return '<div class="cal-ditem' + dim + '">' +
       '<div class="cal-dh"><span class="cal-badge" style="background:' + c.c + '22;color:' + c.c + ';border-color:' + c.c + '55">' + esc(c.n) + '</span>' +
       (e.tm ? '<span class="cal-tm">' + esc(e.tm) + '</span>' : '') +
       '<span class="cal-dt">' + esc(e.t) + '</span>' + w + '</div>' +
-      (e.s ? '<div class="cal-ds">' + esc(e.s) + '</div>' : '') + items + '</div>';
+      (e.s ? '<div class="cal-ds">' + esc(e.s) + '</div>' : '') + val + items + '</div>';
   }).join('');
 }
 
