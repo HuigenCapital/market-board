@@ -25,6 +25,7 @@ let CFG = Object.assign({
   watchPct: 7,
   watch: '510500'
 }, JSON.parse(localStorage.getItem('mb_cfg') || '{}'));
+CFG.types = (CFG.types || []).map(Number).filter(x => !isNaN(x));
 
 function saveCfg() { localStorage.setItem('mb_cfg', JSON.stringify(CFG)); }
 
@@ -114,25 +115,53 @@ function toast(title, body) {
 }
 function notify(title, body, tag) {
   const now = Date.now();
+  if (!CFG.notifyOn) return;            // 总开关关闭：连页面内 toast 也不弹
   if (tag && lastNote[tag] && now - lastNote[tag] < 60000) return;
   if (tag) lastNote[tag] = now;
   toast(title, body);
-  if (!CFG.notifyOn) return;
   if (!('Notification' in window) || Notification.permission !== 'granted') return;
   try { new Notification(title, { body: body || '', tag: tag || undefined, silent: false }); } catch (e) { }
 }
 async function askNotify() {
   if (!('Notification' in window)) { toast('此浏览器不支持系统通知', '请用 Chrome/Edge 打开'); return; }
+  const perm = Notification.permission;
+  // 已开 → 再点一下就是关（不用去设置里改再刷新）
+  if (perm === 'granted' && CFG.notifyOn) {
+    CFG.notifyOn = false; saveCfg(); paintBell(); paintSettings();
+    toast('通知已关闭', '浏览器授权仍保留，点「🔕 通知已关」可随时再开');
+    return;
+  }
+  if (perm === 'granted') {
+    CFG.notifyOn = true; saveCfg(); paintBell(); paintSettings();
+    toast('通知已开启', '页面打开期间会弹窗提醒');
+    return;
+  }
+  if (perm === 'denied') {
+    toast('通知已被浏览器屏蔽', '地址栏左侧 🔒 → 网站设置 → 通知 → 允许');
+    return;
+  }
   const p = await Notification.requestPermission();
-  if (p === 'granted') { CFG.notifyOn = true; saveCfg(); paintBell(); toast('通知已开启', '页面打开期间会弹窗提醒'); }
+  if (p === 'granted') { CFG.notifyOn = true; saveCfg(); paintBell(); paintSettings(); toast('通知已开启', '页面打开期间会弹窗提醒'); }
   else toast('通知权限未授予', '在浏览器地址栏左侧可重新允许');
 }
 function paintBell() {
   const b = $('#btn-bell');
   if (!('Notification' in window)) { b.textContent = '🔔 不支持通知'; return; }
-  const g = Notification.permission === 'granted' && CFG.notifyOn;
-  b.textContent = g ? '🔔 通知已开' : '🔔 开启通知';
-  b.style.borderColor = g ? '#2b6e46' : '';
+  const granted = Notification.permission === 'granted';
+  const on = granted && CFG.notifyOn;
+  if (on) {
+    b.textContent = '🔔 通知已开';
+    b.style.borderColor = '#2b6e46';
+    b.title = '点击关闭通知';
+  } else if (granted) {
+    b.textContent = '🔕 通知已关';
+    b.style.borderColor = '';
+    b.title = '点击重新开启通知';
+  } else {
+    b.textContent = '🔔 开启通知';
+    b.style.borderColor = '';
+    b.title = '点击授权并开启浏览器通知';
+  }
 }
 
 /* ---------------- 大盘 ---------------- */
@@ -304,7 +333,9 @@ function applyChg(arr) {
   });
 }
 function renderChg() {
-  $('#chg-list').innerHTML = S.chg.slice(0, 60).map(it => {
+  // 列表也只显示已勾选的异动类型，和通知保持一致
+  const shown = S.chg.filter(it => CFG.types.indexOf(+it.t) >= 0);
+  $('#chg-list').innerHTML = shown.slice(0, 60).map(it => {
     const t = +it.t; const lbl = TYPE[t] || ('异动' + t);
     const p = chgPct(it);
     const cls = p == null ? 'flat' : (p > 0 ? 'up' : 'down');
@@ -395,8 +426,8 @@ function saveSettings() {
   CFG.minPct = num($('#set-pct').value) || 3;
   CFG.watchPct = num($('#set-wpct').value) || 7;
   const ts = Array.from(document.querySelectorAll('#set-types input:checked')).map(x => +x.value);
-  CFG.types = ts.length ? ts : [4, 8];
-  saveCfg(); paintBell();
+  CFG.types = ts;
+  saveCfg(); paintBell(); renderChg();
   $('#settings').classList.add('hidden');
 }
 
