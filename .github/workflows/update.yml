@@ -2,8 +2,9 @@ name: update-data
 
 on:
   schedule:
-    # 北京时间 09:00-15:59 每 1 分钟（UTC 1-7 点）
-    - cron: '* 1-7 * * 1-5'
+    # 北京时间 09:00-15:59 每 5 分钟调度（GitHub cron 最小粒度就是 5 分钟）；
+    # 盘中的每一次触发，作业内部循环 4 轮、每轮间隔约 60 秒 → 实际约 1 分钟刷新一次
+    - cron: '*/5 1-7 * * 1-5'
     # 其余时段每 30 分钟（补新闻）
     - cron: '*/30 0,8-23 * * 1-5'
   workflow_dispatch:
@@ -18,23 +19,39 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: build data
-        run: python scripts/build_data.py
-      - name: commit
+      - name: git config
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/
-          if git diff --staged --quiet; then
-            echo "no change"
-          else
-            git commit -m "data: $(TZ=Asia/Shanghai date +%Y%m%d-%H%M)"
-            git pull --rebase --autostash || true
-            git push
-          fi
+      - name: build data (盘中循环 4 轮 / 每分钟)
+        shell: bash
+        run: |
+          CN_H=$(TZ=Asia/Shanghai date +%H)
+          N=1
+          if [ "$CN_H" -ge 9 ] && [ "$CN_H" -lt 16 ]; then N=4; fi
+          echo "cn_hour=$CN_H iters=$N"
+          for i in $(seq 1 "$N"); do
+            t0=$(date +%s)
+            python scripts/build_data.py || echo "build_data failed (iter $i)"
+            git add data/
+            if ! git diff --staged --quiet; then
+              git commit -m "data: $(TZ=Asia/Shanghai date +%Y%m%d-%H%M)" || true
+              git pull --rebase --autostash || true
+              git push || echo "push failed (iter $i)"
+            else
+              echo "no change (iter $i)"
+            fi
+            if [ "$i" -lt "$N" ]; then
+              dt=$(( $(date +%s) - t0 ))
+              sl=$(( 60 - dt ))
+              [ "$sl" -lt 5 ] && sl=5
+              echo "sleep ${sl}s"
+              sleep "$sl"
+            fi
+          done
