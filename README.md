@@ -16,6 +16,7 @@ Actions 会自动跑三个 workflow：
 - `update.yml`：北京时间 09:00-15:59 每 1 分钟调度、作业内每 ~60 秒构建一次（约 1 分钟刷新）（`slow.json` 涨停池/资金/异动 + `news.json` + `ztyy.json`），其余时段每30 分钟补新闻。
 - `update-daily.yml`：北京时间 16:30 与 19:30（`tck.json` 题材库 + `lhb.json` 龙虎榜快照）。
 - `update-calendar.yml`：北京时间每天 07:00（`calendar.json` 投资日历，覆盖当月 + 未来两个月）。
+- `update-review.yml`：北京时间 15:45 与 16:15（`review_YYYYMMDD.json` 收盘复盘，需 `pip install cnlunar`）。
 
 ## 页面模块
 
@@ -32,6 +33,7 @@ Actions 会自动跑三个 workflow：
 | 涨停原因 `ztyy.html` | 复盘网聚合（Actions 5 分钟 → `data/ztyy.json`） | 2-10min | 按板块分组，每只带连板/时间/封单/净额/换手/原因长文本，可搜索 |
 | 龙虎榜 `lhb.html` | 东财 datacenter（浏览器直连，CORS `*`）+ `data/lhb.json` 兜底 | 实时 | 全市场净买额排序、上榜原因、点击行展开买卖席位前 5 |
 | 投资日历 `calendar.html` | `data/calendar.json`（Actions 每日 07:00 生成：东财财经日历 `RPT_CPH_FECALENDAR` + 业绩预约披露 `RPT_PUBLIC_BS_APPOIN` + 统计局发布日程 + 交割日规则） | 日更 | 月历视图；含股指期货/期权交割日（每月第三个周五）、ETF期权到期日（每月第四个周三）、中国/美国宏观数据、政策会议（政治局/国常会/FOMC）、公司业绩预约披露（法定截止日）、新股申购；支持分类开关、点击日期看详情，自选股业绩日标 ★（读 index 的自选配置） |
+| 收盘复盘 `review.html` | `data/review_YYYYMMDD.json`（Actions 15:45/16:15 生成：腾讯指数日K + 东财涨停池/资金 + 新浪期货基差/跨资产 + cnlunar 黄历） | 日更 | 无 LLM，纯规则：指数/涨跌家数/涨停跌停炸板封板率/连板梯队、上证+中证500 技术面（MA/MACD/KDJ/RSI/量比/20·60日高低/缺口/支撑压力/中枢估算）、IM·IC 基差与环比、跨资产 6 组、行业+概念资金 Top5、黄历（今·明）；可回看历史日期 |
 
 ## 通知规则
 
@@ -52,6 +54,7 @@ python -m http.server 8000
 
 `python scripts/build_data.py` 生成本地 `data/*.json`（纯标准库，无需 pip install）。
 投资日历单独生成：`python scripts/build_calendar.py`（产出 `data/calendar.json`）。
+收盘复盘生成：`python scripts/build_review.py [YYYYMMDD]`（产出 `data/review_YYYYMMDD.json` + `review_index.json` + `review_latest.json`）。
 
 ## 数据源容错
 

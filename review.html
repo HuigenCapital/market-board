@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>收盘复盘 · A股动态看板</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand">📈 A股动态看板</div>
+  <nav class="nav">
+    <a href="index.html">大盘</a>
+    <a href="tck.html">题材库</a>
+    <a href="ztyy.html">涨停原因</a>
+    <a href="lhb.html">龙虎榜</a>
+    <a href="calendar.html">投资日历</a>
+    <a href="review.html" class="on">收盘复盘</a>
+  </nav>
+  <div class="hstat"><span id="clock" class="mono">--:--:--</span></div>
+</header>
+
+<main>
+  <section class="card">
+    <div class="card-h">
+      <button id="rv-prev" class="cal-nav">‹</button>
+      <span id="rv-date" class="cal-title">----</span>
+      <button id="rv-next" class="cal-nav">›</button>
+      <span class="hint" id="rv-updated"></span>
+    </div>
+    <div id="rv-summary" class="rv-summary">加载中…</div>
+  </section>
+
+  <section class="card">
+    <div class="card-h">大盘与情绪</div>
+    <div id="rv-idx" class="idx-grid"></div>
+    <div id="rv-breadth" class="breadth"></div>
+    <div id="rv-zt" class="rv-zt"></div>
+  </section>
+
+  <div class="two">
+    <section class="card" id="rv-tech-sh"></section>
+    <section class="card" id="rv-tech-zz"></section>
+  </div>
+
+  <div class="two">
+    <section class="card">
+      <div class="card-h">股指期货基差</div>
+      <div id="rv-basis"></div>
+    </section>
+    <section class="card">
+      <div class="card-h">跨资产 <span class="hint">外盘为最新可得报价</span></div>
+      <div id="rv-cross"></div>
+    </section>
+  </div>
+
+  <section class="card">
+    <div class="card-h">板块资金 <span class="hint">主力净流入 / 净流出 Top5</span></div>
+    <div class="rv-brow">
+      <div class="bcol-h">行业</div>
+      <div class="board-wrap">
+        <div class="bcol"><div class="bcol-h up">流入</div><div id="rv-hy-in" class="blist"></div></div>
+        <div class="bcol"><div class="bcol-h down">流出</div><div id="rv-hy-out" class="blist"></div></div>
+      </div>
+    </div>
+    <div class="rv-brow">
+      <div class="bcol-h">概念</div>
+      <div class="board-wrap">
+        <div class="bcol"><div class="bcol-h up">流入</div><div id="rv-gn-in" class="blist"></div></div>
+        <div class="bcol"><div class="bcol-h down">流出</div><div id="rv-gn-out" class="blist"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-h">黄历 <span class="hint">玄学参考，不预测方向</span></div>
+    <div id="rv-hl" class="rv-hl"></div>
+  </section>
+</main>
+
+<script src="review.js"></script>
+</body>
+</html>
