@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""A股动态看板 · 收盘复盘数据（无 LLM，纯规则）
+"""金融动态看板 · 收盘复盘数据（无 LLM，纯规则）
 产出:
   data/review_YYYYMMDD.json   当日复盘快照
   data/review_index.json      已有复盘的日期列表（最多 90 个）
