@@ -13,7 +13,7 @@
 6. 打开页面 → 点右上 `🔔 开启通知` → 允许浏览器通知（建议 Chrome / Edge）
 
 Actions 会自动跑三个 workflow：
-- `update.yml`：北京时间 09:00-15:59 每 1 分钟调度、作业内每 ~60 秒构建一次（约 1 分钟刷新）（`slow.json` 涨停池/资金/异动 + `news.json` + `ztyy.json`），其余时段每30 分钟补新闻。
+- `update.yml`：北京时间 08:00-23:59 约 **1 分钟**一档（cron 触发 + 作业内自循环 25 轮 ≈ 25 分钟，避开 GitHub cron 漏触发），凌晨（00:00-07:59）每 30 分钟补新闻（`slow.json` 涨停池/资金/异动 + `news.json` + `ztyy.json`）。内容无实质变化时不写盘（不产生空提交）。
 - `update-daily.yml`：北京时间 16:30 与 19:30（`tck.json` 题材库 + `lhb.json` 龙虎榜快照）。
 - `update-calendar.yml`：北京时间每天 07:00（`calendar.json` 投资日历，覆盖当月 + 未来两个月）。
 - `update-review.yml`：北京时间 15:45 与 16:15（`review_YYYYMMDD.json` 收盘复盘，需 `pip install cnlunar`）。
@@ -28,10 +28,10 @@ Actions 会自动跑三个 workflow：
 | 行业/概念主力资金双榜 | 东财 push2delay clist（po=1+po=0 合并，失败回退新浪/快照） | 30s | Top10 流入 / Top10 流出 |
 | 自选监控 | 腾讯 qt.gtimg.cn（与指数同一请求） | 3s | 点「编辑」填代码；涨跌超阈值弹窗 |
 | 盘中异动 | 东财 push2ex getAllStockChanges | 15s | 涨停/跌停/火箭发射/高台跳水/大笔买卖等 |
-| 新闻流 | 财联社电报（Actions 抓取 → `data/news.json`） | 60s | 保留 48h 内最多 300 条，红色圆点=重要 |
+| 新闻流 | 财联社电报（Actions 抓取 → `data/news.json`） | 60s | 保留 48h 内最多 300 条，红色圆点=重要；数据文件 08:00-24:00 约 1 分钟一档 |
 | 题材库 `tck.html` | 复盘网聚合（Actions 日更 → `data/tck.json`） | 日更 | 256 个题材按涨停数排序；预载 Top60 题材个股+人气值+细分理由 |
 | 涨停原因 `ztyy.html` | 复盘网聚合（Actions 5 分钟 → `data/ztyy.json`） | 2-10min | 按板块分组，每只带连板/时间/封单/净额/换手/原因长文本，可搜索 |
-| 龙虎榜 `lhb.html` | 东财 datacenter（浏览器直连，CORS `*`）+ `data/lhb.json` 兜底 | 实时 | 全市场净买额排序、上榜原因、点击行展开买卖席位前 5 |
+| 龙虎榜 `lhb.html` | 东财 datacenter（浏览器直连，CORS `*`）+ `data/lhb.json` 兜底 | 实时 | 全市场净买额排序、上榜原因、点击行展开买卖席位前 5；**按股票合并去重**（接口是一条原因一行，同一只股票会重复出现；主记录取单日榜，其他原因收在卡片内小行） |
 | 投资日历 `calendar.html` | `data/calendar.json`（Actions 每日 07:00 生成：东财财经日历 `RPT_CPH_FECALENDAR` + 业绩预约披露 `RPT_PUBLIC_BS_APPOIN` + 统计局发布日程 + 交割日规则） | 日更 | 月历视图；含股指期货/期权交割日（每月第三个周五）、ETF期权到期日（每月第四个周三）、中国/美国宏观数据、政策会议（政治局/国常会/FOMC）、公司业绩预约披露（法定截止日）、新股申购；支持分类开关、点击日期看详情，自选股业绩日标 ★（读 index 的自选配置） |
 | 收盘复盘 `review.html` | `data/review_YYYYMMDD.json`（Actions 15:45/16:15 生成：腾讯指数日K + 东财涨停池/资金 + 新浪期货基差/跨资产 + cnlunar 黄历） | 日更 | 无 LLM，纯规则：指数/涨跌家数/涨停跌停炸板封板率/连板梯队、上证+中证500 技术面（MA/MACD/KDJ/RSI/量比/20·60日高低/缺口/支撑压力/中枢估算）、IM·IC 基差与环比、跨资产 6 组、行业+概念资金 Top5、黄历（今·明）；可回看历史日期 |
 

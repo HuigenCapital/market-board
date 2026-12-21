@@ -249,6 +249,26 @@ def save(name, obj):
         json.dump(obj, f, ensure_ascii=False, separators=(',', ':'))
 
 
+def save_smart(name, obj):
+    """内容（除 updated 时间戳）没变就不写盘 → 避免每分钟产生空提交。
+    返回 True=已写入, False=未变。"""
+    p = os.path.join(DATA, name)
+    old = None
+    try:
+        with open(p, encoding='utf-8') as f:
+            old = json.load(f)
+    except Exception:
+        pass
+    a = dict(obj)
+    a.pop('updated', None)
+    b = dict(old or {})
+    b.pop('updated', None)
+    if old is not None and a == b:
+        return False
+    save(name, obj)
+    return True
+
+
 # ---------------- 涨停原因（domekj 复盘网 聚合，含原因长文本） ----------------
 def jsons_in(html):
     import re as _re
@@ -371,7 +391,7 @@ def main():
             slow[k] = prev_slow[k]
     if not slow.get('trade_date'):
         slow['trade_date'] = prev_slow.get('trade_date')
-    save('slow.json', slow)
+    print('slow saved' if save_smart('slow.json', slow) else 'slow unchanged')
 
     # ---- news ----
     items, old = [], []
@@ -398,14 +418,12 @@ def main():
         items.append(it)
     items.sort(key=lambda x: x['ts'], reverse=True)
     items = items[:300]
-    save('news.json', {'updated': stamp, 'items': items})
-    print('news saved', len(items))
+    print('news saved' if save_smart('news.json', {'updated': stamp, 'items': items}) else 'news unchanged', len(items))
 
     try:
         z = fetch_ztyy()
         z['updated'] = stamp
-        save('ztyy.json', z)
-        print('ztyy ok', z['date'], len(z['plates']), sum(len(p['stocks']) for p in z['plates']))
+        print('ztyy saved' if save_smart('ztyy.json', z) else 'ztyy unchanged', z['date'], len(z['plates']), sum(len(p['stocks']) for p in z['plates']))
     except Exception as e:
         print('ztyy fail', e)
 

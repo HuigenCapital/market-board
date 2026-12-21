@@ -37,6 +37,29 @@ function norm(r) {
   };
 }
 
+/* 接口按「上榜原因」一行一条，同一只股票会重复出现 → 按代码合并成一只一行 */
+function mergeRows(rows) {
+  const MULTI = /连续|严重异常|累计/;
+  const g = new Map();
+  rows.forEach(r => {
+    const k = r.c;
+    if (!g.has(k)) g.set(k, []);
+    g.get(k).push(r);
+  });
+  const out = [];
+  g.forEach(arr => {
+    arr.sort((a, b) => {
+      const ma = MULTI.test(a.why || '') ? 1 : 0, mb = MULTI.test(b.why || '') ? 1 : 0;
+      if (ma !== mb) return ma - mb;
+      return Math.abs(num(b.net)) - Math.abs(num(a.net));
+    });
+    const p = Object.assign({}, arr[0]);
+    p.list = arr.map(x => ({ why: x.why, note: x.note, net: x.net, buy: x.buy, sell: x.sell, amt: x.amt, turn: x.turn }));
+    out.push(p);
+  });
+  return out;
+}
+
 async function fetchDate() {
   for (let i = 0; i < 10; i++) {
     const d = new Date(Date.now() - i * 86400000);
@@ -54,7 +77,7 @@ async function loadLive() {
   DATE = await fetchDate();
   if (!DATE) throw new Error('no date');
   const rows = await dc('RPT_DAILYBILLBOARD_DETAILSNEW', "(TRADE_DATE='" + DATE + "')", 'BILLBOARD_NET_AMT', -1, 300);
-  ROWS = rows.map(norm);
+  ROWS = mergeRows(rows.map(norm));
   $('#lhb-src').textContent = '实时';
 }
 
@@ -104,7 +127,11 @@ function render() {
       '<div class="lhb-l2"><span>净额 <b class="' + cls(x.net) + '">' + (num(x.net) > 0 ? '+' : '') + yi(x.net) + '</b></span>' +
       '<span>买 ' + yi(x.buy) + ' / 卖 ' + yi(x.sell) + '</span>' +
       '<span>成交 ' + yi(x.amt) + '</span><span>换手 ' + num(x.turn).toFixed(1) + '%</span></div>' +
-      '<div class="lhb-why">' + esc(x.why || '') + (x.note ? ' <span class="hint">' + esc(x.note) + '</span>' : '') + '</div>' +
+      '<div class="lhb-why">' + esc(x.why || '') + (x.note ? ' <span class="hint">' + esc(x.note) + '</span>' : '') +
+      ((x.list || []).length > 1 ? '<span class="lhb-mtag">共 ' + x.list.length + ' 个上榜原因</span>' : '') + '</div>' +
+      ((x.list || []).length > 1 ? '<div class="lhb-mlist">' + x.list.map(r2 =>
+        '<div class="lhb-mrow"><span class="lhb-mwhy">' + esc(r2.why || '') + '</span>' +
+        '<span class="' + cls(r2.net) + '">' + (num(r2.net) > 0 ? '+' : '') + yi(r2.net) + '</span></div>').join('') + '</div>' : '') +
       '</div>' + (open ? seatHtml(x.c) : '') + '</section>';
   });
   $('#lhb-list').innerHTML = h;

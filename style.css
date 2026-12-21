@@ -235,3 +235,8 @@ main{padding:10px;display:grid;gap:10px;max-width:1280px;margin:0 auto}
 .rv-hlt{font-weight:600;color:#e5e7eb;margin-bottom:2px}
 .rv-hours{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
 .rv-hours span{font-size:11px;background:#11151f;border-radius:3px;padding:0 4px;font-variant-numeric:tabular-nums}
+/* ---- 龙虎榜 多上榜原因合并 ---- */
+.lhb-mtag{font-size:11px;color:#7cc4ff;margin-left:6px}
+.lhb-mlist{margin-top:4px;display:flex;flex-direction:column;gap:2px}
+.lhb-mrow{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;color:#8b95a5;background:#11151f;border-radius:3px;padding:1px 6px}
+.lhb-mwhy{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

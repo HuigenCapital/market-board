@@ -129,6 +129,28 @@ def em_datacenter(report, flt, sort_col, sort_type=-1, page_size=200):
     return ((d.get('result') or {}).get('data')) or []
 
 
+def merge_lhb(rows):
+    """同一只股票可能因多个上榜原因出现多条（原因是接口按「原因」一行一条）。
+    合并成一只一行：主记录取「单日榜」里 |净额| 最大的，其余存 list 供前端展示。"""
+    g, order = {}, []
+    for r in rows:
+        k = r.get('c')
+        if k not in g:
+            g[k] = []
+            order.append(k)
+        g[k].append(r)
+    out = []
+    for k in order:
+        arr = g[k]
+        arr.sort(key=lambda x: (1 if any(m in (x.get('why') or '') for m in ('连续', '严重异常', '累计')) else 0,
+                                -abs(x.get('net') or 0)))
+        p = dict(arr[0])
+        p['list'] = [{'why': x.get('why'), 'note': x.get('note'), 'net': x.get('net'), 'buy': x.get('buy'),
+                      'sell': x.get('sell'), 'amt': x.get('amt'), 'turn': x.get('turn')} for x in arr]
+        out.append(p)
+    return out
+
+
 def build_lhb():
     rows, ds = [], None
     for i in range(10):
@@ -158,6 +180,8 @@ def build_lhb():
             'seats': None
         })
     # 席位：净额前 15
+    out = merge_lhb(out)
+    print('lhb merged rows', len(rows), '->', len(out))
     top = sorted(out, key=lambda x: -abs(x.get('net') or 0))[:15]
     for x in top:
         try:

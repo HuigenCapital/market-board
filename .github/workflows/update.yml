@@ -2,11 +2,10 @@ name: update-data
 
 on:
   schedule:
-    # 北京时间 09:00-15:59 每 5 分钟调度（GitHub cron 最小粒度就是 5 分钟）；
-    # 盘中的每一次触发，作业内部循环 4 轮、每轮间隔约 60 秒 → 实际约 1 分钟刷新一次
-    - cron: '*/5 1-7 * * 1-5'
-    # 其余时段每 30 分钟（补新闻）
-    - cron: '*/30 0,8-23 * * 1-5'
+    # 北京时间 08:00-16:59 每 5 分钟触发（盘前 + 盘中）
+    - cron: '*/5 0-8 * * 1-5'
+    # 北京时间 17:00-次日 07:59 每 30 分钟触发（夜间补新闻）
+    - cron: '*/30 9-23 * * 1-5'
   workflow_dispatch:
 
 permissions:
@@ -19,7 +18,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -29,13 +28,15 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-      - name: build data (盘中循环 4 轮 / 每分钟)
+      - name: build data (自循环，约 1 分钟一轮)
         shell: bash
         run: |
           CN_H=$(TZ=Asia/Shanghai date +%H)
           N=1
-          if [ "$CN_H" -ge 9 ] && [ "$CN_H" -lt 16 ]; then N=4; fi
+          # 08:00-23:59 连续自循环 25 轮（≈25 分钟，约 1 分钟一轮）；凌晨只跑 1 轮
+          if [ "$CN_H" -ge 8 ] && [ "$CN_H" -lt 24 ]; then N=25; fi
           echo "cn_hour=$CN_H iters=$N"
+          START=$(date +%s)
           for i in $(seq 1 "$N"); do
             t0=$(date +%s)
             python scripts/build_data.py || echo "build_data failed (iter $i)"
@@ -53,5 +54,7 @@ jobs:
               [ "$sl" -lt 5 ] && sl=5
               echo "sleep ${sl}s"
               sleep "$sl"
+              # 作业超过 40 分钟就提前收尾，避免被强杀
+              if [ $(( $(date +%s) - START )) -gt 2400 ]; then echo 'time budget reached'; break; fi
             fi
           done
