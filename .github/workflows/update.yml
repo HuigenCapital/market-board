@@ -10,6 +10,10 @@ on:
 
 permissions:
   contents: write
+  actions: write   # 需要 dispatch pages 部署（bot 的 push 不会自动触发 workflow）
+
+env:
+  PAGES_WF_ID: '462383299'   # .github/workflows/pages.yml
 
 concurrency:
   group: data-update
@@ -44,8 +48,17 @@ jobs:
             git add data/
             if ! git diff --staged --quiet; then
               git commit -m "data: $(TZ=Asia/Shanghai date +%Y%m%d-%H%M)" || true
-              git pull --rebase --autostash || true
-              git push || echo "push failed (iter $i)"
+              # -X theirs：冲突时以本次新数据为准；失败就 abort 后重试一次
+              git pull --rebase --autostash -X theirs || { git rebase --abort 2>/dev/null || true; git pull --rebase --autostash -X theirs || true; }
+              if git push; then
+                curl -s -o /dev/null -X POST \
+                  -H "Authorization: Bearer ${{ github.token }}" \
+                  -H "Accept: application/vnd.github+json" \
+                  "https://api.github.com/repos/${{ github.repository }}/actions/workflows/${PAGES_WF_ID}/dispatches" \
+                  -d '{"ref":"main"}' || true
+              else
+                echo "push failed (iter $i)"
+              fi
             else
               echo "no change (iter $i)"
             fi

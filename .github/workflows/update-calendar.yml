@@ -8,6 +8,10 @@ on:
 
 permissions:
   contents: write
+  actions: write   # dispatch pages 部署
+
+env:
+  PAGES_WF_ID: '462383299'
 
 concurrency:
   group: calendar-update
@@ -34,5 +38,11 @@ jobs:
           else
             git commit -m "calendar: $(TZ=Asia/Shanghai date +%Y%m%d-%H%M)"
             git pull --rebase --autostash || true
-            git push
+            if git push; then
+              curl -s -o /dev/null -X POST \
+                -H "Authorization: Bearer ${{ github.token }}" \
+                -H "Accept: application/vnd.github+json" \
+                "https://api.github.com/repos/${{ github.repository }}/actions/workflows/${PAGES_WF_ID}/dispatches" \
+                -d '{"ref":"main"}' || true
+            fi
           fi

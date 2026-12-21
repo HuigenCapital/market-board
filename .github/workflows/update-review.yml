@@ -9,6 +9,10 @@ on:
 
 permissions:
   contents: write
+  actions: write   # dispatch pages 部署
+
+env:
+  PAGES_WF_ID: '462383299'
 
 concurrency:
   group: review-update
@@ -28,14 +32,29 @@ jobs:
       - name: build review data
         run: python scripts/build_review.py
       - name: commit
+        shell: bash
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/review_*.json
           if git diff --staged --quiet; then
             echo "no change"
+            exit 0
+          fi
+          git commit -m "review: $(TZ=Asia/Shanghai date +%Y%m%d-%H%M)"
+          # 数据循环每分钟在推，重试两次（冲突就用远端版本重建）
+          ok=0
+          for try in 1 2 3; do
+            git pull --rebase --autostash || { git rebase --abort 2>/dev/null || true; git checkout --theirs data/ 2>/dev/null || true; }
+            if git push; then ok=1; break; fi
+            sleep 3
+          done
+          if [ "$ok" = "1" ]; then
+            curl -s -o /dev/null -X POST \
+              -H "Authorization: Bearer ${{ github.token }}" \
+              -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/repos/${{ github.repository }}/actions/workflows/${PAGES_WF_ID}/dispatches" \
+              -d '{"ref":"main"}' || true
           else
-            git commit -m "review: $(TZ=Asia/Shanghai date +%Y%m%d-%H%M)"
-            git pull --rebase --autostash || true
-            git push
+            echo "push failed after retries"
           fi
