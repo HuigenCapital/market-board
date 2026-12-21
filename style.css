@@ -252,17 +252,18 @@ main{padding:10px;display:grid;gap:10px;max-width:1280px;margin:0 auto}
 .al-row.lvl-hot{background:linear-gradient(90deg,rgba(239,68,68,.10),transparent)}
 .al-row.lvl-warn{background:linear-gradient(90deg,rgba(245,158,11,.08),transparent)}
 .al-row.lvl-note{background:linear-gradient(90deg,rgba(245,158,11,.04),transparent)}
-.al-name{flex:0 0 148px;font-weight:600;color:#e5e7eb;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.al-code{color:#6b7280;font-weight:400;font-size:11px;margin-left:6px}
+.al-name{flex:0 0 208px;display:flex;flex-direction:column;gap:1px;overflow:hidden}
+.al-nm{font-weight:600;color:#e5e7eb;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.al-code{color:#6b7280;font-weight:400;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .al-pct{flex:0 0 62px;text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
-.al-c-name{flex:0 0 148px}.al-c-pct{flex:0 0 62px;text-align:right}.al-c-dev{flex:0 0 76px;text-align:right}
+.al-c-name{flex:0 0 208px}.al-c-pct{flex:0 0 62px;text-align:right}.al-c-dev{flex:0 0 76px;text-align:right}
 .al-dev{flex:0 0 76px;text-align:right;font-variant-numeric:tabular-nums}
 .al-why{flex:1;color:#9aa4b2;font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .al-amt{flex:0 0 76px;text-align:right;color:#9aa4b2;font-variant-numeric:tabular-nums;font-size:11.5px}
 .al-need{flex:0 0 86px;text-align:right;font-variant-numeric:tabular-nums;font-weight:600;color:#f0c674}
 .al-tpx{flex:0 0 68px;text-align:right;font-variant-numeric:tabular-nums;color:#cbd5e1}
 .al-c-need{flex:0 0 86px;text-align:right}.al-c-tpx{flex:0 0 68px;text-align:right}
-@media(max-width:620px){ .al-why{display:none} .al-name,.al-c-name{flex:1}
+@media(max-width:700px){ .al-why{display:none} .al-name,.al-c-name{flex:1}
   .al-row.trg{flex-wrap:wrap} .al-row.trg .al-why{display:block;flex:1 0 100%;white-space:normal;font-size:11px;color:#6b7280} }
 
 /* ---- 龙虎榜 多上榜原因合并 ---- */

@@ -31,32 +31,32 @@
   <section class="card">
     <div class="card-h">明日触发严重异动 <span class="hint" id="al-trg-src"></span></div>
     <div class="al-head">
-      <span class="al-c-name">名称 / 现价</span>
+      <span class="al-c-name">名称 / 代码 / 板块</span>
       <span class="al-c-pct">今日</span>
       <span class="al-c-need">需涨</span>
       <span class="al-c-tpx">触发价</span>
       <span class="al-why">偏离值空间（10日 100% / 30日 200%）</span>
     </div>
     <div id="al-trg" class="al-list"></div>
-    <div class="hint" style="margin-top:6px">偏离值＝区间涨幅（复利）−对应指数同期涨幅，起点取窗口内收盘最低那天（对齐开盘啦口径）；假设明日指数平盘。🔥=明日涨停幅度内就能触发</div>
+    <div class="hint" style="margin-top:6px">只列明日涨停幅度内就能触发的（需涨 > 涨停幅度则不显示）。偏离值＝区间涨幅（复利）−对应指数同期涨幅，起点取窗口内收盘最低那天；假设明日指数平盘</div>
   </section>
 
   <section class="card">
     <div class="card-h">热门股偏离值 <span class="hint" id="al-dev-src"></span></div>
     <div class="al-head">
-      <span class="al-c-name">名称</span>
+      <span class="al-c-name">名称 / 代码 / 板块</span>
       <span class="al-c-pct">今日</span>
       <span class="al-c-dev">3日偏离</span>
       <span class="al-c-dev">10日偏离</span>
     </div>
     <div id="al-dev" class="al-list"></div>
-    <div class="hint" style="margin-top:6px">偏离值＝个股区间涨幅−对应指数同期涨幅（前复权）；🔴3日≥20%／🟠3日≥30%或10日≥70%／🔥10日≥100% 仅为常见参考线，以交易所公告为准</div>
+    <div class="hint" style="margin-top:6px">偏离值＝个股区间涨幅−对应指数同期涨幅（前复权收盘）</div>
   </section>
 
   <section class="card">
     <div class="card-h">重点监控观察池 <span class="hint" id="al-mon-src"></span></div>
     <div id="al-monitor" class="al-list"></div>
-    <div class="hint" style="margin-top:6px">交易所未开放名单接口 → 此处按近 40 日「严重异常波动」记录推算监管观察期（同股反复上榜计数）</div>
+    <div class="hint" style="margin-top:6px">交易所未开放名单接口，按近 40 日「严重异常波动」记录推算观察期（同股反复上榜计数）</div>
   </section>
 </main>
 

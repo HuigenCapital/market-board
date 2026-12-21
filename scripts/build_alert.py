@@ -200,6 +200,22 @@ def batch_quote(codes):
     return out
 
 
+def fetch_industry(code):
+    """所属行业（东财 F10 ssbk）：取 BOARD_RANK=2 的二级行业，退化到 1 / 3"""
+    sym = ('SH' if code.startswith('sh') else ('SZ' if code.startswith('sz') else 'BJ')) + code[2:]
+    url = 'https://emweb.securities.eastmoney.com/PC_HSF10/CoreConception/PageAjax?code=' + sym
+    req = urllib.request.Request(url, headers={'User-Agent': UA, 'Referer': 'https://emweb.securities.eastmoney.com/'})
+    d = json.loads(urllib.request.urlopen(req, timeout=20).read().decode('utf-8', 'replace'))
+    boards = d.get('ssbk') or []
+    pick = {}
+    for b in boards:
+        rk = b.get('BOARD_RANK')
+        nm = (b.get('BOARD_NAME') or '').strip()
+        if rk and nm and rk not in pick:
+            pick[rk] = nm
+    return pick.get(2) or pick.get(1) or pick.get(3) or ''
+
+
 def cap_of(code, name):
     """涨跌幅限制（%）：ST 5 / 北交所 30 / 科创创业板 20 / 主板 10"""
     if 'ST' in (name or ''):
@@ -252,8 +268,9 @@ def main():
     pool.setdefault('stocks', {})
     pool.setdefault('idx', {})
     pool.setdefault('hist', {})
+    pool.setdefault('ind', {})
     if pool.get('date') != today:
-        # 跨日：清掉旧 stock 缓存（保留 hist）
+        # 跨日：清掉旧 stock 缓存（保留 hist / ind）
         pool['stocks'] = {}
         pool['idx'] = {}
         pool['date'] = today
@@ -303,6 +320,18 @@ def main():
         quotes = batch_quote(pool_codes + IDX_CODE)
     except Exception as e:
         print('quote fail', e)
+
+    # 所属板块（东财 F10 核心题材 ssbk，取二级行业；缓存永久不重复拉）
+    ind = pool['ind']
+    for c in pool_codes:
+        if ind.get(c):
+            continue
+        try:
+            ind[c] = fetch_industry(c) or ''
+            time.sleep(0.25)
+        except Exception as e:
+            print('ind fail', c, e)
+            time.sleep(0.5)
 
     # 指数日线（缓存）
     for ic in IDX_CODE:
@@ -356,6 +385,7 @@ def main():
             continue
         row = {
             'c': c, 'n': q['n'] or st.get('n') or meta.get(c, ''), 'px': q['px'], 'pct': q['pct'],
+            'ind': ind.get(c) or '',
             'd3': round(p3 - i3, 2), 'p3': round(p3, 2), 'i3': round(i3, 2), 'bench': ic,
         }
         if p10 is not None and i10 is not None:
@@ -373,6 +403,7 @@ def main():
             continue
         q = quotes.get(k) or {}
         monitor.append({'c': k, 'n': v.get('n') or q.get('n') or '', 'last': ds[-1],
+                        'ind': ind.get(k) or '',
                         'days': len(ds), 'why': v.get('why') or '', 'px': q.get('px'), 'pct': q.get('pct')})
     monitor.sort(key=lambda x: x['last'], reverse=True)
 
@@ -395,14 +426,19 @@ def main():
             continue
         need = min(need10, need30)
         cap = cap_of(c, name)
+        if need > cap:
+            continue          # 明日就算涨停也触发不了 → 不显示
         trigger.append({
-            'c': c, 'n': name, 'px': q['px'], 'pct': q['pct'],
+            'c': c, 'n': name, 'px': q['px'], 'pct': q['pct'], 'ind': ind.get(c) or '',
             'c10': c10, 'c30': c30,
             'need10': need10, 'need30': need30, 'need': need,
             'tpx': round(q['px'] * (1 + need / 100), 2), 'cap': cap,
             'ok': need <= cap,
         })
     trigger.sort(key=lambda x: x['need'])
+
+    for it in serious:
+        it['ind'] = ind.get(it['c']) or ''
 
     out = {
         'updated': stamp,
