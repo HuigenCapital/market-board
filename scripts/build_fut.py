@@ -542,6 +542,8 @@ def main():
 
     if sess != '休市':
         for code, q in live_q.items():
+            if q['idx'] and sess != '日盘':
+                continue
             lst = S.setdefault(code, [])
             if not lst or lst[-1][0] != hm:
                 lst.append([hm, round(q['px'], 3), round(q['oi'], 1)])
@@ -597,6 +599,8 @@ def main():
 
     movers = []
     for code, q in live_q.items():
+        if q['idx'] and sess != '日盘':
+            continue
         lst = S.get(code) or []
         c3 = chg_ago(lst, q['px'], 3)
         c5 = chg_ago(lst, q['px'], 5)
