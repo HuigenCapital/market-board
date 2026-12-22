@@ -223,7 +223,7 @@ def fetch_kline(code, n=KLINE_N):
     """腾讯前复权日线 → {'d','dt','c'}；失败用新浪（不复权）兜底"""
     try:
         u = 'https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=%s,day,,,%d,qfq' % (code, n)
-        d = jget(u, retries=1, sleep=0.4)
+        d = jget(u, retries=1, sleep=0.3, timeout=8)
         node = (d.get('data') or {}).get(code) or {}
         arr = node.get('qfqday') or node.get('day') or []
         dt, cl = [], []
@@ -240,7 +240,7 @@ def fetch_kline(code, n=KLINE_N):
     try:
         su = ('https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData'
               '?symbol=%s&scale=240&ma=no&datalen=%d' % (code, n))
-        raw = get(su, {'Referer': 'https://finance.sina.com.cn/'}).decode('utf-8', 'ignore')
+        raw = get(su, {'Referer': 'https://finance.sina.com.cn/'}, retries=1, timeout=8).decode('utf-8', 'ignore')
         arr = json.loads(raw) if raw.strip().startswith('[') else []
         dt = [str(x.get('day'))[:10].replace('-', '') for x in arr if x.get('close')]
         cl = [round(float(x.get('close')), 3) for x in arr if x.get('close')]
@@ -401,8 +401,12 @@ def main():
             stale.append((pri, c))
         stale.sort()
         n = 0
+        t_budget = time.time()
         for _, c in stale:
             if n >= KLINE_PER_RUN:
+                break
+            if time.time() - t_budget > 25:
+                print('kline time budget reached', n)
                 break
             k = fetch_kline(c)
             kt[c] = today
