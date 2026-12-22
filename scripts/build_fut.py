@@ -267,9 +267,14 @@ def main():
         q = parse_nf(f)
         if not q or not q['last']:
             continue
-        base = q['preset'] or q['pre'] or q['last']
-        pct = (q['last'] / base - 1) * 100 if base else 0
         bars = H.get(code) or []
+        # 夜盘时新浪的昨收/昨结算会置 0，回退用缓存里的上一根日线收盘作基准
+        base = q['preset'] or q['pre']
+        if not base and bars and bars[-1][0] <= q['date']:
+            base = bars[-1][1]
+        if not base:
+            base = q['last']
+        pct = (q['last'] / base - 1) * 100 if base else 0
         # 历史锚点：最后一条早于行情日期的记录
         prev = [b for b in bars if b[0] < q['date']]
         oi_chg = d5 = d20 = None
@@ -314,6 +319,8 @@ def main():
             bars.append([row['date'], row['px'], row['oi']])
             added += 1
         elif bars[-1][0] == row['date']:
+            if sess == '夜盘':
+                continue  # 夜盘不覆盖当日收盘价，只保留日盘收盘作次日基准
             bars[-1] = [row['date'], row['px'], row['oi']]
         if len(bars) > HIST_KEEP:
             del bars[:len(bars) - HIST_KEEP]
