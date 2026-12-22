@@ -614,7 +614,7 @@ def main():
     dev_list, trig_next, trig_today = [], [], []
     for r in rows:
         up = r['rule'] in ('10日100%', '30日200%')
-        if up and (r['comp'] >= 0.15 or r['hot']):
+        if up and r['comp'] >= 0.30:
             dev_list.append(r)
         if r.get('need') is not None and r['need'] > 0 and r['comp'] < 1:
             if up and r['need'] <= r['cap']:
@@ -663,7 +663,7 @@ def main():
         if e.get('c') not in stocks:
             stocks[e['c']] = {'n': e.get('n') or '', 'first': today, 'last': today}
 
-    ch1 = save_if_changed(OUT_FILE, out)
+    ch1 = save_if_changed(OUT_FILE, out, skip=())
     ch2 = save_if_changed(POOL_FILE, pool, skip=())
     print('alert v2 rows', len(rows), 'dev', len(dev_list), 'next', len(trig_next), 'today', len(trig_today),
           'events', len(events), 'active', len(active), 'pool', len(stocks), '| out', 'saved' if ch1 else 'same',
