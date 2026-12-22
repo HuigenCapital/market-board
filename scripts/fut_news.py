@@ -129,7 +129,7 @@ def update(stamp=None):
             'id': sid, 'ts': ts,
             't': datetime.datetime.fromtimestamp(ts, CN).strftime('%H:%M'),
             'ti': txt[:150],
-            'tags': tags[:4],
+            'tags': tags[:6],
             'imp': int(it.get('imp') or 0),
         })
     out.sort(key=lambda x: -x['ts'])
