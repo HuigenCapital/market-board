@@ -346,3 +346,15 @@ main{grid-column:2;margin:0;max-width:1180px}
 .fut-chip.up{color:#ff5c5c;border-color:#5b2b2b}
 .fut-chip.down{color:#22c55e;border-color:#204a30}
 @media(max-width:700px){ .fut-t-cell{flex:0 0 74px} }
+
+/* ---- 左侧导航：二级手风琴 ---- */
+.side-group{display:flex;flex-direction:column;gap:4px}
+.side-tab{display:flex;align-items:center;justify-content:space-between;width:100%;gap:8px;text-align:left}
+.side-caret{font-size:10px;opacity:.75}
+.side-sub{display:none;flex-direction:column;gap:2px;margin:0 0 4px;padding-left:6px;border-left:1px solid #1d2330}
+.side-group.open .side-sub{display:flex}
+@media(max-width:760px){
+  .side{flex-direction:column;align-items:stretch;gap:4px;padding:6px 8px;position:static;min-height:0;z-index:auto}
+  .side-sub{flex-direction:column;overflow:visible;white-space:normal;margin-top:0}
+  .side-a{padding:5px 10px;font-size:12.5px}
+}

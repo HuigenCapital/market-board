@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>期货 · 盘中异动</title>
+<link rel="stylesheet" href="style.css?v=202612222040">
+</head>
+<body data-page="fut_live">
+<header>
+  <div class="brand">📈 金融动态看板</div>
+  <div class="hstat">
+    <button id="btn-bell" class="btn">🔔 开启期货通知</button>
+    <span id="fut-sess" class="badge">休市</span><span id="clock" class="mono">--:--:--</span>
+  </div>
+</header>
+
+<aside class="side" id="side"></aside>
+
+<main>
+  <section class="card">
+    <div class="al-tabsrow">
+      <span class="hint">每分钟扫描：3 分钟涨跌 ≥0.8%（股指 0.4%）、3 分钟持仓变化 ≥2%、日内跨越 ±2/4/6%</span>
+      <span class="al-upd" id="fut-upd"></span>
+    </div>
+    <div id="fl-events"></div>
+  </section>
+
+  <section class="card">
+    <div class="card-h">股指主力 <span class="hint">IF / IH / IC / IM</span></div>
+    <div id="fl-idx"></div>
+  </section>
+
+  <section class="card">
+    <div class="card-h">3 分钟异动榜 <span class="hint">按 3 分钟波动幅度排序</span></div>
+    <div class="al-head"><span class="al-c-name">品种</span><span class="al-c-num">现价</span>
+      <span class="al-c-num">3分钟</span><span class="al-c-num al-hide-sm">5分钟</span>
+      <span class="al-c-num">日涨跌</span><span class="al-c-num al-hide-sm">仓3分</span></div>
+    <div id="fl-movers"></div>
+  </section>
+
+  <section class="card">
+    <div class="card-h">日内领涨 <span class="hint">主力连续 · 涨跌按昨结算</span></div>
+    <div id="fl-up"></div>
+  </section>
+
+  <section class="card">
+    <div class="card-h">日内领跌</div>
+    <div id="fl-dn"></div>
+  </section>
+</main>
+
+<div id="toasts"></div>
+
+<script src="nav.js?v=202612222040"></script>
+<script src="fut_live.js?v=202612222040"></script>
+</body>
+</html>

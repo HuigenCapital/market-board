@@ -23,6 +23,8 @@ DATA = os.path.join(ROOT, 'data')
 OUT_FILE = os.path.join(DATA, 'fut.json')
 HIST_FILE = os.path.join(DATA, 'fut_hist.json')
 ALERT_FILE = os.path.join(DATA, 'fut_alert.json')
+LIVE_FILE = os.path.join(DATA, 'fut_live.json')
+SNAP_FILE = os.path.join(DATA, 'fut_snap.json')
 
 REF_SINA = {'Referer': 'https://finance.sina.com.cn/'}
 
@@ -235,6 +237,12 @@ def session_of(now):
 
 def main():
     now = datetime.datetime.now(CN)
+    _fk = os.environ.get('FUT_NOW')
+    if _fk:
+        try:
+            now = datetime.datetime.strptime(_fk, '%Y%m%d%H%M').replace(tzinfo=CN)
+        except Exception:
+            pass
     today = now.strftime('%Y%m%d')
     stamp = now.strftime('%Y-%m-%d %H:%M:%S')
     sess = session_of(now)
@@ -384,6 +392,7 @@ def main():
 
     # 5) 股指基差
     basis = []
+    idx_live = []
     idxm = {c: m.replace('0', '') for c, m in [(c, c) for c, _n, _s in IDX_FUT]}
     idx_months = month_list(5)
     cq = []
@@ -414,6 +423,9 @@ def main():
                          'exp': '%04d-%02d-%02d' % (exp.year, exp.month, exp.day)})
         rows.sort(key=lambda x: x['m'])
         basis.append({'c': c, 'n': label, 'spot': s_px, 'spotpct': round(sp.get('pct') or 0, 2), 'rows': rows})
+        if rows:
+            mr = max(rows, key=lambda x: x.get('vol') or 0)
+            idx_live.append({'c': c, 'n': label, 'px': mr['px'], 'pct': mr['pct'], 'oi': mr['oi'], 'm': mr['m']})
 
     # 6) 中金所会员持仓（每日一次）
     members = cache.get('members') or {}
@@ -506,6 +518,132 @@ def main():
                 stocks.append({'c': sc, 'n': v['n'], 'px': round(v['px'], 2), 'pct': round(v['pct'], 2)})
         gmap.append({'g': g, 'comms': comms, 'stocks': stocks})
 
+    # 8) 盘中异动（分钟级）
+    live = load_json(LIVE_FILE, {})
+    if not isinstance(live.get('events'), list):
+        live = {'events': []}
+    if live.get('day') != today:
+        live['day'] = today
+        live['keys'] = []
+    evs = live['events']
+    dkeys = set(live.get('keys') or [])
+    snap = load_json(SNAP_FILE, {})
+    if snap.get('d') != today or not isinstance(snap.get('s'), dict):
+        snap = {'d': today, 's': {}}
+    S = snap['s']
+    hm = now.strftime('%H%M')
+    nowm = now.hour * 60 + now.minute
+
+    live_q = {}
+    for r in board:
+        live_q[r['c']] = {'n': r['n'], 'g': r['g'], 'px': r['px'], 'pct': r['pct'], 'oi': r['oi'], 'idx': False}
+    for r in idx_live:
+        live_q[r['c']] = {'n': r['n'] + '股指', 'g': '股指', 'px': r['px'], 'pct': r['pct'], 'oi': r['oi'], 'idx': True}
+
+    if sess != '休市':
+        for code, q in live_q.items():
+            lst = S.setdefault(code, [])
+            if not lst or lst[-1][0] != hm:
+                lst.append([hm, round(q['px'], 3), round(q['oi'], 1)])
+            if len(lst) > 150:
+                del lst[:len(lst) - 150]
+
+    def _m(h4):
+        return int(h4[:2]) * 60 + int(h4[2:])
+
+    def chg_ago(lst, cur, mins):
+        if not cur:
+            return None
+        for s in reversed(lst):
+            if s[0] == hm:
+                continue
+            d = nowm - _m(s[0])
+            if d < -600:
+                d += 1440
+            if d >= mins:
+                return (cur / s[1] - 1) * 100 if s[1] else None
+            if d < 0:
+                break
+        return None
+
+    def oi_ago(lst, cur, mins):
+        if not cur:
+            return None
+        for s in reversed(lst):
+            if s[0] == hm:
+                continue
+            d = nowm - _m(s[0])
+            if d < -600:
+                d += 1440
+            if d >= mins:
+                return (cur / s[2] - 1) * 100 if s[2] else None
+            if d < 0:
+                break
+        return None
+
+    last_ts = {}
+    for e in evs:
+        last_ts[(e.get('c'), e.get('ty'))] = e.get('ts') or 0
+    new_live = []
+
+    def add_live(code, ty, val, q, cool=1200):
+        k = (code, ty)
+        if time.time() - float(last_ts.get(k, 0)) < cool:
+            return
+        last_ts[k] = time.time()
+        new_live.append({'id': '%s-%s-%d' % (today, code, int(time.time() * 1000)), 'd': today, 't': now.strftime('%H:%M'),
+                         'c': code, 'n': q['n'], 'g': q['g'], 'ty': ty, 'v': round(val, 2), 'px': q['px'],
+                         'pct': round(q['pct'], 2), 'ts': time.time()})
+
+    movers = []
+    for code, q in live_q.items():
+        lst = S.get(code) or []
+        c3 = chg_ago(lst, q['px'], 3)
+        c5 = chg_ago(lst, q['px'], 5)
+        o3 = oi_ago(lst, q['oi'], 3)
+        if sess != '休市' and lst:
+            th = 0.4 if q['idx'] else 0.8
+            if c3 is not None:
+                if c3 >= th:
+                    add_live(code, '3分急拉', c3, q)
+                elif c3 <= -th:
+                    add_live(code, '3分急跌', c3, q)
+            if o3 is not None and abs(o3) >= (1.0 if q['idx'] else 2.0):
+                add_live(code, '快增仓' if o3 > 0 else '快减仓', o3, q)
+            for lv in (2, 4, 6):
+                key = '%s|%s|%d' % (today, code, lv)
+                if q['pct'] >= lv and key not in dkeys:
+                    dkeys.add(key)
+                    add_live(code, '涨≥%d%%' % lv, q['pct'], q, cool=0)
+                if q['pct'] <= -lv and key not in dkeys:
+                    dkeys.add(key)
+                    add_live(code, '跌≥%d%%' % lv, q['pct'], q, cool=0)
+        movers.append({'c': code, 'n': q['n'], 'g': q['g'], 'px': q['px'], 'pct': round(q['pct'], 2),
+                       'chg3': round(c3, 2) if c3 is not None else None,
+                       'chg5': round(c5, 2) if c5 is not None else None,
+                       'oi3': round(o3, 2) if o3 is not None else None})
+    if new_live:
+        evs.extend(new_live)
+    evs.sort(key=lambda x: -(x.get('ts') or 0))
+    evs = [e for e in evs if (e.get('d') or '') >= (now - datetime.timedelta(days=1)).strftime('%Y%m%d')][:120]
+    live['events'] = evs
+    live['keys'] = sorted(dkeys)
+    for k in list(S.keys()):
+        if not S[k]:
+            del S[k]
+
+    day_sorted = sorted(board, key=lambda x: -x['pct'])
+    live_out = {
+        'updated': stamp, 'trade_date': today, 'session': sess,
+        'idx': idx_live,
+        'movers': sorted([m for m in movers if m['chg3'] is not None], key=lambda x: -abs(x['chg3']))[:24],
+        'day_up': [{'c': r['c'], 'n': r['n'], 'g': r['g'], 'px': r['px'], 'pct': r['pct'], 'oi_pct': r['oi_pct']} for r in day_sorted[:8]],
+        'day_dn': [{'c': r['c'], 'n': r['n'], 'g': r['g'], 'px': r['px'], 'pct': r['pct'], 'oi_pct': r['oi_pct']} for r in day_sorted[-8:][::-1]],
+        'events': evs[:60],
+    }
+    save_json(LIVE_FILE, live_out)
+    save_json(SNAP_FILE, snap)
+
     out = {
         'updated': stamp,
         'trade_date': today,
@@ -523,7 +661,7 @@ def main():
     save_json(HIST_FILE, hist)
     save_json(ALERT_FILE, alert_db)
     save_json(os.path.join(DATA, 'fut_cache.json'), cache)
-    print('fut board %d alerts %d term %d hist %d new_ev %d' % (len(board), len(events), len(term_rows), len(H), len(new_ev)))
+    print('fut board %d alerts %d term %d hist %d new_ev %d live %d' % (len(board), len(events), len(term_rows), len(H), len(new_ev), len(live_out['events'])))
 
 
 if __name__ == '__main__':
