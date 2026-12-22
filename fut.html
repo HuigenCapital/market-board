@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>期货 · 商品看板</title>
+<link rel="stylesheet" href="style.css?v=202612221949">
+</head>
+<body data-page="board">
+<header>
+  <div class="brand">📈 金融动态看板</div>
+  <div class="hstat"><span id="fut-sess" class="badge">休市</span><span id="clock" class="mono">--:--:--</span></div>
+</header>
+
+<aside class="side" id="side"></aside>
+
+<main>
+  <section class="card">
+    <div class="al-tabsrow">
+      <span class="hint">商品主力（连续合约）· 涨跌按昨结算 · 持仓变化较上一交易日</span>
+      <span class="al-upd" id="fut-upd"></span>
+    </div>
+  </section>
+  <div id="fut-board"></div>
+</main>
+
+<script src="nav.js?v=202612221949"></script>
+<script src="fut.js?v=202612221949"></script>
+</body>
+</html>

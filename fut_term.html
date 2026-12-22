@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>期货 · 期限结构</title>
+<link rel="stylesheet" href="style.css?v=202612221949">
+</head>
+<body data-page="term">
+<header>
+  <div class="brand">📈 金融动态看板</div>
+  <div class="hstat"><span id="fut-sess" class="badge">休市</span><span id="clock" class="mono">--:--:--</span></div>
+</header>
+
+<aside class="side" id="side"></aside>
+
+<main>
+  <section class="card">
+    <div class="al-tabsrow">
+      <span class="hint">近月→主力、主力→远月 升贴水（正为远月贵＝升水/contango，负为贴水/back）</span>
+      <span class="al-upd" id="fut-upd"></span>
+    </div>
+    <div id="fut-term"></div>
+  </section>
+</main>
+
+<script src="nav.js?v=202612221949"></script>
+<script src="fut.js?v=202612221949"></script>
+</body>
+</html>

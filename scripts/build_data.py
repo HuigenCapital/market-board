@@ -497,6 +497,13 @@ def main():
     except Exception as e:
         print('alert fail', e)
 
+    # ---- 期货数据（商品主力/异动/期限结构/股指基差/板块映射）----
+    try:
+        import build_fut
+        build_fut.main()
+    except Exception as e:
+        print('fut fail', e)
+
 
 if __name__ == '__main__':
     main()
