@@ -1,34 +1,55 @@
 # -*- coding: utf-8 -*-
-"""异动提醒 数据构建（由 build_data.py 每分钟顺带调用，纯标准库）
+"""异动提醒 数据构建 v2（口径对齐开盘啦「异动提醒」）
 
 产出 data/alert.json:
-  serious  严重异动（交易所口径，来自龙虎榜「严重异常」上榜原因，当日/最近披露日）
-  monitor  重点监控观察池（近 30 日出现过严重异常的个股，含发生日期与次数）
-  dev      热门股偏离值（涨幅榜前 25 + 上述名单，实时价格 vs 指数同区间涨跌）
-  hist     历史累积（存 data/alert_pool.json，含 kline 缓存，避免每分钟重复拉日线）
+  tomorrow  明日涨幅至涨停即可触发「严重异动」的个股（需涨 <= 涨停幅度）
+  todayTop  今日涨幅至涨停即可触发「严重异动」的个股（触发价相对昨收 <= 涨停幅度）
+  recent    近期严重异动记录（触发严重异动 / 停牌，含次日涨幅）
+  dev       热门股偏离值（按 偏离值/阈值 完成度排序，主导规则 10日100% / 30日200%）
+  monitor   重点监控：监管期证券（监管中）+ 历史监管证券（按严重异动次日 +10 个交易日推算）
 
-口径说明:
-  偏离值 = 个股 N 日涨幅 − 对应指数 N 日涨幅；N=3/10（交易日，前复权收盘）
-  基准指数: 沪主板->上证指数, 深主板->深证成指, 创业板->创业板指, 科创板->科创50, 北交所->北证50
-  阈值仅为常见参考线（3日 ±20%/±30%、10日 100%），最终以交易所公告为准
+口径（已用开盘啦 2026-12-22 截图逐条校验）:
+  涨幅偏离值 = (现价/窗口最低收盘 - 1) - (基准指数同期涨幅)
+    窗口取 N 个交易日 = N+1 根收盘（含今日），基准取窗口内最低收盘那天
+    基准指数: 沪主板→上证指数 / 科创板→科创50 / 深主板→深证综指 / 创业板→创业板综 / 北交所→北证50
+  严重异动阈值: 10日 +100% / 30日 +200%（反向 10日 -50% / 30日 -70%）
+  偏离值空间(需涨%) = (1+阈值+指数涨幅) / (1+当前偏离+指数涨幅) - 1
+  监管期 = 严重异动次一交易日起 10 个交易日（停牌核查的从复牌日起算）
+
+数据:
+  data/alert_pool.json  持久池（股票名单 / 日线缓存 / 事件记录），跨日滚动
+  data/alert.json       前端读取
 """
 import json, os, sys, time, datetime, urllib.request
 
 UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'
 EM_UT = '7eea3edcaed734bea9cbfc24409ed989'
-CN_NOW = datetime.timezone(datetime.timedelta(hours=8))
+CN = datetime.timezone(datetime.timedelta(hours=8))
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 DATA = os.path.join(ROOT, 'data')
 POOL_FILE = os.path.join(DATA, 'alert_pool.json')
 OUT_FILE = os.path.join(DATA, 'alert.json')
+LHB_FILE = os.path.join(DATA, 'lhb.json')
 
-IDX = {'sh': 'sh000001', 'sz': 'sz399001', 'cy': 'sz399006', 'kc': 'sh000688', 'bj': 'bj899050'}
-IDX_CODE = sorted(set(IDX.values())) + ['sz399001']
-NEED_BARS = 32      # 至少 31 根前复权收盘（算 30 日累计偏离）
-KEEP_POOL_DAYS = 40
+KLINE_N = 62          # 日线缓存根数（≈3 个月）
+SCAN_DAYS = 40        # 事件扫描回看交易日数
+POOL_MAX = 110        # 池子上限
+KEEP_EVENT_DAYS = 80  # 事件保留天数
+KEEP_STOCK_DAYS = 40  # 无热度股票保留天数
+KLINE_PER_RUN = 15    # 每轮最多补多少只日线
+KLINE_SLEEP = 0.32
+
+IDX_MAIN = 'sh000001'
+IDX_ALL = ['sh000001', 'sh000688', 'sz399106', 'sz399102', 'bj899050']
+# 开盘啦样本里出现过的近期严重异动/监管期个股，用于历史初始化
+SEED = ['sh688489', 'sh603030', 'sz301391', 'sz002685', 'sz002148']
+
+RULES_UP = [(10, 100, '10日100%'), (30, 200, '30日200%')]
+RULES_DN = [(10, -50, '10日-50%'), (30, -70, '30日-70%')]
 
 
-def get(url, headers=None, retries=2, timeout=12, sleep=1.2):
+# ---------------- 基础 ----------------
+def get(url, headers=None, retries=2, timeout=12, sleep=1.0):
     h = {'User-Agent': UA}
     if headers:
         h.update(headers)
@@ -54,8 +75,7 @@ def load_json(path, default):
         return default
 
 
-def save_if_changed(path, obj):
-    """除 updated 外内容没变就不写盘（避免空提交）"""
+def save_if_changed(path, obj, skip=('updated',)):
     old = None
     try:
         with open(path, encoding='utf-8') as f:
@@ -64,8 +84,9 @@ def save_if_changed(path, obj):
         pass
     a = dict(obj)
     b = dict(old or {})
-    a.pop('updated', None)
-    b.pop('updated', None)
+    for k in skip:
+        a.pop(k, None)
+        b.pop(k, None)
     if old is not None and json.dumps(a, sort_keys=True, ensure_ascii=False) == json.dumps(b, sort_keys=True, ensure_ascii=False):
         return False
     with open(path, 'w', encoding='utf-8') as f:
@@ -84,20 +105,39 @@ def cn_code(c):
     return 'bj' + c
 
 
-def bench_of(code):
-    if code.startswith('sh688'):
-        return IDX['kc']
-    if code.startswith('sz300') or code.startswith('sz301'):
-        return IDX['cy']
+def bench_of(c):
+    if c.startswith('sh688'):
+        return 'sh000688'
+    if c.startswith('sz30'):
+        return 'sz399102'
+    if c.startswith('bj'):
+        return 'bj899050'
+    if c.startswith('sh'):
+        return 'sh000001'
+    return 'sz399106'
+
+
+def cap_of(code, name):
+    if 'ST' in (name or ''):
+        return 5
     if code.startswith('bj'):
-        return IDX['bj']
-    if code.startswith('sh'):
-        return IDX['sh']
-    return IDX['sz']
+        return 30
+    if code.startswith('sh688') or code.startswith('sz300') or code.startswith('sz301'):
+        return 20
+    return 10
 
 
-# ---------------- 涨幅榜（热门池来源） ----------------
-def fetch_top_gainers(pz=25):
+def dminus(d, n):
+    """YYYYMMDD 减 n 天"""
+    try:
+        dt = datetime.datetime.strptime(d, '%Y%m%d') - datetime.timedelta(days=n)
+        return dt.strftime('%Y%m%d')
+    except Exception:
+        return d
+
+
+# ---------------- 行情源 ----------------
+def fetch_gainers(pz=60):
     u = ('https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=%d&po=1&np=1&fltt=2&invt=2&fid=f3'
          '&fs=m:0+t:6,m:0+t:80,m:1+t:2,m:1+t:23&fields=f2,f3,f12,f14' % pz)
     try:
@@ -108,83 +148,62 @@ def fetch_top_gainers(pz=25):
         out = []
         for x in diff:
             n = str(x.get('f14') or '')
-            if not n or 'ST' in n or '退' in n:
+            if not n or '退' in n:
                 continue
             out.append({'c': cn_code(x.get('f12')), 'n': n, 'pct': x.get('f3')})
         if out:
             return out
     except Exception as e:
-        print('gainers em fail', e)
-    # 新浪涨幅榜兜底
-    su = ('https://vip.stock.finance.sina.com.cn/quotes_service/api/json_v2.php/Market_Center.getHQNodeData'
-          '?page=1&num=%d&sort=changepercent&asc=0&node=hs_a&symbol=&_s_r_a=page' % (pz + 10))
-    raw = get(su, {'Referer': 'https://finance.sina.com.cn/'}).decode('gbk', 'ignore')
-    arr = json.loads(raw) if raw.strip().startswith('[') else []
-    out = []
-    for x in arr:
-        n = str(x.get('name') or '')
-        if not n or 'ST' in n or '退' in n:
-            continue
-        out.append({'c': cn_code(x.get('symbol') or x.get('code')), 'n': n, 'pct': float(x.get('changepercent') or 0)})
-        if len(out) >= pz:
-            break
-    return out
-
-
-# ---------------- 严重异动（龙虎榜上榜原因） ----------------
-def fetch_serious():
-    """从 data/lhb.json 的 why 文本里筛「严重异常」条目"""
-    d = load_json(os.path.join(DATA, 'lhb.json'), {})
-    rows = d.get('rows') or []
-    out = []
-    for r in rows:
-        why = str(r.get('why') or '')
-        if '严重异常' in why:
-            out.append({
-                'c': cn_code(r.get('c')), 'n': r.get('n'), 'pct': r.get('pct'),
-                'net': r.get('net'), 'amt': r.get('amt'), 'turn': r.get('turn'), 'why': why
-            })
-    # 去重（同一只可能多条原因）
-    seen, uniq = set(), []
-    for x in out:
-        if x['c'] in seen:
-            continue
-        seen.add(x['c'])
-        uniq.append(x)
-    return str(d.get('date') or ''), uniq
-
-
-# ---------------- 日线缓存 ----------------
-def fetch_closes(code, n=40):
+        print('gainers em fail', str(e)[:80])
     try:
-        u = 'https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=%s,day,,,%d,qfq' % (code, n)
-        d = jget(u)
-        node = (d.get('data') or {}).get(code) or {}
-        arr = node.get('qfqday') or node.get('day') or []
-        closes = []
-        for r in arr:
-            try:
-                closes.append(round(float(r[2]), 3))
-            except Exception:
+        su = ('https://vip.stock.finance.sina.com.cn/quotes_service/api/json_v2.php/Market_Center.getHQNodeData'
+              '?page=1&num=%d&sort=changepercent&asc=0&node=hs_a&symbol=&_s_r_a=page' % (pz + 20))
+        raw = get(su, {'Referer': 'https://finance.sina.com.cn/'}).decode('gbk', 'ignore')
+        arr = json.loads(raw) if raw.strip().startswith('[') else []
+        out = []
+        for x in arr:
+            n = str(x.get('name') or '')
+            if not n or '退' in n:
                 continue
-        if len(closes) >= 3:
-            return closes[-n:]
+            out.append({'c': cn_code(x.get('symbol') or x.get('code')), 'n': n, 'pct': float(x.get('changepercent') or 0)})
+            if len(out) >= pz:
+                break
+        return out
     except Exception as e:
-        print('tx kline fail', code, e)
-    # 新浪兜底（不复权，短窗口可接受）
-    su = ('https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData'
-          '?symbol=%s&scale=240&ma=no&datalen=%d' % (code, n))
-    raw = get(su, {'Referer': 'https://finance.sina.com.cn/'}).decode('utf-8', 'ignore')
-    arr = json.loads(raw) if raw.strip().startswith('[') else []
-    return [round(float(x.get('close')), 3) for x in arr if x.get('close')][-n:]
+        print('gainers sina fail', str(e)[:80])
+        return []
+
+
+def fetch_zt(date):
+    """当日涨停池（东财 push2ex）：code -> {'n','lbc'}"""
+    u = ('https://push2ex.eastmoney.com/getTopicZTPool?ut=%s&dpt=wz.ztzt&Pageindex=0&pagesize=200'
+         '&sort=fbt:asc&date=%s' % (EM_UT, date))
+    try:
+        d = jget(u, {'Referer': 'https://quote.eastmoney.com/'})
+        pool = (d.get('data') or {}).get('pool') or []
+        out = {}
+        for x in pool:
+            c = cn_code(x.get('c'))
+            try:
+                lbc = int(x.get('lbc') or 1)
+            except Exception:
+                lbc = 1
+            out[c] = {'n': str(x.get('n') or ''), 'lbc': lbc}
+        return out
+    except Exception as e:
+        print('zt fail', str(e)[:80])
+        return {}
 
 
 def batch_quote(codes):
-    """qt.gtimg.cn 批量快照：一次可取几十只"""
     out = {}
-    for i in range(0, len(codes), 50):
-        part = codes[i:i + 50]
-        raw = get('https://qt.gtimg.cn/q=' + ','.join(part)).decode('gbk', 'ignore')
+    for i in range(0, len(codes), 60):
+        part = codes[i:i + 60]
+        try:
+            raw = get('https://qt.gtimg.cn/q=' + ','.join(part)).decode('gbk', 'ignore')
+        except Exception as e:
+            print('quote fail', str(e)[:60])
+            continue
         for seg in raw.split(';'):
             if '~' not in seg:
                 continue
@@ -194,276 +213,462 @@ def batch_quote(codes):
                 continue
             try:
                 out[m] = {'px': float(f[3] or 0), 'pct': float(f[32] or 0), 'pre': float(f[4] or 0),
-                          'n': f[1], 'd': (f[30] or '')[:8]}
+                          'n': f[1], 'd': (f[30] or '')[:8].replace('-', '')}
             except Exception:
                 continue
     return out
 
 
-def fetch_industry(code):
-    """所属行业（东财 F10 ssbk）：取 BOARD_RANK=2 的二级行业，退化到 1 / 3"""
-    sym = ('SH' if code.startswith('sh') else ('SZ' if code.startswith('sz') else 'BJ')) + code[2:]
-    url = 'https://emweb.securities.eastmoney.com/PC_HSF10/CoreConception/PageAjax?code=' + sym
-    req = urllib.request.Request(url, headers={'User-Agent': UA, 'Referer': 'https://emweb.securities.eastmoney.com/'})
-    d = json.loads(urllib.request.urlopen(req, timeout=20).read().decode('utf-8', 'replace'))
-    boards = d.get('ssbk') or []
-    pick = {}
-    for b in boards:
-        rk = b.get('BOARD_RANK')
-        nm = (b.get('BOARD_NAME') or '').strip()
-        if rk and nm and rk not in pick:
-            pick[rk] = nm
-    return pick.get(2) or pick.get(1) or pick.get(3) or ''
+def fetch_kline(code, n=KLINE_N):
+    """腾讯前复权日线 → {'d','dt','c'}；失败用新浪（不复权）兜底"""
+    try:
+        u = 'https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=%s,day,,,%d,qfq' % (code, n)
+        d = jget(u, retries=1, sleep=0.4)
+        node = (d.get('data') or {}).get(code) or {}
+        arr = node.get('qfqday') or node.get('day') or []
+        dt, cl = [], []
+        for r in arr:
+            try:
+                dt.append(str(r[0])[:10].replace('-', ''))
+                cl.append(round(float(r[2]), 3))
+            except Exception:
+                continue
+        if len(cl) >= 10:
+            return {'d': dt[-1], 'dt': dt, 'c': cl}
+    except Exception as e:
+        print('tx kline fail', code, str(e)[:50])
+    try:
+        su = ('https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData'
+              '?symbol=%s&scale=240&ma=no&datalen=%d' % (code, n))
+        raw = get(su, {'Referer': 'https://finance.sina.com.cn/'}).decode('utf-8', 'ignore')
+        arr = json.loads(raw) if raw.strip().startswith('[') else []
+        dt = [str(x.get('day'))[:10].replace('-', '') for x in arr if x.get('close')]
+        cl = [round(float(x.get('close')), 3) for x in arr if x.get('close')]
+        if len(cl) >= 10:
+            return {'d': dt[-1], 'dt': dt, 'c': cl}
+    except Exception as e:
+        print('sina kline fail', code, str(e)[:50])
+    return None
 
 
-def cap_of(code, name):
-    """涨跌幅限制（%）：ST 5 / 北交所 30 / 科创创业板 20 / 主板 10"""
-    if 'ST' in (name or ''):
-        return 5
-    if code.startswith('bj'):
-        return 30
-    if code.startswith('sh688') or code.startswith('sz300') or code.startswith('sz301'):
-        return 20
-    return 10
-
-
-def window_dev(cl, icl, n):
-    """窗口内最大涨幅偏离（复利）：起点取近 n 个交易日中收盘最低那天（对齐开盘啦口径）
-
-    返回 (已累偏离%, base 价, 指数起点到今天的涨幅, 距低点交易日数)
-    """
-    n = min(n, len(cl), len(icl))
-    if n < 3:
+# ---------------- 偏离值 ----------------
+def dev_of(cl, ids, imap, w, thr):
+    """窗口 N 日 = w+1 根收盘，基准取窗口内最低（thr>0）或最高（thr<0）收盘那天
+    返回 (dev%, idxret, days_since_base, need%)，数据不足返回 None"""
+    if len(cl) < w + 1:
         return None
-    w = cl[-n:]
-    iw = icl[-n:]
-    j = min(range(n), key=lambda k: w[k])
-    base = w[j]
-    ib = iw[j]
-    if not base or not ib or not cl[-1]:
+    seg = cl[-(w + 1):]
+    dts = ids[-(w + 1):]
+    vals = [imap.get(d) for d in dts]
+    if any(v is None for v in vals):
         return None
-    idxret = iw[-1] / ib - 1
+    j = seg.index(min(seg)) if thr > 0 else seg.index(max(seg))
+    base = seg[j]
+    ib = vals[j]
+    inow = vals[-1]
+    if not base or not ib:
+        return None
+    idxret = inow / ib - 1
     dev = (cl[-1] / base - 1 - idxret) * 100
-    return dev, base, idxret, n - 1 - j
+    denom = 1 + dev / 100.0 + idxret
+    need = None
+    if denom > 0:
+        need = ((1 + thr / 100.0 + idxret) / denom - 1) * 100
+    return dev, idxret, len(seg) - 1 - j, need
 
 
-def need_pct(cl, icl, n, thr):
-    """明日需涨多少（%）才能让 n 日偏离值累计达到 thr（→ 严重异动）"""
-    r = window_dev(cl, icl, n)
-    if not r:
-        return None, None
-    dev, base, idxret, _ = r
-    need = ((base / cl[-1]) * (1 + thr / 100.0 + idxret) - 1) * 100
-    return round(need, 2), round(dev, 2)
+def lbc_tag(cl, cap):
+    """连板标签：今日 N连板 / 昨N连板"""
+    def lim(i):
+        try:
+            return (cl[i] / cl[i - 1] - 1) * 100 >= cap - 0.6
+        except Exception:
+            return False
+    n = 0
+    i = len(cl) - 1
+    while i >= 1 and lim(i):
+        n += 1
+        i -= 1
+    if n >= 1:
+        return ('%d连板' % n) if n >= 2 else '首板'
+    m = 0
+    i = len(cl) - 2
+    while i >= 1 and lim(i):
+        m += 1
+        i -= 1
+    if m >= 1:
+        return ('昨%d连板' % m) if m >= 2 else '昨首板'
+    return ''
+
+
+def series_of(k, q, qd):
+    """缓存日线 + 今日实时价 → 日期/收盘序列"""
+    dt = list(k.get('dt') or [])
+    cl = list(k.get('c') or [])
+    if qd and q and q.get('px') and q.get('d') == qd and (not dt or dt[-1] < qd):
+        dt.append(qd)
+        cl.append(round(float(q['px']), 3))
+    return dt, cl
 
 
 def main():
-    now = datetime.datetime.now(CN_NOW)
+    now = datetime.datetime.now(CN)
     stamp = now.strftime('%Y-%m-%d %H:%M:%S')
     today = now.strftime('%Y%m%d')
+    hm = now.hour * 60 + now.minute
 
-    pool = load_json(POOL_FILE, {'date': '', 'stocks': {}, 'idx': {}, 'hist': {}})
-    if not isinstance(pool, dict):
-        pool = {'date': '', 'stocks': {}, 'idx': {}, 'hist': {}}
-    pool.setdefault('stocks', {})
-    pool.setdefault('idx', {})
-    pool.setdefault('hist', {})
-    pool.setdefault('ind', {})
-    if pool.get('date') != today:
-        # 跨日：清掉旧 stock 缓存（保留 hist / ind）
-        pool['stocks'] = {}
-        pool['idx'] = {}
-        pool['date'] = today
+    pool = load_json(POOL_FILE, {})
+    if pool.get('v') != 2:
+        pool = {'v': 2, 'stocks': {}, 'k': {}, 'idx': {}, 'events': [], 'kt': {}}
+    for key, dv in (('stocks', {}), ('k', {}), ('idx', {}), ('kt', {})):
+        if not isinstance(pool.get(key), dict):
+            pool[key] = dv
+    if not isinstance(pool.get('events'), list):
+        pool['events'] = []
 
-    lhb_date, serious = fetch_serious()
-    lhb_date = str(lhb_date or '').replace('-', '')
-    hist = pool['hist']
+    # ---- 数据源 ----
+    gainers = fetch_gainers(60)
+    # 交易日判断先看指数快照
+    quotes = batch_quote([IDX_MAIN] + IDX_ALL)
+    q0 = quotes.get(IDX_MAIN) or {}
+    qd = str(q0.get('d') or '')
+    after_close = hm >= 15 * 60 + 5
+    if qd == today and after_close:
+        target = today
+    elif qd == today:
+        idt = (pool['idx'].get(IDX_MAIN) or {}).get('dt') or []
+        prevs = [d for d in idt if d < today]
+        target = prevs[-1] if prevs else today
+    else:
+        target = qd or today
 
-    # 严重异动入历史（按日期记录）
-    for it in serious:
-        k = it['c']
-        rec = hist.get(k) or {'n': it['n'], 'dates': [], 'why': ''}
-        rec['n'] = it['n'] or rec.get('n') or ''
-        rec['why'] = it['why'] or rec.get('why') or ''
-        if lhb_date and lhb_date not in rec['dates']:
-            rec['dates'] = sorted((rec['dates'] + [lhb_date])[-6:])
-        hist[k] = rec
-    # 清理太久的历史
-    cut = (now - datetime.timedelta(days=KEEP_POOL_DAYS)).strftime('%Y%m%d')
-    hist = {k: v for k, v in hist.items() if (v.get('dates') or [''])[-1] >= cut}
-    pool['hist'] = hist
+    zt = fetch_zt(today if qd == today else (qd or today)) if qd else {}
 
-    # 热门池：涨幅榜 + 严重异动 + 观察名单
-    try:
-        gainers = fetch_top_gainers()
-    except Exception as e:
-        print('gainers fail', e)
-        gainers = []
-    pool_codes = []
-    meta = {}
+    names = {}
     for g in gainers:
-        if g['c'] not in meta:
-            meta[g['c']] = g['n']
-            pool_codes.append(g['c'])
-    for it in serious:
-        if it['c'] not in meta:
-            meta[it['c']] = it['n']
-            pool_codes.append(it['c'])
-    for k, v in hist.items():
-        if k not in meta:
-            meta[k] = v.get('n') or ''
-            pool_codes.append(k)
+        names[g['c']] = g['n']
+    for c, v in zt.items():
+        names.setdefault(c, v['n'])
 
-    # 批量快照
-    quotes = {}
-    try:
-        quotes = batch_quote(pool_codes + IDX_CODE)
-    except Exception as e:
-        print('quote fail', e)
+    # ---- 池子成员 ----
+    stocks = pool['stocks']
+    ev_recent = {e.get('c') for e in pool['events'] if str(e.get('date') or '') >= dminus(today, KEEP_EVENT_DAYS)}
+    cand = set(SEED) | set(stocks.keys()) | set(names.keys()) | ev_recent | set(pool['k'].keys())
+    for c in cand:
+        rec = stocks.get(c) or {'first': today, 'last': today}
+        rec['n'] = names.get(c) or rec.get('n') or ''
+        if c in names:
+            rec['last'] = today
+        rec.setdefault('first', today)
+        rec.setdefault('last', today)
+        stocks[c] = rec
 
-    # 所属板块（东财 F10 核心题材 ssbk，取二级行业；缓存永久不重复拉）
-    ind = pool['ind']
-    for c in pool_codes:
-        if ind.get(c):
+    codes_all = sorted(stocks.keys())
+    quotes.update(batch_quote(codes_all))
+
+    # ---- 指数日线（仅当过期时拉） ----
+    for ic in IDX_ALL:
+        cur = pool['idx'].get(ic) or {}
+        if cur.get('d') != target:
+            k = fetch_kline(ic)
+            if k:
+                pool['idx'][ic] = k
+                time.sleep(0.25)
+
+    # 指数序列/日期映射
+    idx_maps = {}
+    for ic in IDX_ALL:
+        dt, cl = series_of(pool['idx'].get(ic) or {}, quotes.get(ic) or {}, qd)
+        idx_maps[ic] = {'dt': dt, 'm': dict(zip(dt, cl)), 'cl': cl}
+    main_dt = idx_maps[IDX_MAIN]['dt']
+    main_m = idx_maps[IDX_MAIN]['m']
+
+    # ---- 个股日线补全（盘中不补，避免拿到盘中假收盘） ----
+    if after_close or qd != today:
+        kt = pool['kt']
+        stale = []
+        seedset = set(SEED) | ev_recent
+        for c in codes_all:
+            k = pool['k'].get(c) or {}
+            if k.get('d') == target:
+                continue
+            if kt.get(c) == today:
+                continue
+            q = quotes.get(c) or {}
+            if not q.get('px'):
+                continue
+            pri = 0 if c in seedset else (1 if c in names else 2)
+            stale.append((pri, c))
+        stale.sort()
+        n = 0
+        for _, c in stale:
+            if n >= KLINE_PER_RUN:
+                break
+            k = fetch_kline(c)
+            kt[c] = today
+            if k:
+                pool['k'][c] = k
+            n += 1
+            time.sleep(KLINE_SLEEP)
+        # 清理 kt（只留今天）
+        for c in list(kt.keys()):
+            if not kt[c] == today:
+                kt.pop(c, None)
+
+    # ---- 逐股计算 ----
+    rows = []
+    for c in codes_all:
+        q = quotes.get(c) or {}
+        if not q.get('px'):
             continue
-        try:
-            ind[c] = fetch_industry(c) or ''
-            time.sleep(0.25)
-        except Exception as e:
-            print('ind fail', c, e)
-            time.sleep(0.5)
-
-    # 指数日线（缓存）
-    for ic in IDX_CODE:
-        if len(pool['idx'].get(ic) or []) < NEED_BARS:
-            try:
-                pool['idx'][ic] = fetch_closes(ic)
-                time.sleep(0.4)
-            except Exception as e:
-                print('idx kline fail', ic, e)
-
-    # 个股日线（缓存，缺的补，单轮最多补 12 只）
-    fetched = 0
-    for c in pool_codes:
-        got = pool['stocks'].get(c)
-        if got and len(got.get('c') or []) >= NEED_BARS:
+        k = pool['k'].get(c) or {}
+        if not k.get('c'):
             continue
-        if fetched >= 12:
-            break
-        try:
-            cl = fetch_closes(c)
-            if len(cl) >= 3:
-                pool['stocks'][c] = {'n': meta.get(c, ''), 'c': cl}
-            fetched += 1
-            time.sleep(0.35)
-        except Exception as e:
-            print('kline fail', c, e)
-            time.sleep(0.6)
-
-    # 算偏离值
-    dev = []
-    for c in pool_codes:
-        q = quotes.get(c)
-        if not q or not q['px']:
+        dt, cl = series_of(k, q, qd)
+        if not cl or not dt or len(cl) < 11:
             continue
-        st = pool['stocks'].get(c)
-        if not st:
+        if k.get('d') != target and k.get('d') != prev_of(main_dt, today):
+            # 日线不齐（盘中网络失败等），跳过避免错算
             continue
-        cl = st['c'] or []
         ic = bench_of(c)
-        icl = (pool['idx'].get(ic) or [])
-        iq = quotes.get(ic) or {}
-        ipx = iq.get('px') or (icl[-1] if icl else 0)
-        if len(cl) < 4 or len(icl) < 4 or not ipx:
-            continue
-        try:
-            p3 = (q['px'] / cl[-4] - 1) * 100
-            i3 = (ipx / icl[-4] - 1) * 100
-            p10 = (q['px'] / cl[-11] - 1) * 100 if len(cl) >= 11 and len(icl) >= 11 else None
-            i10 = (ipx / icl[-11] - 1) * 100 if len(icl) >= 11 else None
-            p30 = (q['px'] / cl[-31] - 1) * 100 if len(cl) >= 31 and len(icl) >= 31 else None
-            i30 = (ipx / icl[-31] - 1) * 100 if len(icl) >= 31 else None
-        except Exception:
-            continue
-        row = {
-            'c': c, 'n': q['n'] or st.get('n') or meta.get(c, ''), 'px': q['px'], 'pct': q['pct'],
-            'ind': ind.get(c) or '',
-            'd3': round(p3 - i3, 2), 'p3': round(p3, 2), 'i3': round(i3, 2), 'bench': ic,
-        }
-        if p10 is not None and i10 is not None:
-            row['d10'] = round(p10 - i10, 2)
-            row['p10'] = round(p10, 2)
-            row['i10'] = round(i10, 2)
-        if p30 is not None and i30 is not None:
-            row['d30'] = round(p30 - i30, 2)
-            row['p30'] = round(p30, 2)
-            row['i30'] = round(i30, 2)
-        dev.append(row)
-    # 排序：按距严重异动线的完成度（10日/100% 与 30日/200% 取大）
-    def _prog(x):
-        a = x.get('d10')
-        b = x.get('d30')
-        return max((a or 0) / 100.0, (b or 0) / 200.0)
-    dev.sort(key=lambda x: -_prog(x))
-
-    # 观察池（近 30 日严重异动）
-    monitor = []
-    for k, v in hist.items():
-        ds = v.get('dates') or []
-        if not ds:
-            continue
-        q = quotes.get(k) or {}
-        monitor.append({'c': k, 'n': v.get('n') or q.get('n') or '', 'last': ds[-1],
-                        'ind': ind.get(k) or '',
-                        'days': len(ds), 'why': v.get('why') or '', 'px': q.get('px'), 'pct': q.get('pct')})
-    monitor.sort(key=lambda x: x['last'], reverse=True)
-
-    # ---- 明日触发严重异动所需涨幅（10日累计100% / 30日累计200%）----
-    trigger = []
-    for c in pool_codes:
-        q = quotes.get(c)
-        st = pool['stocks'].get(c)
-        if not q or not q['px'] or not st:
-            continue
-        cl = st.get('c') or []
-        ic = bench_of(c)
-        icl = pool['idx'].get(ic) or []
-        if len(cl) < NEED_BARS or len(icl) < NEED_BARS:
-            continue
-        name = q['n'] or st.get('n') or meta.get(c, '')
-        need10, c10 = need_pct(cl, icl, 10, 100)
-        need30, c30 = need_pct(cl, icl, 30, 200)
-        if need10 is None or need30 is None:
-            continue
-        need = min(need10, need30)
+        im = idx_maps[ic]['m']
+        name = q.get('n') or (stocks.get(c) or {}).get('n') or ''
         cap = cap_of(c, name)
-        if need > cap:
-            continue          # 明日就算涨停也触发不了 → 不显示
-        trigger.append({
-            'c': c, 'n': name, 'px': q['px'], 'pct': q['pct'], 'ind': ind.get(c) or '',
-            'c10': c10, 'c30': c30,
-            'need10': need10, 'need30': need30, 'need': need,
-            'tpx': round(q['px'] * (1 + need / 100), 2), 'cap': cap,
-            'ok': need <= cap,
-        })
-    trigger.sort(key=lambda x: x['need'])
+        best = None
+        for w, thr, tag in RULES_UP + RULES_DN:
+            r = dev_of(cl, dt, im, w, thr)
+            if not r:
+                continue
+            dev, idxret, days, need = r
+            comp = (dev / thr) if thr > 0 else (abs(dev) / abs(thr))
+            item = {'rule': tag, 'w': w, 'thr': thr, 'dev': round(dev, 2), 'need': need, 'days': days,
+                    'idxret': idxret, 'comp': comp}
+            if best is None or comp > best['comp']:
+                best = item
+        if not best:
+            continue
+        need = best['need']
+        tpx = round(q['px'] * (1 + need / 100.0), 2) if need is not None else None
+        row = {
+            'c': c, 'n': name, 'px': round(q['px'], 2), 'pct': round(q['pct'], 2), 'pre': q.get('pre') or 0,
+            'cap': cap, 'rule': best['rule'], 'dev': best['dev'],
+            'need': round(need, 2) if need is not None else None, 'tpx': tpx,
+            'days': best['days'], 'comp': round(best['comp'], 3),
+            'lbc': lbc_tag(cl, cap),
+            'hot': c in names,
+        }
+        rows.append(row)
 
-    for it in serious:
-        it['ind'] = ind.get(it['c']) or ''
+    # ---- 事件扫描（近 SCAN_DAYS 交易日）----
+    events = pool['events']
+    stored = {(e.get('c'), e.get('date')): e for e in events}
+    fresh = []
+    scan_dates = main_dt[-SCAN_DAYS:] if len(main_dt) > SCAN_DAYS else main_dt
+    scan_from = scan_dates[0] if scan_dates else ''
+    for row in rows:
+        c = row['c']
+        name = row['n']
+        k = pool['k'].get(c) or {}
+        q = quotes.get(c) or {}
+        dt, cl = series_of(k, q, qd)
+        smap = dict(zip(dt, cl))
+        ic = bench_of(c)
+        im = idx_maps[ic]['m']
+        # 用主指数日历逐日
+        prev_hit = {}
+        for t, d in enumerate(main_dt):
+            if d < scan_from:
+                continue
+            if d not in smap:
+                continue
+            for w, thr, tag in RULES_UP + RULES_DN:
+                ws = main_dt[max(0, t - w):t + 1]
+                if len(ws) < w + 1:
+                    continue
+                if any(x not in smap for x in ws):
+                    prev_hit[tag] = False
+                    continue
+                seg = [smap[x] for x in ws]
+                iv = [im.get(x) for x in ws]
+                if any(v is None for v in iv):
+                    continue
+                j = seg.index(min(seg)) if thr > 0 else seg.index(max(seg))
+                dev = (seg[-1] / seg[j] - 1 - (iv[-1] / iv[j] - 1)) * 100
+                hit = dev >= thr if thr > 0 else dev <= thr
+                if hit and not prev_hit.get(tag):
+                    nxt = main_dt[t + 1] if t + 1 < len(main_dt) else None
+                    next_pct = None
+                    if nxt and nxt in smap:
+                        next_pct = round((smap[nxt] / seg[-1] - 1) * 100, 2)
+                    fresh.append({'c': c, 'n': name, 'date': d, 'rule': tag, 'status': '触发严重异动',
+                                  'next': next_pct, 'resume': '', 'src': 'calc'})
+                prev_hit[tag] = hit
+        # 停牌事件：有缺口且停牌前偏离接近阈值
+        if len(dt) >= 12:
+            for i in range(1, len(main_dt)):
+                d = main_dt[i]
+                if d <= dt[0] or d >= dt[-1] or d in smap:
+                    continue
+                # 缺口首日
+                if main_dt[i - 1] not in smap:
+                    continue
+                pdates = [x for x in main_dt[:i] if x in smap]
+                if len(pdates) < 11:
+                    continue
+                pcl = [smap[x] for x in pdates]
+                pdt = pdates
+                r10 = dev_of(pcl, pdt, im, 10, 100)
+                r30 = dev_of(pcl, pdt, im, 30, 200)
+                near = (r10 and r10[0] >= 90) or (r30 and r30[0] >= 180)
+                if not near:
+                    continue
+                # 复牌日
+                resume = None
+                for x in dt:
+                    if x > d:
+                        resume = x
+                        break
+                next_pct = None
+                if resume:
+                    next_pct = round((smap[resume] / pcl[-1] - 1) * 100, 2)
+                fresh.append({'c': c, 'n': name, 'date': d, 'rule': '停牌核查',
+                              'status': '停牌', 'next': next_pct, 'resume': resume or '', 'src': 'calc'})
+                break
+
+    # 龙虎榜「严重异常」补充（当日披露）
+    try:
+        lhb = load_json(LHB_FILE, {})
+        ld = str(lhb.get('date') or '').replace('-', '')
+        for r in (lhb.get('rows') or []):
+            why = str(r.get('why') or '')
+            if '严重异常' not in why:
+                continue
+            c = cn_code(r.get('c'))
+            fresh.append({'c': c, 'n': r.get('n') or '', 'date': ld, 'rule': '龙虎榜严重异常',
+                          'status': '触发严重异动', 'next': None, 'resume': '', 'src': 'lhb'})
+    except Exception as e:
+        print('lhb supplement fail', str(e)[:60])
+
+    # 合并：新事件进表，老事件补全 next/resume，同股同日 calc 优先
+    for f in fresh:
+        key = (f['c'], f['date'])
+        old = stored.get(key)
+        if old is None:
+            stored[key] = f
+            continue
+        if old.get('src') == 'lhb' and f.get('src') == 'calc':
+            stored[key] = f
+            continue
+        if old.get('next') is None and f.get('next') is not None:
+            old['next'] = f['next']
+        if not old.get('resume') and f.get('resume'):
+            old['resume'] = f['resume']
+    # 清理过旧事件
+    cut = dminus(today, KEEP_EVENT_DAYS)
+    events = [e for e in stored.values() if str(e.get('date') or '') >= cut]
+    events = sorted(events, key=lambda x: (x.get('date') or '', x.get('c') or ''), reverse=True)
+    pool['events'] = events
+
+    # ---- 监管期推算（次日 + 10 个交易日）----
+    cal = list(main_dt)
+    d0 = datetime.datetime.strptime(cal[-1], '%Y%m%d') if cal else None
+    guard = 0
+    while d0 and len(cal) < len(main_dt) + 40 and guard < 80:
+        d0 += datetime.timedelta(days=1)
+        guard += 1
+        if d0.weekday() < 5:
+            cal.append(d0.strftime('%Y%m%d'))
+    cal_idx = {d: i for i, d in enumerate(cal)}
+    active, hist_mon = [], []
+    for e in events:
+        d = e.get('date') or ''
+        if e.get('status') == '停牌' and not e.get('resume'):
+            active.append({'c': e['c'], 'n': e.get('n') or '', 'start': d, 'end': '', 'rule': e.get('rule') or '',
+                           'status': '停牌中'})
+            continue
+        base_d = e.get('resume') if e.get('status') == '停牌' else d
+        i = cal_idx.get(base_d)
+        if i is None:
+            # base_d 不在日历（如非交易日记录）→ 找下一个日历日
+            nxt = [x for x in cal if x > base_d]
+            i = cal_idx.get(nxt[0]) if nxt else None
+        elif e.get('status') != '停牌':
+            i = i + 1   # 正常事件：次一交易日起算；停牌事件：复牌日起算
+        if i is None or i >= len(cal):
+            continue
+        start = cal[i]
+        end = cal[min(i + 9, len(cal) - 1)]
+        item = {'c': e['c'], 'n': e.get('n') or '', 'start': start, 'end': end, 'rule': e.get('rule') or ''}
+        if start <= today <= end:
+            active.append(item)
+        else:
+            hist_mon.append(item)
+    active.sort(key=lambda x: x.get('end') or '99999999')
+    hist_mon.sort(key=lambda x: x.get('start') or '', reverse=True)
+
+    # ---- 输出列表 ----
+    dev_list, trig_next, trig_today = [], [], []
+    for r in rows:
+        up = r['rule'] in ('10日100%', '30日200%')
+        if up and (r['comp'] >= 0.15 or r['hot']):
+            dev_list.append(r)
+        if r.get('need') is not None and r['need'] > 0 and r['comp'] < 1:
+            if up and r['need'] <= r['cap']:
+                trig_next.append(r)
+            pre = r.get('pre') or 0
+            if pre and r['tpx'] and (r['tpx'] > r['px']):
+                tday = (r['tpx'] / pre - 1) * 100
+                if 0 < tday <= r['cap'] and up:
+                    it = dict(r)
+                    it['tday'] = round(tday, 2)
+                    trig_today.append(it)
+    dev_list.sort(key=lambda x: -x['comp'])
+    trig_next.sort(key=lambda x: x['need'])
+    trig_today.sort(key=lambda x: x['tday'])
+
+    recent = [{'c': e['c'], 'n': e.get('n') or '', 'date': e.get('date') or '', 'rule': e.get('rule') or '',
+               'status': e.get('status') or '', 'next': e.get('next'), 'resume': e.get('resume') or ''}
+              for e in events[:40]]
+
+    idx_out = {'n': '上证', 'px': round(q0.get('px') or 0, 2), 'pct': round(q0.get('pct') or 0, 2),
+               'chg': round((q0.get('px') or 0) - (q0.get('pre') or 0), 2)}
 
     out = {
         'updated': stamp,
         'trade_date': today,
-        'is_today': str(quotes.get(IDX['sh'], {}).get('d') or '') == today,
-        'serious': {'date': lhb_date, 'items': serious},
-        'monitor': monitor[:40],
-        'dev': dev[:40],
-        'trigger': trigger[:40],
+        'qd': qd,
+        'is_today': qd == today,
+        'idx': idx_out,
+        'tomorrow': trig_next[:40],
+        'todayTop': trig_today[:40],
+        'recent': recent,
+        'dev': dev_list[:40],
+        'monitor': {'active': active[:40], 'hist': hist_mon[:40]},
     }
+
+    # ---- 池子瘦身 ----
+    keep = set(SEED) | set(ev_recent) | set(names.keys())
+    if len(stocks) > POOL_MAX:
+        cut_d = dminus(today, KEEP_STOCK_DAYS)
+        drop = sorted([c for c in stocks if c not in keep and (stocks[c].get('last') or '') < cut_d])
+        for c in drop:
+            stocks.pop(c, None)
+            pool['k'].pop(c, None)
+    # 事件涉及的个股必须在池
+    for e in events:
+        if e.get('c') not in stocks:
+            stocks[e['c']] = {'n': e.get('n') or '', 'first': today, 'last': today}
+
     ch1 = save_if_changed(OUT_FILE, out)
-    ch2 = save_if_changed(POOL_FILE, pool)
-    print('alert', 'serious', len(serious), 'monitor', len(monitor), 'dev', len(dev), 'trigger', len(trigger),
-          'saved' if ch1 else 'unchanged', '| pool', 'saved' if ch2 else 'unchanged')
+    ch2 = save_if_changed(POOL_FILE, pool, skip=())
+    print('alert v2 rows', len(rows), 'dev', len(dev_list), 'next', len(trig_next), 'today', len(trig_today),
+          'events', len(events), 'active', len(active), 'pool', len(stocks), '| out', 'saved' if ch1 else 'same',
+          '| pool', 'saved' if ch2 else 'same')
+
+
+def prev_of(dt_list, today):
+    ps = [d for d in (dt_list or []) if d < today]
+    return ps[-1] if ps else ''
 
 
 if __name__ == '__main__':

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>异动提醒 · 金融动态看板</title>
-<link rel="stylesheet" href="style.css?v=202612211939">
+<link rel="stylesheet" href="style.css?v=202612221831">
 </head>
 <body>
 <header>
@@ -23,43 +23,101 @@
 
 <main>
   <section class="card">
-    <div class="card-h">严重异动 <span class="hint" id="al-src"></span></div>
-    <div id="al-serious" class="al-list"></div>
-    <div class="hint" style="margin-top:6px">口径=交易所龙虎榜「严重异常波动」上榜原因（盘后披露）</div>
-  </section>
-
-  <section class="card">
-    <div class="card-h">明日触发严重异动 <span class="hint" id="al-trg-src"></span></div>
-    <div class="al-head">
-      <span class="al-c-name">名称 / 代码 / 板块</span>
-      <span class="al-c-pct">今日</span>
-      <span class="al-c-need">需涨</span>
-      <span class="al-c-tpx">触发价</span>
-      <span class="al-why">偏离值空间（10日 100% / 30日 200%）</span>
+    <div class="al-topbar">
+      <span class="al-quote">沪<b id="al-idx-px">—</b><span id="al-idx-chg" class="mono">—</span></span>
+      <span class="hint" id="al-date"></span>
+      <span class="hint" id="al-upd" style="margin-left:auto"></span>
     </div>
-    <div id="al-trg" class="al-list"></div>
-    <div class="hint" style="margin-top:6px">只列明日涨停幅度内就能触发的（需涨 > 涨停幅度则不显示）。偏离值＝区间涨幅（复利）−对应指数同期涨幅，起点取窗口内收盘最低那天；假设明日指数平盘</div>
-  </section>
-
-  <section class="card">
-    <div class="card-h">热门股偏离值 <span class="hint" id="al-dev-src"></span></div>
-    <div class="al-head">
-      <span class="al-c-name">名称 / 代码 / 板块</span>
-      <span class="al-c-pct">今日</span>
-      <span class="al-c-dev">10日偏离</span>
-      <span class="al-c-dev">30日偏离</span>
+    <div class="tabs al-tabs">
+      <button class="tab on" data-t="serious">严重异动</button>
+      <button class="tab" data-t="dev">热门股偏离值</button>
+      <button class="tab" data-t="mon">重点监控</button>
     </div>
-    <div id="al-dev" class="al-list"></div>
-    <div class="hint" style="margin-top:6px">偏离值＝个股区间涨幅−对应指数同期涨幅（前复权收盘）</div>
   </section>
 
-  <section class="card">
-    <div class="card-h">重点监控观察池 <span class="hint" id="al-mon-src"></span></div>
-    <div id="al-monitor" class="al-list"></div>
-    <div class="hint" style="margin-top:6px">交易所未开放名单接口，按近 40 日「严重异常波动」记录推算观察期（同股反复上榜计数）</div>
+  <div id="pane-serious">
+    <section class="card">
+      <div class="card-h">明日涨幅至涨停，能触发严重异动的个股 <span class="hint" id="al-nem-src"></span></div>
+      <div class="al-head">
+        <span class="al-c-name">股票名称</span>
+        <span class="al-c-pct">涨幅</span>
+        <span class="al-c-num al-hide-sm">股票价格</span>
+        <span class="al-c-num">触发异动涨幅</span>
+        <span class="al-c-num al-hide-sm">触发价</span>
+        <span class="al-c-rule">规则</span>
+      </div>
+      <div id="al-next" class="al-list"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-h">今日涨幅至涨停，能触发严重异动的个股 <span class="hint" id="al-tod-src"></span></div>
+      <div class="al-head">
+        <span class="al-c-name">股票名称</span>
+        <span class="al-c-pct">涨幅</span>
+        <span class="al-c-num">触发异动涨幅</span>
+        <span class="al-c-num">偏离值空间</span>
+        <span class="al-c-num al-hide-sm">触发价</span>
+        <span class="al-c-rule">规则</span>
+      </div>
+      <div id="al-today" class="al-list"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-h">近期严重异动 <span class="hint" id="al-rec-src"></span></div>
+      <div class="row al-chips" id="al-flt">
+        <button class="tab on" data-f="all">全部</button>
+        <button class="tab" data-f="trigger">触发严重异动</button>
+        <button class="tab" data-f="stop">被停牌</button>
+      </div>
+      <div class="al-head">
+        <span class="al-c-name">股票名称</span>
+        <span class="al-c-date">异动日期</span>
+        <span class="al-why">异动状态</span>
+        <span class="al-c-pct">次日涨幅</span>
+      </div>
+      <div id="al-recent" class="al-list"></div>
+    </section>
   </section>
+
+  <div id="pane-dev" style="display:none">
+    <section class="card">
+      <div class="card-h">热门股偏离值 <span class="hint" id="al-dev-src"></span></div>
+      <div class="al-head">
+        <span class="al-c-name">股票名称</span>
+        <span class="al-c-pct">涨幅</span>
+        <span class="al-c-num">涨幅偏离值</span>
+        <span class="al-c-num">偏离值空间</span>
+        <span class="al-c-rule">当日触发异动</span>
+      </div>
+      <div id="al-dev" class="al-list"></div>
+      <div class="hint" style="margin-top:6px">涨幅偏离值＝现价相对窗口内最低收盘的涨幅 − 基准指数同期涨幅（窗口含今日共 N+1 根收盘）<br>阈值：10 日 100%、30 日 200%；偏离值空间＝还需上涨多少（现价起算）</div>
+    </section>
+  </div>
+
+  <div id="pane-mon" style="display:none">
+    <section class="card">
+      <div class="card-h">监管期证券 <span class="hint">监控开始日期（9:00）— 监控结束日期（15:00）</span></div>
+      <div class="al-head">
+        <span class="al-c-name">股票名称</span>
+        <span class="al-c-date al-w2">监控开始日期</span>
+        <span class="al-c-date al-w2">监控结束日期</span>
+      </div>
+      <div id="al-mon-on" class="al-list"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-h">历史监管证券 <span class="hint" id="al-mon-src"></span></div>
+      <div class="al-head">
+        <span class="al-c-name">股票名称</span>
+        <span class="al-c-date al-w2">监控开始日期</span>
+        <span class="al-c-date al-w2">监控结束日期</span>
+      </div>
+      <div id="al-mon-hist" class="al-list"></div>
+      <div class="hint" style="margin-top:6px">监管期按「严重异动次一交易日起 10 个交易日」推算（停牌核查的从复牌日起算，节假日未顺延）；监管期证券名单以交易所公告为准</div>
+    </section>
+  </div>
 </main>
 
-<script src="alert.js?v=202612211939"></script>
+<script src="alert.js?v=202612221831"></script>
 </body>
 </html>
