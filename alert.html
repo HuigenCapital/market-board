@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>异动提醒 · 金融动态看板</title>
-<link rel="stylesheet" href="style.css?v=202612221905">
+<link rel="stylesheet" href="style.css?v=202612221909">
 </head>
 <body>
 <header>
@@ -23,13 +23,13 @@
 
 <main>
   <section class="card">
-    <div class="al-topbar">
-      <span class="hint" id="al-upd" style="margin-left:auto"></span>
-    </div>
-    <div class="tabs al-tabs">
-      <button class="tab on" data-t="serious">严重异动</button>
-      <button class="tab" data-t="dev">热门股偏离值</button>
-      <button class="tab" data-t="mon">重点监控</button>
+    <div class="al-tabsrow">
+      <div class="tabs al-tabs">
+        <button class="tab on" data-t="serious">严重异动</button>
+        <button class="tab" data-t="dev">热门股偏离值</button>
+        <button class="tab" data-t="mon">重点监控</button>
+      </div>
+      <span class="al-upd" id="al-upd"></span>
     </div>
   </section>
 
@@ -116,6 +116,6 @@
   </div>
 </main>
 
-<script src="alert.js?v=202612221905"></script>
+<script src="alert.js?v=202612221909"></script>
 </body>
 </html>
