@@ -123,11 +123,14 @@ function renderMon() {
 function render() {
   if (!DATA) return;
   const ix = DATA.idx || {};
-  $('#al-idx-px').textContent = ix.px ? ix.px.toFixed(2) : '—';
-  const chg = $('#al-idx-chg');
-  chg.textContent = (ix.chg > 0 ? '+' : '') + num(ix.chg).toFixed(2) + ' ' + (ix.pct > 0 ? '+' : '') + num(ix.pct).toFixed(2) + '%';
-  chg.className = 'mono ' + cls(ix.pct);
-  $('#al-date').textContent = ymd(DATA.trade_date);
+  const pxEl = $('#al-idx-px'), chgEl = $('#al-idx-chg');
+  if (pxEl) pxEl.textContent = ix.px ? ix.px.toFixed(2) : '—';
+  if (chgEl) {
+    chgEl.textContent = (ix.chg > 0 ? '+' : '') + num(ix.chg).toFixed(2) + ' ' + (ix.pct > 0 ? '+' : '') + num(ix.pct).toFixed(2) + '%';
+    chgEl.className = 'mono ' + cls(ix.pct);
+  }
+  const dateEl = $('#al-date');
+  if (dateEl) dateEl.textContent = ymd(DATA.trade_date);
   $('#al-upd').textContent = '更新 ' + (DATA.updated || '').slice(5, 16);
   if (TAB === 'serious') { renderNext(); renderToday(); renderRecent(); }
   else if (TAB === 'dev') renderDev();
