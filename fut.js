@@ -28,7 +28,29 @@
     return n.toFixed(0);
   }
   var DATA = null;
+  var NEWS = [];
   var PAGE = document.body.getAttribute('data-page') || 'board';
+
+  function codeName(c) {
+    var b = (DATA && DATA.board) || [];
+    for (var i = 0; i < b.length; i++) { if (b[i].c === c) return b[i].n; }
+    return c;
+  }
+  function codeOf(n) {
+    var b = (DATA && DATA.board) || [];
+    for (var i = 0; i < b.length; i++) { if (b[i].n === n) return b[i].c; }
+    return n;
+  }
+  function gnews(codes) {
+    var out = [], seen = {};
+    for (var i = 0; i < NEWS.length && out.length < 4; i++) {
+      var n = NEWS[i], hit = null;
+      if (seen[n.id]) continue;
+      (n.tags || []).forEach(function (t) { if (!hit && codes.indexOf(t) >= 0) hit = t; });
+      if (hit) { seen[n.id] = 1; out.push({ n: n, c: hit }); }
+    }
+    return out;
+  }
 
   function headRow() {
     return '';
@@ -171,7 +193,14 @@
       (g.comms || []).forEach(function (c) {
         html += '<span class="fut-chip ' + cls(c.pct) + '">' + esc(c.n) + ' ' + p2(c.pct) + '</span>';
       });
-      html += '</div><div class="al-list">';
+      html += '</div>';
+      var ns = gnews((g.comms || []).map(function (c) { return c.c || codeOf(c.n); }));
+      if (ns.length) {
+        html += '<div class="fl-news fut-mnews">' + ns.map(function (x) {
+          return '<span class="fl-nfeed"><i>📰</i>' + esc(x.n.t || '') + ' <b>' + esc(codeName(x.c)) + '</b> ' + esc(x.n.ti || '') + '</span>';
+        }).join('') + '</div>';
+      }
+      html += '<div class="al-list">';
       (g.stocks || []).forEach(function (s) {
         html += '<div class="al-row">' +
           '<span class="al-name"><span class="al-nm">' + esc(s.n) + '</span><span class="al-code">' + esc(s.c) + '</span></span>' +
@@ -204,8 +233,16 @@
       .catch(function () { });
   }
 
+  function loadNews() {
+    fetch('data/fut_news.json?_=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { NEWS = (j && j.items) || []; render(); })
+      .catch(function () { });
+  }
+
   tick();
   setInterval(tick, 1000);
   load();
+  if (PAGE === 'map') { loadNews(); setInterval(loadNews, 120000); }
   setInterval(load, 60000);
 })();

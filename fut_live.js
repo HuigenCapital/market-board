@@ -77,8 +77,22 @@
 
   /* ---------- 数据渲染 ---------- */
   var DATA = null;
+  var NEWS = [];
   var SEEN_KEY = 'fut_seen';
   var EV_KEY = 'fut_evs';
+
+  /* 事件旁挂新闻：同品种 + 时间窗 [事件前30分钟, 事件后2分钟] */
+  function newsFor(e) {
+    var ts = num(e.ts), out = [];
+    for (var i = 0; i < NEWS.length && out.length < 2; i++) {
+      var n = NEWS[i];
+      if (!n.tags || n.tags.indexOf(e.c) < 0) continue;
+      var nts = num(n.ts);
+      if (ts && (nts > ts + 120 || nts < ts - 1800)) continue;
+      out.push(n);
+    }
+    return out;
+  }
 
   function renderEvents() {
     var box = $('#fl-events');
@@ -87,13 +101,17 @@
     if (!items.length) { box.innerHTML = '<div class="hint">暂无盘中异动（交易时段每分钟扫描）</div>'; return; }
     box.innerHTML = items.slice(0, 40).map(function (e) {
       var k = /跌|减仓/.test(e.ty) ? 'stop' : 'hot';
-      return '<div class="al-row">' +
+      var ns = newsFor(e);
+      var nhtml = ns.length ? '<div class="fl-news">' + ns.map(function (n) {
+        return '<span class="fl-nfeed"><i>📰</i>' + esc(n.t || '') + ' ' + esc(n.ti || '') + '</span>';
+      }).join('') + '</div>' : '';
+      return '<div class="fl-ev"><div class="al-row">' +
         '<span class="al-c-date">' + esc(e.t || '') + '</span>' +
         '<span class="al-name"><span class="al-nm">' + esc(e.n) + '</span><span class="al-code">' + esc(e.c) + ' ' + esc(e.g || '') + '</span></span>' +
         '<span class="al-why"><span class="al-tag ' + k + '">' + esc(e.ty) + '</span></span>' +
         '<span class="al-pct ' + cls(e.v) + '">' + p2(e.v) + '</span>' +
         '<span class="al-num al-hide-sm">' + fmtPx(e.px) + '</span>' +
-        '</div>';
+        '</div>' + nhtml + '</div>';
     }).join('');
   }
 
@@ -179,10 +197,19 @@
       .catch(function () { });
   }
 
+  function loadNews() {
+    fetch('data/fut_news.json?_=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { NEWS = (j && j.items) || []; renderEvents(); })
+      .catch(function () { });
+  }
+
   var bell = $('#btn-bell');
   if (bell) { bell.addEventListener('click', askNotify); paintBell(); }
   tick();
   setInterval(tick, 1000);
   load();
+  loadNews();
   setInterval(load, 30000);
+  setInterval(loadNews, 60000);
 })();

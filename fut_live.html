@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>期货 · 盘中异动</title>
-<link rel="stylesheet" href="style.css?v=202612222110">
+<link rel="stylesheet" href="style.css?v=202612222153">
 </head>
 <body data-page="fut_live">
 <header>
@@ -39,20 +39,22 @@
     <div id="fl-movers"></div>
   </section>
 
-  <section class="card">
-    <div class="card-h">日内领涨 <span class="hint">主力连续 · 涨跌按昨结算</span></div>
-    <div id="fl-up"></div>
-  </section>
+  <div class="fl-duo">
+    <section class="card">
+      <div class="card-h">日内领涨 <span class="hint">主力连续 · 涨跌按昨结算</span></div>
+      <div id="fl-up"></div>
+    </section>
 
-  <section class="card">
-    <div class="card-h">日内领跌</div>
-    <div id="fl-dn"></div>
-  </section>
+    <section class="card">
+      <div class="card-h">日内领跌 <span class="hint">按跌幅排序</span></div>
+      <div id="fl-dn"></div>
+    </section>
+  </div>
 </main>
 
 <div id="toasts"></div>
 
-<script src="nav.js?v=202612222110"></script>
-<script src="fut_live.js?v=202612222110"></script>
+<script src="nav.js?v=202612222153"></script>
+<script src="fut_live.js?v=202612222153"></script>
 </body>
 </html>

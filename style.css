@@ -364,3 +364,19 @@ main{grid-column:2;margin:0;max-width:1180px}
 .al-row .down,.al-row .al-pct.down{color:#22c55e}
 .al-row .flat{color:#9aa4b2}
 .al-row .al-num.up,.al-row .al-num.down,.al-row .al-num.flat{font-weight:600}
+
+/* ---- 期货：领涨/领跌并排 + 事件旁挂新闻（2026-12-22）---- */
+.fl-duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.fl-duo .card{margin-top:0}
+.fl-duo .al-name{flex:1 1 auto;min-width:0}
+.fl-duo .al-why{flex:0 0 auto}
+@media(max-width:760px){.fl-duo{grid-template-columns:1fr}}
+.fl-ev{border-bottom:1px dashed #1c2232}
+.fl-ev .al-row{border-bottom:0;padding-bottom:2px}
+.fl-news{display:flex;flex-direction:column;gap:2px;padding:0 0 6px 58px}
+.fl-nfeed{font-size:11.5px;color:#8b95a5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fl-nfeed i{font-style:normal;margin-right:4px;opacity:.85}
+.fl-nfeed b{color:#cbd5e1;font-weight:600}
+.fut-mnews{padding-left:0;margin:2px 0 6px}
+.fut-mnews .fl-nfeed{white-space:normal;line-height:1.45;color:#9aa4b2}
+@media(max-width:700px){.fl-news{padding-left:0}}

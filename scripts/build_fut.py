@@ -517,7 +517,7 @@ def main():
     hq = sina_hq(map_codes)
     gmap = []
     for g, lst in MAP:
-        comms = [{'n': r['n'], 'pct': r['pct'], 'px': r['px']} for r in board if r['g'] == g]
+        comms = [{'c': r['c'], 'n': r['n'], 'pct': r['pct'], 'px': r['px']} for r in board if r['g'] == g]
         stocks = []
         for sc in lst:
             v = hq.get(sc)
@@ -672,7 +672,13 @@ def main():
     save_json(HIST_FILE, hist)
     save_json(ALERT_FILE, alert_db)
     save_json(os.path.join(DATA, 'fut_cache.json'), cache)
-    print('fut board %d alerts %d term %d hist %d new_ev %d live %d' % (len(board), len(events), len(term_rows), len(H), len(new_ev), len(live_out['events'])))
+    try:
+        import fut_news
+        n_news = fut_news.update(stamp)
+    except Exception as e:
+        n_news = 0
+        print('fut_news fail', e)
+    print('fut board %d alerts %d term %d hist %d new_ev %d live %d news %d' % (len(board), len(events), len(term_rows), len(H), len(new_ev), len(live_out['events']), n_news))
 
 
 if __name__ == '__main__':
