@@ -358,3 +358,9 @@ main{grid-column:2;margin:0;max-width:1180px}
   .side-sub{flex-direction:column;overflow:visible;white-space:normal;margin-top:0}
   .side-a{padding:5px 10px;font-size:12.5px}
 }
+
+/* ---- 涨跌红绿（覆盖 .al-num 的默认灰白）---- */
+.al-row .up,.al-row .al-pct.up{color:#ff5c5c}
+.al-row .down,.al-row .al-pct.down{color:#22c55e}
+.al-row .flat{color:#9aa4b2}
+.al-row .al-num.up,.al-row .al-num.down,.al-row .al-num.flat{font-weight:600}
