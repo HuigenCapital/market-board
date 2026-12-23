@@ -410,6 +410,34 @@ def _dc_rows(report, ps=500, sort='REPORT_DATE'):
     return (d.get('result') or {}).get('data') or []
 
 
+# 日历指标名 → 东财海外值表指标名（名字不同则补不上）
+OVERSEA_ALIAS = {
+    '美国:年化实际GDP:终值': ('美国:GDP:2017价:季调:环比', '美国:GDP:2017价:季调'),
+    '美国:年化实际GDP:初值': ('美国:GDP:2017价:季调:环比',),
+    '美国:年化实际GDP:修正值': ('美国:GDP:2017价:季调:环比',),
+}
+
+
+def _quarter_variants(pd):
+    """2026年09月 → 2026第3季度（东财季度指标用季度写法）"""
+    m = re.match(r'^(\d{4})年(\d{1,2})月$', pd or '')
+    if not m:
+        return []
+    return ['%s第%d季度' % (m.group(1), (int(m.group(2)) - 1) // 3 + 1)]
+
+
+def _oversea_lookup(country_map, nm, pd):
+    """先原名，再别名；季度指标同时试 年N月 / 第N季度 两种期间写法"""
+    names = (nm,) + tuple(OVERSEA_ALIAS.get(nm, ()))
+    periods = (pd,) + tuple(_quarter_variants(pd))
+    for cand in names:
+        for p in periods:
+            v = country_map.get((cand, p))
+            if v and (v[0] is not None or v[1] is not None):
+                return v
+    return None
+
+
 def hydrate_macro(events):
     """给 macro 事件补上 公布值(a) / 前值(p)。
 
@@ -485,7 +513,7 @@ def hydrate_macro(events):
         if spec:
             v = (cn_rows.get(spec[0]) or {}).get(pd)
         else:
-            v = country_map.get((nm, pd))
+            v = _oversea_lookup(country_map, nm, pd)
         if not v:
             continue
         a, p = v
@@ -495,6 +523,122 @@ def hydrate_macro(events):
             it['p'] = p
         if a is not None or p is not None:
             hit += 1
+    return hit
+
+
+# ---------------- 财联社回填（东财无源的指标：美国 PCE 系列） ----------------
+CLS_HEAD = {'Referer': 'https://www.cls.cn/'}
+_SIGN = {'上涨': 1, '增长': 1, '上升': 1, '下降': -1, '下跌': -1, '回落': -1, '持平': 0}
+_DIR = r'(上涨|增长|上升|下降|下跌|回落|持平)'
+
+
+def cls_roll_since(t_start, max_pages=40):
+    """财联社电报，从当前倒页到 t_start 为止"""
+    import hashlib
+    out, seen, last = [], set(), ''
+    for _ in range(max_pages):
+        p = {'appName': 'CailianpressWeb', 'os': 'web', 'sv': '7.7.5', 'last_time': last,
+             'refresh_type': '1', 'rn': '50'}
+        qs = '&'.join('%s=%s' % (k, p[k]) for k in sorted(p))
+        sg = hashlib.md5(hashlib.sha1(qs.encode()).hexdigest().encode()).hexdigest()
+        u = 'https://www.cls.cn/v1/roll/get_roll_list?%s&sign=%s' % (qs, sg)
+        try:
+            d = json.loads(get(u, CLS_HEAD).decode('utf-8', 'ignore'))
+        except Exception as e:
+            print('cls fail', e)
+            break
+        arr = (d.get('data') or {}).get('roll_data') or []
+        if not arr:
+            break
+        for it in arr:
+            cid = it.get('id')
+            if cid in seen:
+                continue
+            seen.add(cid)
+            txt = ((it.get('title') or '') + ' ' + (it.get('content') or '')).replace('\n', ' ')
+            out.append((int(it.get('ctime') or 0), txt))
+        last = str(arr[-1].get('ctime'))
+        if int(last) < t_start:
+            break
+        time.sleep(0.3)
+    return out
+
+
+def _find_pct(txt, pat):
+    m = re.search(pat, txt)
+    if not m:
+        return None
+    d, n = m.group(1), m.group(2)
+    if d == '持平' and not n:
+        return 0.0
+    if not n:
+        return None
+    try:
+        return round(float(n) * _SIGN.get(d, 1), 2)
+    except ValueError:
+        return None
+
+
+def _pce_one(txt, core, kind):
+    base = '核心PCE' if core else '(?<!核心)PCE'
+    return _find_pct(txt, base + r'(?:价格指数|物价指数)?' + kind + _DIR + r'\s*([\d.]+)?')
+
+
+def hydrate_from_cls(events, days_back=4):
+    """东财美国宏观值表没有 PCE 系列，用财联社电报回填（同时补出预期值 f）。
+
+    只填 a 为空、且指标名/说明含 PCE、带发布时间（tm）的海外宏观条目，窗口 [tm-2min, tm+25min]。
+    """
+    today = datetime.datetime.now(CN_NOW).date()
+    gaps = []
+    for day, items in events.items():
+        try:
+            d = datetime.date.fromisoformat(day)
+        except ValueError:
+            continue
+        if d > today or (today - d).days > days_back:
+            continue
+        for it in items:
+            if it.get('k') != 'macro' or it.get('a') is not None or not it.get('tm'):
+                continue
+            if 'PCE' not in ((it.get('s') or '') + (it.get('t') or '')):
+                continue
+            gaps.append((day, d, it))
+    if not gaps:
+        return 0
+
+    by_day = {}
+    for day, d, it in gaps:
+        by_day.setdefault(day, (d, []))[1].append(it)
+
+    hit = 0
+    for day, (d, items) in by_day.items():
+        mins = [int(it['tm'][:2]) * 60 + int(it['tm'][3:5]) for it in items]
+        t0 = datetime.datetime(d.year, d.month, d.day, 0, 0, tzinfo=CN_NOW).timestamp() + min(mins) * 60 - 600
+        print('财社回填 %s：%d 条缺口' % (day, len(items)))
+        rolls = cls_roll_since(int(t0))
+        for it in items:
+            hh, mm = int(it['tm'][:2]), int(it['tm'][3:5])
+            w0 = datetime.datetime(d.year, d.month, d.day, hh, mm, tzinfo=CN_NOW).timestamp() - 120
+            w1 = w0 + 1500
+            s = it.get('s') or ''
+            core = '核心' in s
+            kind = '环比' if '环比' in s else '同比'
+            for ts, txt in rolls:
+                if ts < w0 or ts > w1 or 'PCE' not in txt:
+                    continue
+                v = _pce_one(txt, core, kind)
+                if v is None:
+                    continue
+                it['a'] = v
+                fv = _find_pct(txt, r'(?:预期|预估)(?:为)?' + _DIR + r'\s*([\d.]+)')
+                pv = _find_pct(txt, r'前值(?:为)?' + _DIR + r'\s*([\d.]+)')
+                if fv is not None:
+                    it['f'] = fv
+                if pv is not None:
+                    it['p'] = pv
+                hit += 1
+                break
     return hit
 
 
@@ -512,6 +656,11 @@ def main():
         print('宏观数据已公布值回填 %d 条' % n)
     except Exception as e:
         print('hydrate fail', e)
+    try:
+        n2 = hydrate_from_cls(events)
+        print('财联社补录 %d 条（PCE 等东财无源指标）' % n2)
+    except Exception as e:
+        print('cls hydrate fail', e)
     out = {'updated': datetime.datetime.now(CN_NOW).strftime('%Y-%m-%d %H:%M:%S'),
            'events': events}
     with open(os.path.join(DATA, 'calendar.json'), 'w', encoding='utf-8') as f:
