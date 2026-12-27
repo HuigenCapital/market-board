@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>金融动态看板 · 通知中心</title>
+<link rel="stylesheet" href="style.css?v=202612271147">
+<style>
+.ny-box{display:flex;flex-direction:column;gap:10px}
+.ny-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ny-big{font-size:15px;padding:8px 16px}
+.ny-state{font-weight:700;font-size:14px}
+.ny-st{color:#34d399}.ny-off{color:#f0c674}.ny-bad{color:#f87171}
+.ny-list{display:flex;flex-direction:column;gap:4px;max-height:520px;overflow:auto}
+.ny-it{display:flex;gap:8px;align-items:baseline;font-size:12.5px;padding:5px 2px;border-bottom:1px dashed #1c2232}
+.ny-it .tm{flex:0 0 62px;color:#6b7280;font-variant-numeric:tabular-nums}
+.ny-it .sd{flex:0 0 44px;font-size:11px;padding:1px 5px;border-radius:4px;text-align:center}
+.ny-it .sd.s{background:#1e2a44;color:#7aa7ff}
+.ny-it .sd.f{background:#3a2a12;color:#f0b64a}
+.ny-it .ti{font-weight:600;color:#e5e7eb}
+.ny-it .bd{color:#9aa4b2}
+.ny-frames{position:absolute;left:-9999px;top:-9999px;width:1280px;height:900px;overflow:hidden;opacity:0;pointer-events:none}
+.ny-live{font-size:12px;color:#9aa4b2;font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body data-page="notify">
+<header>
+  <div class="brand">📈 金融动态看板 · 通知中心</div>
+  <div class="hstat"><span id="mkt" class="badge">—</span><span id="clock" class="mono">--:--:--</span></div>
+</header>
+
+<aside class="side" id="side"></aside>
+
+<main>
+  <section class="card">
+    <div class="card-h">🔔 统一通知（股票 + 期货） <span class="hint">开着本页即可，不用守着股票页/期货页</span></div>
+    <div class="ny-box">
+      <div class="ny-row">
+        <button class="btn ny-big" id="ny-btn">🔔 开启通知</button>
+        <span class="ny-state" id="ny-state">—</span>
+        <label class="ny-row" style="gap:4px;font-size:12.5px;color:#9aa4b2"><input type="checkbox" id="ny-stock"> 股票</label>
+        <label class="ny-row" style="gap:4px;font-size:12.5px;color:#9aa4b2"><input type="checkbox" id="ny-fut"> 期货</label>
+      </div>
+      <div class="ny-live" id="ny-live">等待初始化…</div>
+      <div class="hint">
+        ⚠️ 浏览器限制：系统通知必须由一个**开着的标签页**来弹（网页不能后台常驻）。把本页开着、最小化或切到别的标签都行；<b>但关掉本页就没有通知了</b>。
+        本页开着时，其它看板页不再重复弹；关掉本页后，各页自己的铃铛恢复原样。
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-h">最近提醒 <span class="hint">只保留最近 40 条（本机浏览器本地记录）</span></div>
+    <div class="ny-list" id="ny-list"><div class="hint">暂无</div></div>
+  </section>
+</main>
+
+<div class="ny-frames" aria-hidden="true">
+  <iframe id="ny-f-stock" src="index.html" title="stock"></iframe>
+  <iframe id="ny-f-fut" src="fut_live.html" title="futures"></iframe>
+</div>
+
+<script src="nav.js?v=202612271147"></script>
+<script src="notify.js?v=202612271147"></script>
+</body>
+</html>

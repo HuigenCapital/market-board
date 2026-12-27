@@ -59,7 +59,6 @@
         if (o.lv && o.lv.length === 6) ST.lv = o.lv;
         if (o.ma) ST.ma = o.ma;
         if (o.fav && o.fav.length) ST.fav = o.fav;
-        if (o.sig && typeof o.sig === 'object') SIG = o.sig;
         // 老版本存的 ma 没有 120/250，补默认值（关）
         if (ST.ma['120'] == null) ST.ma['120'] = 0;
         if (ST.ma['250'] == null) ST.ma['250'] = 0;
@@ -68,34 +67,12 @@
   } catch (e) { }
   function saveST() {
     try {
-      localStorage.setItem('mb_ftf', JSON.stringify({ sym: ST.sym, lv: ST.lv, ma: ST.ma, fav: ST.fav, sig: SIG }));
+      localStorage.setItem('mb_ftf', JSON.stringify({ sym: ST.sym, lv: ST.lv, ma: ST.ma, fav: ST.fav }));
     } catch (e) { }
   }
 
-  /* ---------------- 信号提醒（标题闪） ---------------- */
-  var TITLE0 = document.title, flashT = null, flashStopT = null;
-  function flashTitle(msg) {
-    if (!msg) return;
-    if (flashT) clearInterval(flashT);
-    if (flashStopT) clearTimeout(flashStopT);
-    var on = false;
-    document.title = '🔔 ' + msg;
-    flashT = setInterval(function () {
-      on = !on;
-      document.title = on ? ('🔔 ' + msg) : TITLE0;
-    }, 900);
-    flashStopT = setTimeout(stopFlash, 60000);
-  }
-  function stopFlash() {
-    if (flashT) { clearInterval(flashT); flashT = null; }
-    if (flashStopT) { clearTimeout(flashStopT); flashStopT = null; }
-    document.title = TITLE0;
-  }
-  window.addEventListener('focus', stopFlash);
-
   var SYMS = [], GROUP = {};
   var PANELS = [];
-  var SIG = {};   // 上一次各级别判定（用于信号提醒）
 
   /* ---------------- JSONP ---------------- */
   var jseq = 0;
@@ -469,13 +446,6 @@
       }
       p.bars = bars;
       p.a = analyze(bars, lvKey);
-      // 信号变化提醒：级别结论跳到强多/强空时标题闪
-      var sigKey = sym + '|' + lvKey, prevVd = SIG[sigKey], curVd = p.a.vd.n;
-      if (prevVd && prevVd !== curVd && (curVd === '强多' || curVd === '强空')) {
-        var nm0 = (LV[lvKey] ? LV[lvKey].n : lvKey);
-        flashTitle(sym + ' ' + nm0 + ' → ' + curVd + ' ' + fmtPx(p.a.c));
-      }
-      if (prevVd !== curVd) { SIG[sigKey] = curVd; saveST(); }
       var vk = sym + '|' + lvKey;
       if (p.viewKey !== vk) {
         p.view = { count: defaultCount(lvKey, bars.length), off: 0 };
@@ -685,9 +655,6 @@
       else con = '级别分歧，方向未明';
     }
     box.innerHTML = h + (con ? '<span class="hint" style="margin-left:4px">→ ' + con + '</span>' : '');
-    // 多级别共振结果变化也提醒
-    if (con && SIG.__con && SIG.__con !== con) flashTitle(ST.sym + ' ' + con);
-    if (con && SIG.__con !== con) { SIG.__con = con; saveST(); }
   }
 
   /* ---------------- 品种选择 ---------------- */

@@ -69,8 +69,20 @@
       else toast('通知权限未授予', '可以再点一次铃铛重新授权');
     });
   }
+  function hubAlive() {
+    try { var h = +localStorage.getItem('mb_hub'); return h && (Date.now() - h) < 45000; } catch (e) { return false; }
+  }
+  function logAlert(title, body) {
+    try {
+      var a = JSON.parse(localStorage.getItem('mb_log') || '[]');
+      a.unshift({ t: Date.now(), s: 'fut', ti: title, bd: body || '' });
+      localStorage.setItem('mb_log', JSON.stringify(a.slice(0, 40)));
+    } catch (e) { }
+  }
   function notify(title, body, tag) {
     if (!CFG.notifyOn) return;
+    if (window.self === window.top && hubAlive()) return;   // 通知中心在值 → 交给它弹
+    logAlert(title, body);
     if (!('Notification' in window) || Notification.permission !== 'granted') return;
     try { new Notification(title, { body: body || '', tag: tag || undefined, silent: false }); } catch (e) { }
   }

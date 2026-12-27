@@ -115,12 +115,25 @@ function toast(title, body) {
   const box = $('#toasts');
   while (box.children.length > 6) box.firstChild.remove();
 }
+/* 通知中心（notify.html）开着时，其他页不再重复弹；本页在 iframe 里（即通知中心内部）照常弹 */
+function hubAlive() {
+  try { const h = +localStorage.getItem('mb_hub'); return h && (Date.now() - h) < 45000; } catch (e) { return false; }
+}
+function logAlert(src, title, body) {
+  try {
+    const a = JSON.parse(localStorage.getItem('mb_log') || '[]');
+    a.unshift({ t: Date.now(), s: src, ti: title, bd: body || '' });
+    localStorage.setItem('mb_log', JSON.stringify(a.slice(0, 40)));
+  } catch (e) { }
+}
 function notify(title, body, tag) {
   const now = Date.now();
   if (!CFG.notifyOn) return;            // 总开关关闭：连页面内 toast 也不弹
   if (tag && lastNote[tag] && now - lastNote[tag] < 60000) return;
   if (tag) lastNote[tag] = now;
   toast(title, body);
+  if (window.self === window.top && hubAlive()) return;   // 通知中心在值 → 系统弹窗交给它，避免重复
+  logAlert('stock', title, body);
   if (!('Notification' in window) || Notification.permission !== 'granted') return;
   try { new Notification(title, { body: body || '', tag: tag || undefined, silent: false }); } catch (e) { }
 }

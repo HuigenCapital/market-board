@@ -2,6 +2,11 @@
 (function () {
   var NAV = [
     {
+      k: 'notify', n: '🔔 通知', items: [
+        ['notify.html', '通知中心']
+      ]
+    },
+    {
       k: 'stock', n: '股票', items: [
         ['index.html', '大盘'],
         ['tck.html', '题材库'],
