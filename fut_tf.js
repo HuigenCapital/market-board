@@ -36,17 +36,20 @@
 
   /* ---------------- 级别定义 ---------------- */
   var LEVELS = [
-    { k: '1', n: '1分', t: 1 }, { k: '5', n: '5分', t: 5 }, { k: '15', n: '15分', t: 15 },
-    { k: '30', n: '30分', t: 30 }, { k: '60', n: '60分', t: 60 }, { k: 'D', n: '日线', t: 0 },
-    { k: 'W', n: '周线', t: 0 }, { k: 'M', n: '月线', t: 0 }
+    { k: '1', n: '1分', t: 1, kind: '1' }, { k: '2', n: '2分', t: 2, kind: '1', derive: '2' },
+    { k: '5', n: '5分', t: 5, kind: '5' },
+    { k: '15', n: '15分', t: 15, kind: '15' }, { k: '30', n: '30分', t: 30, kind: '30' },
+    { k: '60', n: '60分', t: 60, kind: '60' }, { k: '120', n: '120分', t: 120, kind: '120' },
+    { k: 'D', n: '日线', t: 0, kind: 'day' },
+    { k: 'W', n: '周线', t: 0, kind: 'day', derive: 'W' }, { k: 'M', n: '月线', t: 0, kind: 'day', derive: 'M' }
   ];
   var LV = {};
   LEVELS.forEach(function (l) { LV[l.k] = l; });
   var MA_COLOR = { '5': '#f0c674', '10': '#4ea1ff', '20': '#c084fc', '60': '#34d399' };
-  var TTL = { '1': 20000, '5': 30000, '15': 60000, '30': 60000, '60': 120000, 'day': 300000 };
+  var TTL = { '1': 20000, '5': 30000, '15': 60000, '30': 60000, '60': 120000, '120': 180000, 'day': 300000 };
 
   /* ---------------- 状态 ---------------- */
-  var ST = { sym: 'AG', lv: ['1', '5', '15', '30', '60', 'D'], ma: { '5': 1, '10': 1, '20': 1, '60': 1 } };
+  var ST = { sym: 'AG', lv: ['1', '5', '15', '30', '60', 'D'], ma: { '5': 1, '10': 1, '20': 1, '60': 1 }, fav: [] };
   try {
     var raw = localStorage.getItem('mb_ftf');
     if (raw) {
@@ -55,13 +58,41 @@
         if (o.sym) ST.sym = o.sym;
         if (o.lv && o.lv.length === 6) ST.lv = o.lv;
         if (o.ma) ST.ma = o.ma;
+        if (o.fav && o.fav.length) ST.fav = o.fav;
+        if (o.sig && typeof o.sig === 'object') SIG = o.sig;
       }
     }
   } catch (e) { }
-  function saveST() { try { localStorage.setItem('mb_ftf', JSON.stringify(ST)); } catch (e) { } }
+  function saveST() {
+    try {
+      localStorage.setItem('mb_ftf', JSON.stringify({ sym: ST.sym, lv: ST.lv, ma: ST.ma, fav: ST.fav, sig: SIG }));
+    } catch (e) { }
+  }
+
+  /* ---------------- 信号提醒（标题闪） ---------------- */
+  var TITLE0 = document.title, flashT = null, flashStopT = null;
+  function flashTitle(msg) {
+    if (!msg) return;
+    if (flashT) clearInterval(flashT);
+    if (flashStopT) clearTimeout(flashStopT);
+    var on = false;
+    document.title = '🔔 ' + msg;
+    flashT = setInterval(function () {
+      on = !on;
+      document.title = on ? ('🔔 ' + msg) : TITLE0;
+    }, 900);
+    flashStopT = setTimeout(stopFlash, 60000);
+  }
+  function stopFlash() {
+    if (flashT) { clearInterval(flashT); flashT = null; }
+    if (flashStopT) { clearTimeout(flashStopT); flashStopT = null; }
+    document.title = TITLE0;
+  }
+  window.addEventListener('focus', stopFlash);
 
   var SYMS = [], GROUP = {};
   var PANELS = [];
+  var SIG = {};   // 上一次各级别判定（用于信号提醒）
 
   /* ---------------- JSONP ---------------- */
   var jseq = 0;
@@ -165,12 +196,36 @@
     return out;
   }
 
+  function barMs(t) {
+    var ms = new Date(String(t).replace(' ', 'T')).getTime();
+    return isFinite(ms) ? ms : 0;
+  }
+  /* 新浪没有 2 分钟线：自己把 1 分钟两两合并，跨休息时段自动断组 */
+  function aggMin(bars, n) {
+    var out = [], cur = null, cnt = 0, prev = null, i, b, ms;
+    for (i = 0; i < bars.length; i++) {
+      b = bars[i]; ms = barMs(b.t);
+      if (!cur || cnt >= n || (prev && ms - prev > 61000)) {
+        cur = { t: b.t, o: b.o, h: b.h, l: b.l, c: b.c, v: b.v, oi: b.oi };
+        out.push(cur); cnt = 1;
+      } else {
+        if (b.h > cur.h) cur.h = b.h;
+        if (b.l < cur.l) cur.l = b.l;
+        cur.c = b.c; cur.v += b.v; cur.oi = b.oi;
+        cnt++;
+      }
+      prev = ms;
+    }
+    return out;
+  }
+
   function getBars(sym, lvKey, force, cb) {
-    var kind = (lvKey === 'D' || lvKey === 'W' || lvKey === 'M') ? 'day' : lvKey;
-    fetchBars(sym, kind, force, function (bars) {
+    var L = LV[lvKey] || { kind: 'day' };
+    fetchBars(sym, L.kind, force, function (bars) {
       if (!bars || !bars.length) { cb(null); return; }
-      if (lvKey === 'W') { agg._fn = weekKey; cb(agg(bars)); return; }
-      if (lvKey === 'M') { agg._fn = monthKey; cb(agg(bars)); return; }
+      if (L.derive === '2') { cb(aggMin(bars, 2)); return; }
+      if (L.derive === 'W') { agg._fn = weekKey; cb(agg(bars)); return; }
+      if (L.derive === 'M') { agg._fn = monthKey; cb(agg(bars)); return; }
       cb(bars);
     });
   }
@@ -312,7 +367,7 @@
 
   /* ---------------- 面板 ---------------- */
   function defaultCount(lvKey, n) {
-    var c = (lvKey === 'M') ? 96 : (lvKey === 'W' ? 110 : 120);
+    var c = (lvKey === 'M') ? 96 : (lvKey === 'W' ? 110 : (lvKey === '2' ? 130 : 120));
     return Math.min(c, n);
   }
 
@@ -409,6 +464,13 @@
       }
       p.bars = bars;
       p.a = analyze(bars, lvKey);
+      // 信号变化提醒：级别结论跳到强多/强空时标题闪
+      var sigKey = sym + '|' + lvKey, prevVd = SIG[sigKey], curVd = p.a.vd.n;
+      if (prevVd && prevVd !== curVd && (curVd === '强多' || curVd === '强空')) {
+        var nm0 = (LV[lvKey] ? LV[lvKey].n : lvKey);
+        flashTitle(sym + ' ' + nm0 + ' → ' + curVd + ' ' + fmtPx(p.a.c));
+      }
+      if (prevVd !== curVd) { SIG[sigKey] = curVd; saveST(); }
       var vk = sym + '|' + lvKey;
       if (p.viewKey !== vk) {
         p.view = { count: defaultCount(lvKey, bars.length), off: 0 };
@@ -616,12 +678,33 @@
       else con = '级别分歧，方向未明';
     }
     box.innerHTML = h + (con ? '<span class="hint" style="margin-left:4px">→ ' + con + '</span>' : '');
+    // 多级别共振结果变化也提醒
+    if (con && SIG.__con && SIG.__con !== con) flashTitle(ST.sym + ' ' + con);
+    if (con && SIG.__con !== con) { SIG.__con = con; saveST(); }
   }
 
   /* ---------------- 品种选择 ---------------- */
+  function findSym(c) {
+    var gs = Object.keys(GROUP), i, j;
+    for (i = 0; i < gs.length; i++) {
+      for (j = 0; j < GROUP[gs[i]].length; j++) {
+        if (GROUP[gs[i]][j].c === c) return GROUP[gs[i]][j];
+      }
+    }
+    return null;
+  }
+
   function fillSymSel() {
     var sel = $('#ftf-sym');
     var h = '';
+    if (ST.fav && ST.fav.length) {
+      h += '<optgroup label="★ 自选">';
+      ST.fav.forEach(function (c) {
+        var s = findSym(c);
+        if (s) h += '<option value="' + esc(s.c) + '">' + esc(s.n) + ' ' + esc(s.c) + '</option>';
+      });
+      h += '</optgroup>';
+    }
     var groups = [];
     if (GROUP['股指']) groups.push('股指');
     Object.keys(GROUP).forEach(function (g) { if (g !== '股指') groups.push(g); });
@@ -633,16 +716,23 @@
       h += '</optgroup>';
     });
     sel.innerHTML = h;
-    if (!GROUP['股指']) { }
     sel.value = ST.sym;
     if (sel.value !== ST.sym) { // 品种不在列表里，退回第一个
       ST.sym = sel.options[0].value; sel.value = ST.sym;
     }
-    sel.addEventListener('change', function () {
+    sel.onchange = function () {
       ST.sym = sel.value; saveST();
       for (var i = 0; i < 6; i++) { PANELS[i].bars = null; PANELS[i].a = null; PANELS[i].hover = -1; }
       renderAll(false);
-    });
+      paintFav();
+    };
+  }
+
+  function paintFav() {
+    var b = $('#ftf-fav'); if (!b) return;
+    var on = (ST.fav || []).indexOf(ST.sym) >= 0;
+    b.textContent = on ? '★ 已收藏' : '☆ 收藏';
+    b.classList.toggle('primary', on);
   }
 
   function fillMaBtns() {
@@ -710,8 +800,14 @@
   function boot() {
     buildGrid();
     fillMaBtns();
-    initSyms(function () { fillSymSel(); });
+    initSyms(function () { fillSymSel(); paintFav(); });
     $('#ftf-refresh').addEventListener('click', function () { renderAll(true); });
+    var fb = $('#ftf-fav');
+    if (fb) fb.addEventListener('click', function () {
+      var f = ST.fav || (ST.fav = []), k = f.indexOf(ST.sym);
+      if (k >= 0) f.splice(k, 1); else f.unshift(ST.sym);
+      saveST(); fillSymSel(); paintFav();
+    });
     tickClock();
     setInterval(tickClock, 1000);
     renderAll(false);

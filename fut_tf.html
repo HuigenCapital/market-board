@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>期货 · 多级别分析</title>
-<link rel="stylesheet" href="style.css?v=202612271108">
+<link rel="stylesheet" href="style.css?v=202612271137">
 <style>
 .ftf-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .ftf-bar select{background:#1e2433;color:#cbd5e1;border:1px solid #2c3448;border-radius:6px;padding:4px 6px;font-size:12.5px}
@@ -58,6 +58,7 @@
   <section class="card">
     <div class="ftf-bar">
       <select id="ftf-sym"></select>
+      <button class="btn" id="ftf-fav">☆ 收藏</button>
       <div class="ftf-ma" id="ftf-ma">
         <button data-m="5">MA5</button><button data-m="10">MA10</button>
         <button data-m="20">MA20</button><button data-m="60">MA60</button>
@@ -66,12 +67,12 @@
       <span class="hint" id="ftf-upd"></span>
     </div>
     <div class="ftf-sum" id="ftf-sum" style="margin-top:8px"></div>
-    <div class="hint" style="margin-top:6px">主力连续（新浪分钟/日线 JSONP，浏览器直连）· 盘中每 20s 自动拉取 · 滚轮缩放 / 拖动平移 / 双击复位 · 右侧 ⤢ 放大</div>
+    <div class="hint" style="margin-top:6px">主力连续（新浪分钟/日线 JSONP，浏览器直连）· 盘中每 20s 自动拉取 · 滚轮缩放 / 拖动平移 / 双击复位 · 右侧 ⤢ 放大 · 级别下拉支持 2/120 分 ✓ 级别结论突跳到强多/强空 或 多级别共振变向 时，浏览器标签会🔔闪</div>
   </section>
   <div class="ftf-grid" id="ftf-grid"></div>
 </main>
 
-<script src="nav.js?v=202612271108"></script>
-<script src="fut_tf.js?v=202612271108"></script>
+<script src="nav.js?v=202612271137"></script>
+<script src="fut_tf.js?v=202612271137"></script>
 </body>
 </html>
