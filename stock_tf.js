@@ -708,14 +708,41 @@
   function applySym(sym) {
     ST.sym = sym; saveST();
     for (var i = 0; i < 6; i++) { PANELS[i].bars = null; PANELS[i].a = null; PANELS[i].hover = -1; }
+    var inp = $('#ftf-sym');
+    if (inp) inp.value = String(sym).replace(/^(sh|sz|bj)/, '');
     showName(); paintFav(); renderAll(false);
   }
 
+  /* 自选下拉：收藏过的标的能看到、能点 */
+  function fillFavSel() {
+    var sel = $('#ftf-favsel'); if (!sel) return;
+    var f = ST.fav || [];
+    if (!f.length) {
+      sel.style.display = 'none';
+      sel.innerHTML = '';
+      return;
+    }
+    var h = '<option value="">★ 自选 ' + f.length + '</option>';
+    for (var i = 0; i < f.length; i++) {
+      var s = SMAP[f[i]];
+      h += '<option value="' + esc(f[i]) + '">' + esc((s ? s.n : '') + ' ' + String(f[i]).replace(/^(sh|sz|bj)/, '')) + '</option>';
+    }
+    sel.innerHTML = h;
+    sel.value = f.indexOf(ST.sym) >= 0 ? ST.sym : '';
+    sel.style.display = '';
+    sel.onchange = function () {
+      if (sel.value && sel.value !== ST.sym) applySym(sel.value);
+    };
+  }
+
   function paintFav() {
-    var b = $('#ftf-fav'); if (!b) return;
-    var on = (ST.fav || []).indexOf(ST.sym) >= 0;
-    b.textContent = on ? '★ 已收藏' : '☆ 收藏';
-    b.classList.toggle('primary', on);
+    var b = $('#ftf-fav');
+    if (b) {
+      var on = (ST.fav || []).indexOf(ST.sym) >= 0;
+      b.textContent = on ? '★ 已收藏' : '☆ 收藏';
+      b.classList.toggle('primary', on);
+    }
+    fillFavSel();
   }
 
   function fillMaBtns() {
