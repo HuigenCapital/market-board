@@ -45,11 +45,11 @@
   ];
   var LV = {};
   LEVELS.forEach(function (l) { LV[l.k] = l; });
-  var MA_COLOR = { '5': '#f0c674', '10': '#4ea1ff', '20': '#c084fc', '60': '#34d399' };
+  var MA_COLOR = { '5': '#f0c674', '10': '#4ea1ff', '20': '#c084fc', '60': '#34d399', '120': '#ff9f43', '250': '#e5e7eb' };
   var TTL = { '1': 20000, '5': 30000, '15': 60000, '30': 60000, '60': 120000, '120': 180000, 'day': 300000 };
 
   /* ---------------- 状态 ---------------- */
-  var ST = { sym: 'AG', lv: ['1', '5', '15', '30', '60', 'D'], ma: { '5': 1, '10': 1, '20': 1, '60': 1 }, fav: [] };
+  var ST = { sym: 'AG', lv: ['1', '5', '15', '30', '60', 'D'], ma: { '5': 1, '10': 1, '20': 1, '60': 1, '120': 0, '250': 0 }, fav: [] };
   try {
     var raw = localStorage.getItem('mb_ftf');
     if (raw) {
@@ -60,6 +60,9 @@
         if (o.ma) ST.ma = o.ma;
         if (o.fav && o.fav.length) ST.fav = o.fav;
         if (o.sig && typeof o.sig === 'object') SIG = o.sig;
+        // 老版本存的 ma 没有 120/250，补默认值（关）
+        if (ST.ma['120'] == null) ST.ma['120'] = 0;
+        if (ST.ma['250'] == null) ST.ma['250'] = 0;
       }
     }
   } catch (e) { }
@@ -268,8 +271,8 @@
     var cl = new Array(n);
     for (i = 0; i < n; i++) cl[i] = bars[i].c;
 
-    var maArr = { '5': maSeries(cl, 5), '10': maSeries(cl, 10), '20': maSeries(cl, 20), '60': maSeries(cl, 60) };
-    var ma = { '5': maArr['5'][n - 1], '10': maArr['10'][n - 1], '20': maArr['20'][n - 1], '60': maArr['60'][n - 1] };
+    var maArr = { '5': maSeries(cl, 5), '10': maSeries(cl, 10), '20': maSeries(cl, 20), '60': maSeries(cl, 60), '120': maSeries(cl, 120), '250': maSeries(cl, 250) };
+    var ma = { '5': maArr['5'][n - 1], '10': maArr['10'][n - 1], '20': maArr['20'][n - 1], '60': maArr['60'][n - 1], '120': maArr['120'][n - 1], '250': maArr['250'][n - 1] };
 
     var e12 = emaSeries(cl, 12), e26 = emaSeries(cl, 26);
     var dif = new Array(n);
@@ -337,6 +340,8 @@
     ress.push({ v: hi20, lab: '20根高' }, { v: hi60, lab: '60根高' });
     if (ma['20'] != null) { if (ma['20'] < price) sups.push({ v: ma['20'], lab: 'MA20' }); else ress.push({ v: ma['20'], lab: 'MA20' }); }
     if (ma['60'] != null) { if (ma['60'] < price) sups.push({ v: ma['60'], lab: 'MA60' }); else ress.push({ v: ma['60'], lab: 'MA60' }); }
+    if (ma['120'] != null) { if (ma['120'] < price) sups.push({ v: ma['120'], lab: 'MA120' }); else ress.push({ v: ma['120'], lab: 'MA120' }); }
+    if (ma['250'] != null) { if (ma['250'] < price) sups.push({ v: ma['250'], lab: 'MA250' }); else ress.push({ v: ma['250'], lab: 'MA250' }); }
 
     var supOut = pickLevels(sups, 2);
     var resOut = pickLevels(ress, 2).sort(function (a, b) { return a.v - b.v; });
@@ -494,6 +499,8 @@
     var ma = a.ma, pos = [];
     if (ma['20'] != null) pos.push('<em>价/M20 ' + p2((a.c / ma['20'] - 1) * 100) + '</em>');
     if (ma['60'] != null) pos.push('<em>价/M60 ' + p2((a.c / ma['60'] - 1) * 100) + '</em>');
+    if (ST.ma['120'] && ma['120'] != null) pos.push('<em>价/M120 ' + p2((a.c / ma['120'] - 1) * 100) + '</em>');
+    if (ST.ma['250'] && ma['250'] != null) pos.push('<em>价/M250 ' + p2((a.c / ma['250'] - 1) * 100) + '</em>');
     var sl = a.slope20 != null ? '<em>M20斜率 ' + p2(a.slope20) + '/5根</em>' : '';
     var r1 = '<div class="tf-row"><i>趋势</i><b class="' + (a.vd.k === 'up' ? 'r' : (a.vd.k === 'down' ? 's' : '')) + '">' + esc(a.maState) + '</b>' + pos.join('') + sl + '</div>';
     var r2 = '<div class="tf-row"><i>动能</i><b>' + esc(a.mstat) + '</b><em>DIF ' + a.dif.toFixed(2) + '</em><em>DEA ' + a.dea.toFixed(2) +
@@ -744,7 +751,7 @@
         ST.ma[m] = ST.ma[m] ? 0 : 1;
         b.classList.toggle('on', !!ST.ma[m]);
         saveST();
-        PANELS.forEach(function (p) { drawPanel(p); });
+        PANELS.forEach(function (p) { paint(p); });
       });
     });
   }

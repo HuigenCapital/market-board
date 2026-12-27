@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>期货 · 多级别分析</title>
-<link rel="stylesheet" href="style.css?v=202612271137">
+<link rel="stylesheet" href="style.css?v=202612271140">
 <style>
 .ftf-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .ftf-bar select{background:#1e2433;color:#cbd5e1;border:1px solid #2c3448;border-radius:6px;padding:4px 6px;font-size:12.5px}
@@ -15,6 +15,8 @@
 .ftf-ma button[data-m="10"].on{background:#4ea1ff;border-color:#4ea1ff}
 .ftf-ma button[data-m="20"].on{background:#c084fc;border-color:#c084fc}
 .ftf-ma button[data-m="60"].on{background:#34d399;border-color:#34d399}
+.ftf-ma button[data-m="120"].on{background:#ff9f43;border-color:#ff9f43}
+.ftf-ma button[data-m="250"].on{background:#e5e7eb;border-color:#e5e7eb}
 .ftf-sum{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px}
 .ftf-chip{background:#1a1f2e;border-radius:5px;padding:2px 7px;font-size:11.5px;font-variant-numeric:tabular-nums}
 .ftf-chip b{font-weight:600;margin-left:4px}
@@ -62,6 +64,7 @@
       <div class="ftf-ma" id="ftf-ma">
         <button data-m="5">MA5</button><button data-m="10">MA10</button>
         <button data-m="20">MA20</button><button data-m="60">MA60</button>
+        <button data-m="120">MA120</button><button data-m="250">MA250</button>
       </div>
       <button class="btn" id="ftf-refresh">刷新</button>
       <span class="hint" id="ftf-upd"></span>
@@ -72,7 +75,7 @@
   <div class="ftf-grid" id="ftf-grid"></div>
 </main>
 
-<script src="nav.js?v=202612271137"></script>
-<script src="fut_tf.js?v=202612271137"></script>
+<script src="nav.js?v=202612271140"></script>
+<script src="fut_tf.js?v=202612271140"></script>
 </body>
 </html>
