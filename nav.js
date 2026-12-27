@@ -15,6 +15,7 @@
     {
       k: 'fut', n: '期货', items: [
         ['fut.html', '商品看板'],
+        ['fut_tf.html', '多级别分析'],
         ['fut_live.html', '盘中异动'],
         ['fut_alert.html', '异动回顾'],
         ['fut_term.html', '期限结构'],
