@@ -14,7 +14,8 @@
         ['lhb.html', '龙虎榜'],
         ['alert.html', '异动提醒'],
         ['calendar.html', '投资日历'],
-        ['review.html', '收盘复盘']
+        ['review.html', '收盘复盘'],
+        ['stock_tf.html', '多级别分析']
       ]
     },
     {

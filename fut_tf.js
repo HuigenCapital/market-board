@@ -191,7 +191,7 @@
       } else {
         if (b.h > cur.h) cur.h = b.h;
         if (b.l < cur.l) cur.l = b.l;
-        cur.c = b.c; cur.v += b.v; cur.oi = b.oi;
+        cur.c = b.c; cur.v += b.v; cur.oi = b.oi; cur.t = b.t;
         cnt++;
       }
       prev = ms;

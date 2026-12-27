@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>股票 · 多级别分析</title>
+<link rel="stylesheet" href="style.css?v=202612271204">
+<style>
+.ftf-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ftf-bar select{background:#1e2433;color:#cbd5e1;border:1px solid #2c3448;border-radius:6px;padding:4px 6px;font-size:12.5px}
+.ftf-ma{display:flex;gap:4px}
+.ftf-ma button{background:#1a1f2e;border:1px solid #2c3448;color:#6b7280;border-radius:4px;font-size:11px;padding:2px 7px;cursor:pointer}
+.ftf-ma button.on{color:#0e1117;font-weight:700}
+.ftf-ma button[data-m="5"].on{background:#f0c674;border-color:#f0c674}
+.ftf-ma button[data-m="10"].on{background:#4ea1ff;border-color:#4ea1ff}
+.ftf-ma button[data-m="20"].on{background:#c084fc;border-color:#c084fc}
+.ftf-ma button[data-m="60"].on{background:#34d399;border-color:#34d399}
+.ftf-ma button[data-m="120"].on{background:#ff9f43;border-color:#ff9f43}
+.ftf-ma button[data-m="250"].on{background:#e5e7eb;border-color:#e5e7eb}
+.ftf-sum{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px}
+.ftf-chip{background:#1a1f2e;border-radius:5px;padding:2px 7px;font-size:11.5px;font-variant-numeric:tabular-nums}
+.ftf-chip b{font-weight:600;margin-left:4px}
+.ftf-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(430px,1fr));gap:10px}
+.tf-p{background:#141824;border:1px solid #232838;border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:5px;min-width:0}
+.tf-p.exp{grid-column:1/-1}
+.tf-h{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tf-lv{background:#1e2433;color:#e5e7eb;border:1px solid #2c3448;border-radius:5px;padding:1px 4px;font-size:12.5px;font-weight:600}
+.tf-px{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+.tf-pct{font-size:12px;font-variant-numeric:tabular-nums}
+.tf-vd{font-size:11.5px;font-weight:700;padding:1px 7px;border-radius:4px;border:1px solid}
+.tf-vd.up{color:#ff5c5c;border-color:#7f1d1d;background:rgba(239,68,68,.12)}
+.tf-vd.down{color:#22c55e;border-color:#14532d;background:rgba(34,197,94,.12)}
+.tf-vd.flat{color:#9aa4b2;border-color:#374151;background:rgba(148,163,184,.10)}
+.tf-h .tf-r{margin-left:auto;display:flex;align-items:center;gap:6px}
+.tf-tm{font-size:10.5px;color:#6b7280;font-variant-numeric:tabular-nums}
+.tf-exp-btn{background:none;border:1px solid #2c3448;color:#9aa4b2;border-radius:4px;font-size:11px;padding:1px 5px;cursor:pointer}
+.tf-cv{position:relative;height:210px;cursor:crosshair}
+.tf-p.exp .tf-cv{height:400px}
+.tf-cv canvas{width:100%;height:100%;display:block}
+.tf-t{display:flex;flex-direction:column;gap:2px;font-size:11.5px;line-height:1.45;color:#9aa4b2;font-variant-numeric:tabular-nums}
+.tf-t .tf-row{display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}
+.tf-t i{flex:0 0 30px;font-style:normal;color:#4b5563;font-size:11px}
+.tf-t em{font-style:normal;color:#9aa4b2}
+.tf-t b{font-weight:600;color:#cbd5e1}
+.tf-t b.s{color:#34d399}
+.tf-t b.r{color:#f87171}
+.tf-t s{text-decoration:none;color:#4b5563;font-size:10.5px;margin-left:2px}
+@media(max-width:520px){.tf-cv{height:180px}.ftf-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-page="fut_tf">
+<header>
+  <div class="brand">📈 金融动态看板</div>
+  <div class="hstat"><span id="ftf-sess" class="badge">休市</span><span id="clock" class="mono">--:--:--</span></div>
+</header>
+
+<aside class="side" id="side"></aside>
+
+<main>
+  <section class="card">
+    <div class="ftf-bar">
+      <input id="ftf-sym" list="ftf-symdl" placeholder="代码/名称" autocomplete="off"
+        style="background:#1e2433;color:#cbd5e1;border:1px solid #2c3448;border-radius:6px;padding:4px 8px;font-size:12.5px;width:122px">
+      <datalist id="ftf-symdl"></datalist>
+      <span id="ftf-name" class="hint"></span>
+      <button class="btn" id="ftf-fav">☆ 收藏</button>
+      <div class="ftf-ma" id="ftf-ma">
+        <button data-m="5">MA5</button><button data-m="10">MA10</button>
+        <button data-m="20">MA20</button><button data-m="60">MA60</button>
+        <button data-m="120">MA120</button><button data-m="250">MA250</button>
+      </div>
+      <button class="btn" id="ftf-refresh">刷新</button>
+      <span class="hint" id="ftf-upd"></span>
+    </div>
+    <div class="ftf-sum" id="ftf-sum" style="margin-top:8px"></div>
+    <div class="hint" style="margin-top:6px">新浪分钟/日线 JSONP（浏览器直连，不复权口径）· 盘中每 20s 自动拉取 · 滚轮缩放 / 拖动平移 / 双击复位 · 右侧 ⤢ 放大 · 子周期显示当日涨跌幅（对昨收），日/周/月显示本根涨跌 · 级别下拉支持 2/120 分</div>
+  </section>
+  <div class="ftf-grid" id="ftf-grid"></div>
+</main>
+
+<script src="nav.js?v=202612271204"></script>
+<script src="stock_tf.js?v=202612271204"></script>
+</body>
+</html>
