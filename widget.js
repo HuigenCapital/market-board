@@ -16,8 +16,7 @@
     var sp = el('span', 'mono', 'margin-left:10px;font-size:11px;white-space:nowrap');
     sp.id = 'bz-visits';
     sp.innerHTML =
-      '<span id="busuanzi_container_site_pv" style="display:none">访问 <span id="busuanzi_value_site_pv">…</span></span>' +
-      ' · <span id="busuanzi_container_site_uv" style="display:none">访客 <span id="busuanzi_value_site_uv">…</span></span>';
+      '<span id="busuanzi_container_site_uv" style="display:none">访客 <span id="busuanzi_value_site_uv">…</span></span>';
     hdr.appendChild(sp);
     var s = el('script');
     s.src = 'https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js';
