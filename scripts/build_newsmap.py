@@ -427,10 +427,78 @@ def fetch_foreign(limit=24):
                 if any(k in low for k in kws):
                     th = name
                     break
+            _tt = tt[:200]
             rows.append(dict(ts=ts, t=datetime.fromtimestamp(ts, timezone(timedelta(hours=8))).strftime("%m-%d %H:%M"),
-                             src=src, tt=tt[:200], u=u, th=th))
+                             src=src, tt=_tt, u=u, th=th, zh=translate(_tt)))
     rows.sort(key=lambda z: -z["ts"])
     return rows[:limit]
+
+
+# ---------------- 外盘翻译（Google 优先（仅海外可用）→ MyMemory 兜底）+ 并入事件簇 ----------------
+_TRC = None
+_TR_PATH = os.path.join(W, "memory", "foreign_tr.json") if "W" in globals() else "data/foreign_tr.json"
+if "W" not in globals():
+    _TR_PATH = "data/foreign_tr.json"
+
+
+def _trc():
+    global _TRC
+    if _TRC is None:
+        try:
+            _TRC = json.load(io.open(_TR_PATH, encoding="utf-8"))
+        except Exception:
+            _TRC = {}
+    return _TRC
+
+
+def _tr_save():
+    try:
+        json.dump(_trc(), io.open(_TR_PATH, "w", encoding="utf-8"), ensure_ascii=False)
+    except Exception:
+        pass
+
+
+def translate(text):
+    """英文 -> 中文。命中缓存直接返回；Google 不通自动降级 MyMemory。"""
+    c = _trc()
+    if text in c:
+        return c[text]
+    zh = ""
+    try:
+        r = S.get("https://translate.googleapis.com/translate_a/single",
+                  params={"client": "gtx", "sl": "en", "tl": "zh-CN", "dt": "t", "q": text},
+                  timeout=(3, 6), headers=_FH)
+        if r.status_code == 200:
+            j = r.json()
+            zh = "".join(x[0] for x in j[0] if x and x[0])
+    except Exception:
+        zh = ""
+    if not zh:
+        try:
+            r = S.get("https://api.mymemory.translated.net/get",
+                      params={"q": text[:480], "langpair": "en|zh-CN"}, timeout=(4, 10), headers=_FH)
+            if r.status_code == 200:
+                zh = (r.json().get("responseData") or {}).get("translatedText") or ""
+                zh = re.sub(r"\s+", " ", zh).strip()
+        except Exception:
+            zh = ""
+    if zh:
+        c[text] = zh
+    return zh
+
+
+def foreign_items(since_ts):
+    """外盘新闻转成 (ts, 文本) 供 build_clusters 复用；文本前缀【外盘·源】便于识别与免推微信。"""
+    out = []
+    for x in fetch_foreign(30):
+        if x["ts"] < since_ts:
+            continue
+        zh = x.get("zh") or translate(x["tt"])
+        x["zh"] = zh
+        if zh:
+            out.append((x["ts"], "【外盘·%s】%s" % (x["src"], zh)))
+    _tr_save()
+    return out
 
 
 
@@ -446,7 +514,8 @@ def build_json(out="data/newsmap.json"):
     today = now.strftime("%Y-%m-%d")
     t0 = int(datetime.strptime(today + " 07:00", "%Y-%m-%d %H:%M").replace(tzinfo=CN).timestamp())
     items = fetch_cls(t0)
-    merged, unmatched, dropped = build_clusters(items)
+    _fi = foreign_items(t0)
+    merged, unmatched, dropped = build_clusters(items + _fi)
     mv, zt = market_ctx()
     _tm = theme_map()
     _allc = []
@@ -480,6 +549,7 @@ def build_json(out="data/newsmap.json"):
             t2=datetime.fromtimestamp(m["last"], CN).strftime("%H:%M"),
             n=m["n"], theme="＋".join(dict.fromkeys(RULES[i]["th"] for i in m["rules"])),
             head=re.sub(r"\s+", " ", m["txt"])[:110], txt=re.sub(r"\s+", " ", " ".join(x[1] for x in m.get("all", [])))[:600], ind=ind, arrow=arrow, stk=stk_for(m["ths"]),
+                            fgn=sum(1 for _, _t in m.get("all", []) if _t.startswith("【外盘·")),
             verify=verify(ind or [m["txt"][:6]], mv, zt),
             pos=[RULES[i]["pos"] for i in m["rules"]],
             link=[RULES[i]["link"] for i in m["rules"]], pushed=False))
