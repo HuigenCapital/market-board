@@ -14,11 +14,20 @@
   }
 
   function watchSet() {
+    var out = [];
+    var add = function (x) {
+      var c = String(x || '').replace(/^(sh|sz|bj)/i, '').trim();
+      if (/^\d{6}$/.test(c) && out.indexOf(c) < 0) out.push(c);
+    };
     try {
       var o = JSON.parse(localStorage.getItem('mb_cfg') || '{}') || {};
-      return String(o.watch || '').split(/[,\s]+/).filter(Boolean)
-        .map(function (x) { return x.replace(/^(sh|sz|bj)/i, ''); });
-    } catch (e) { return []; }
+      String(o.watch || '').split(/[,\s，]+/).filter(Boolean).forEach(add);
+    } catch (e) { }
+    try {
+      var st = JSON.parse(localStorage.getItem('mb_stf') || '{}') || {};
+      (st.fav || []).forEach(add);
+    } catch (e) { }
+    return out;
   }
 
   function pctSpan(p) {
