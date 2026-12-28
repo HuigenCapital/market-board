@@ -4,7 +4,7 @@
 输出: tmp/news_map_MMDD.txt + memory/news_map.jsonl（累积，供 T+1 对账）
 """
 import argparse, hashlib, io, json, os, re, time
-from datetime import datetime, timezone, timedelta
+from datetime import datetime, timezone, timedelta, timezone, timedelta
 import requests
 
 S = requests.Session(); S.trust_env = False
@@ -344,7 +344,18 @@ FOREIGN_SRC = [
     ("WSJ", "https://feeds.a.dj.com/rss/RSSMarketsMain.xml", 0),
     ("MarketWatch", "http://feeds.marketwatch.com/marketwatch/marketpulse/", 0),
     ("CNBC", "https://www.cnbc.com/id/100003114/device/rss/rss.html", 0),
+    ("Reuters", "https://news.google.com/rss/search?q=site:reuters.com+when:1d&hl=en-US&gl=US&ceid=US:en", 0),
+    ("Bloomberg", "https://news.google.com/rss/search?q=site:bloomberg.com+when:1d&hl=en-US&gl=US&ceid=US:en", 0),
 ]
+
+EN_NOISE = ["top 10 things", "401(k)", "op-ed", "what to watch", "here's when", "how to",
+            "personal finance", "should you", "i'm ", "my brother", "my daughter", "retire", "mortgage rate"]
+
+
+def _en_noise(tt):
+    low = tt.lower()
+    return any(k in low for k in EN_NOISE)
+
 
 EN_RULES = [
     ("地缘冲突/军事打击", ["strike", "missile", "airstrike", "troops", "ceasefire", "declares war", "invasion"]),
@@ -406,7 +417,8 @@ def fetch_foreign(limit=24):
                     ts = 0
             if not ts or now - ts > 36 * 3600 or ts - now > 7200:
                 continue
-            if tt in seen:
+            tt = re.sub(r"\s+-\s+(Reuters|Bloomberg|CNBC|MarketWatch|WSJ)$", "", tt)
+            if tt in seen or _en_noise(tt):
                 continue
             seen.add(tt)
             low = " " + tt.lower() + " "
@@ -415,7 +427,7 @@ def fetch_foreign(limit=24):
                 if any(k in low for k in kws):
                     th = name
                     break
-            rows.append(dict(ts=ts, t=time.strftime("%m-%d %H:%M", time.localtime(ts)),
+            rows.append(dict(ts=ts, t=datetime.fromtimestamp(ts, timezone(timedelta(hours=8))).strftime("%m-%d %H:%M"),
                              src=src, tt=tt[:200], u=u, th=th))
     rows.sort(key=lambda z: -z["ts"])
     return rows[:limit]
