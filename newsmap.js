@@ -64,7 +64,7 @@
     var hits = Object.keys(allHits).map(function (k) { return allHits[k]; });
 
     $('#nm-stat').textContent = 'S ' + d.counts.S + ' · A ' + d.counts.A + ' · B ' + d.counts.B + ' · 未命中 ' + d.unmatched +
-      (hits.length ? ' · 自选命中 ' + hits.length : '');
+      ' · 自选 ' + W.length + ' 只' + (hits.length ? '（命中 ' + hits.length + '）' : '');
 
     var wb = $('#nm-watch');
     if (wb) {
