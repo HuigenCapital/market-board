@@ -144,6 +144,16 @@
         '</div></div>';
     }).join('');
 
+    var fg = d.foreign || [];
+    $('#nm-fgn').textContent = fg.length ? (fg.length + ' 条' + (fg[0] ? '｜最新 ' + fg[0].t : '')) : '';
+    $('#nm-fglist').innerHTML = fg.length ? fg.map(function (x) {
+      return '<div class="nm-row" style="display:flex;gap:8px;align-items:baseline">' +
+        '<span class="mono" style="color:#6b7280;font-size:11.5px;flex:none">' + esc(x.t) + '</span>' +
+        '<span style="color:#818cf8;font-size:11.5px;flex:none">' + esc(x.src) + '</span>' +
+        '<span style="flex:1"><a href="' + esc(x.u || '#') + '" target="_blank" rel="noopener" style="color:#d8dee9;text-decoration:none">' +
+        esc(x.tt) + '</a>' + (x.th ? ' <span class="tg">' + esc(x.th) + '</span>' : '') + '</span></div>';
+    }).join('') : '<span class="hint">—</span>';
+
     var un = d.unmatched_list || [];
     $('#nm-un').textContent = un.length ? '最近 ' + un.length + ' 条' : '';
     $('#nm-unlist').innerHTML = un.length ? un.map(function (x) { return '<div>' + esc(x) + '</div>'; }).join('') : '<span class="hint">—</span>';
