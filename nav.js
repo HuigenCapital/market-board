@@ -3,7 +3,8 @@
   var NAV = [
     {
       k: 'notify', n: '🔔 通知', items: [
-        ['notify.html', '通知中心']
+        ['notify.html', '通知中心'],
+        ['newsmap.html', '新闻映射']
       ]
     },
     {

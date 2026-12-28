@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>新闻映射 · 金融动态看板</title>
+<link rel="stylesheet" href="style.css?v=202612281848">
+<style>
+.nm-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.nm-stat{font-size:12.5px;color:#9aa4b2}
+.nm-it{padding:9px 2px;border-bottom:1px dashed #1c2232;display:flex;gap:10px}
+.nm-it .lv{flex:0 0 26px;height:26px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px}
+.nm-it .lv.S{background:#3b1220;color:#ff6b81}
+.nm-it .lv.A{background:#3a2a12;color:#f0b64a}
+.nm-it .lv.B{background:#1e2a44;color:#7aa7ff}
+.nm-it .bd{flex:1;min-width:0}
+.nm-h{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;font-size:13px}
+.nm-h .tm{color:#6b7280;font-variant-numeric:tabular-nums;font-size:12px}
+.nm-h .th{font-weight:700;color:#e5e7eb}
+.nm-h .cnt{color:#6b7280;font-size:11.5px}
+.nm-h .dir{font-size:11.5px;padding:1px 6px;border-radius:4px}
+.nm-h .dir.up{background:#12301f;color:#34d399}
+.nm-h .dir.dn{background:#331a1a;color:#f87171}
+.nm-h .dir.bi{background:#26263a;color:#a5b4fc}
+.nm-h .tg{font-size:11px;padding:1px 5px;border-radius:4px;background:#1e2a44;color:#7aa7ff}
+.nm-row{font-size:12.5px;color:#9aa4b2;margin-top:3px;line-height:1.55}
+.nm-row b{color:#cbd5e1;font-weight:600}
+.nm-v{color:#7c8aa0}
+.nm-un{font-size:12px;color:#7c8aa0;line-height:1.7}
+.nm-empty{color:#6b7280;font-size:12.5px;padding:10px 0}
+</style>
+</head>
+<body data-page="newsmap">
+<header>
+  <div class="brand">📈 金融动态看板 · 新闻映射</div>
+  <div class="hstat"><span id="clock" class="mono">--:--:--</span></div>
+</header>
+
+<aside class="side" id="side"></aside>
+
+<main>
+  <section class="card">
+    <div class="card-h">新闻流 → 板块/产业链映射 <span class="hint" id="nm-upd"></span></div>
+    <div class="nm-bar">
+      <button class="tab on" data-f="all">全部</button>
+      <button class="tab" data-f="S">S 级</button>
+      <button class="tab" data-f="A">A 级</button>
+      <button class="tab" data-f="B">B 级</button>
+      <button class="tab" data-f="push">已推送</button>
+      <span class="nm-stat" id="nm-stat"></span>
+    </div>
+    <div class="hint" style="margin-top:6px">
+      纯规则引擎（关键词 → 主题 → 板块 / 产业链环节），不调用模型。S＝国家级政策·军事·央行·关税·重大数据；A＝部委/协会/龙头/价格数据；B＝其余。盘面列＝当日板块涨幅/主力净额（腾讯口径），用来判断"发酵没发酵"。T+1 对账另算。
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-h">事件簇 <span class="hint" id="nm-n"></span></div>
+    <div id="nm-list"><div class="nm-empty">加载中…</div></div>
+  </section>
+
+  <section class="card">
+    <div class="card-h">未命中（规则库没覆盖，供人工加规则） <span class="hint" id="nm-un"></span></div>
+    <div class="nm-un" id="nm-unlist"><span class="hint">—</span></div>
+  </section>
+</main>
+
+<script src="newsmap.js?v=202612281848"></script>
+<script src="nav.js?v=202612281848"></script>
+</body>
+</html>
