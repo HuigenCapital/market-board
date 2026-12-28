@@ -360,7 +360,7 @@ def _en_noise(tt):
 EN_RULES = [
     ("地缘冲突/军事打击", ["strike", "missile", "airstrike", "troops", "ceasefire", "declares war", "invasion"]),
     ("出口管制/实体清单", ["export control", "entity list", "sanctions", "sanction", "chip curbs", "tariff"]),
-    ("美联储/降息", ["federal reserve", "fed ", "powell", "rate cut", "rate hike", "fomc"]),
+    ("美联储/利率", ["federal reserve", "fed ", "powell", "rate cut", "rate hike", "fomc"]),
     ("日本央行/日元", ["bank of japan", "boj", "yen"]),
     ("美股/纳指", ["s&p", "nasdaq", "dow jones", "wall street", "stocks"]),
     ("油气", ["opec", "crude", "brent", "wti", "oil price", "natural gas"]),
@@ -417,7 +417,7 @@ def fetch_foreign(limit=24):
                     ts = 0
             if not ts or now - ts > 36 * 3600 or ts - now > 7200:
                 continue
-            tt = re.sub(r"\s+-\s+(Reuters|Bloomberg|CNBC|MarketWatch|WSJ)$", "", tt)
+            tt = re.sub(r"\s+-\s+(Reuters|Bloomberg|CNBC|MarketWatch|The Wall Street Journal|WSJ)(\.com)?$", "", tt)
             if tt in seen or _en_noise(tt):
                 continue
             seen.add(tt)
