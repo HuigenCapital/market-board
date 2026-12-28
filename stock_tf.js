@@ -801,6 +801,18 @@
   function boot() {
     buildGrid();
     fillMaBtns();
+    // 支持 ?code=301661&n=猎奇智能 直接定位个股（外部页面跳转用）
+    (function () {
+      try {
+        var qs = new URLSearchParams(location.search);
+        var c = (qs.get('code') || '').replace(/\D/g, '');
+        if (c.length === 6) {
+          var m = /^(6|9)/.test(c) ? 'sh' : (/^(4|8)/.test(c) ? 'bj' : 'sz');
+          ST.sym = m + c;
+          saveST();
+        }
+      } catch (e) { }
+    })();
     initSyms(function () { fillSymSel(); paintFav(); });
     $('#ftf-refresh').addEventListener('click', function () { renderAll(true); });
     var fb = $('#ftf-fav');

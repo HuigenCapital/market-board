@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>新闻映射 · 金融动态看板</title>
-<link rel="stylesheet" href="style.css?v=202612281949">
+<link rel="stylesheet" href="style.css?v=202612281958">
 <style>
 .nm-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .nm-stat{font-size:12.5px;color:#9aa4b2}
@@ -19,8 +19,8 @@
 .nm-h .th{font-weight:700;color:#e5e7eb}
 .nm-h .cnt{color:#6b7280;font-size:11.5px}
 .nm-h .dir{font-size:11.5px;font-weight:600}
-.nm-h .dir.up{color:#34d399}
-.nm-h .dir.dn{color:#f87171}
+.nm-h .dir.up{color:#ff6b6b}
+.nm-h .dir.dn{color:#34d399}
 .nm-h .dir.bi{color:#a5b4fc}
 .nm-h .tg{font-size:11.5px;color:#7aa7ff}
 .nm-row{font-size:12.5px;color:#9aa4b2;margin-top:3px;line-height:1.55}
@@ -50,8 +50,9 @@
       <span class="nm-stat" id="nm-stat"></span>
     </div>
     <div class="hint" style="margin-top:6px">
-      纯规则引擎（关键词 → 主题 → 板块 / 产业链环节），不调用模型。S＝国家级政策·军事·央行·关税·重大数据；A＝部委/协会/龙头/价格数据；B＝其余。盘面列＝当日板块涨幅/主力净额（腾讯口径），用来判断"发酵没发酵"。T+1 对账另算。
+      纯规则引擎（关键词 → 主题 → 板块 / 产业链环节），不调用模型。S＝国家级政策·军事·央行·关税·重大数据；A＝部委/协会/龙头/价格数据；B＝其余。盘面列＝当日板块涨幅/主力净额（腾讯口径），用来判断"发酵没发酵"。T+1 对账另算。个股列按主题人工维护的映射（点一下进个股多级别页），★＝你在自选池里的标的。
     </div>
+    <div id="nm-watch" class="nm-row" style="display:none;margin-top:6px"></div>
   </section>
 
   <section class="card">
@@ -65,8 +66,8 @@
   </section>
 </main>
 
-<script src="newsmap.js?v=202612281949"></script>
-<script src="nav.js?v=202612281949"></script>
-<script src="widget.js?v=202612281949"></script>
+<script src="newsmap.js?v=202612281958"></script>
+<script src="nav.js?v=202612281958"></script>
+<script src="widget.js?v=202612281958"></script>
 </body>
 </html>
