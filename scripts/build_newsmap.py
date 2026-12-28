@@ -331,6 +331,96 @@ def cluster_stocks(themes, cap=8):
     return rows
 
 
+# ---------------- 外盘 RSS（Reuters / Bloomberg / CNBC / WSJ / MarketWatch） ----------------
+# 注意：reuters.com / feeds.bloomberg.com 在中国大陆直连不通（本机 ERR），
+# 只有 GitHub Actions runner 能拉到 -> 用 need_actions 标记，本地只在 GITHUB_ACTIONS 下尝试
+FOREIGN_SRC = [
+    ("Reuters", "https://www.reuters.com/arc/outboundfeeds/rss/category/businessmarkets/?outputType=xml", 1),
+    ("Reuters", "https://www.reuters.com/arc/outboundfeeds/rss/category/world/?outputType=xml", 1),
+    ("Bloomberg", "https://feeds.bloomberg.com/markets/news.rss", 1),
+    ("Bloomberg", "https://feeds.bloomberg.com/politics/news.rss", 1),
+    ("CNBC", "https://www.cnbc.com/id/100727362/device/rss/rss.html", 0),
+    ("CNBC", "https://www.cnbc.com/id/10000664/device/rss/rss.html", 0),
+    ("WSJ", "https://feeds.a.dj.com/rss/RSSMarketsMain.xml", 0),
+    ("MarketWatch", "http://feeds.marketwatch.com/marketwatch/marketpulse/", 0),
+    ("CNBC", "https://www.cnbc.com/id/100003114/device/rss/rss.html", 0),
+]
+
+EN_RULES = [
+    ("地缘冲突/军事打击", ["strike", "missile", "airstrike", "troops", "ceasefire", "declares war", "invasion"]),
+    ("出口管制/实体清单", ["export control", "entity list", "sanctions", "sanction", "chip curbs", "tariff"]),
+    ("美联储/降息", ["federal reserve", "fed ", "powell", "rate cut", "rate hike", "fomc"]),
+    ("日本央行/日元", ["bank of japan", "boj", "yen"]),
+    ("美股/纳指", ["s&p", "nasdaq", "dow jones", "wall street", "stocks"]),
+    ("油气", ["opec", "crude", "brent", "wti", "oil price", "natural gas"]),
+    ("贵金属", ["gold price", "bullion", "silver price", "platinum"]),
+    ("人工智能", ["nvidia", "openai", "artificial intelligence", " ai ", "data center"]),
+    ("半导体/芯片", ["semiconductor", "chipmaker", "tsmc", "asml", "memory chip"]),
+    ("贸易/关税", ["trade deal", "trade war", "wto", "import duty"]),
+    ("加密/稳定币", ["bitcoin", "crypto", "stablecoin", "ethereum"]),
+]
+
+_FH = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36"}
+
+
+def _strip(s):
+    import html as _h
+    s = re.sub(r"<!\[CDATA\[|\]\]>", "", s or "")
+    s = re.sub(r"<[^>]+>", "", s)
+    s = _h.unescape(s)
+    s = (s.replace("&amp;", "&").replace("&#039;", "'").replace("&quot;", '"')
+         .replace("&#8217;", "'").replace("&#8212;", "—").replace("&lt;", "<").replace("&gt;", ">"))
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def fetch_foreign(limit=24):
+    """抓外盘 RSS -> [{t, src, tt, u, th}]，按时间倒序。失败源静默跳过。"""
+    import email.utils as eut
+    on_gh = bool(os.environ.get("GITHUB_ACTIONS"))
+    now = time.time()
+    rows, seen = [], set()
+    for src, url, need_gh in FOREIGN_SRC:
+        if need_gh and not on_gh:
+            continue
+        try:
+            r = S.get(url, timeout=(4, 8), headers=_FH)
+            if r.status_code != 200:
+                continue
+            x = r.text
+        except Exception:
+            continue
+        for m in re.finditer(r"<item[^>]*>(.*?)</item>", x, re.S):
+            b = m.group(1)
+            mt = re.search(r"<title>(.*?)</title>", b, re.S)
+            ml = re.search(r"<link>(.*?)</link>", b, re.S)
+            md = re.search(r"<pubDate>(.*?)</pubDate>", b, re.S)
+            if not mt:
+                continue
+            tt = _strip(mt.group(1))
+            u = _strip(ml.group(1)) if ml else ""
+            ts = 0
+            if md:
+                try:
+                    ts = eut.mktime_tz(eut.parsedate_tz(_strip(md.group(1))))
+                except Exception:
+                    ts = 0
+            if not ts or now - ts > 36 * 3600 or ts - now > 7200:
+                continue
+            if tt in seen:
+                continue
+            seen.add(tt)
+            low = " " + tt.lower() + " "
+            th = ""
+            for name, kws in EN_RULES:
+                if any(k in low for k in kws):
+                    th = name
+                    break
+            rows.append(dict(ts=ts, t=time.strftime("%m-%d %H:%M", time.localtime(ts)),
+                             src=src, tt=tt[:200], u=u, th=th))
+    rows.sort(key=lambda z: -z["ts"])
+    return rows[:limit]
+
+
 
 CN = timezone(timedelta(hours=8))
 
@@ -392,6 +482,7 @@ def build_json(out="data/newsmap.json"):
         return
     data = dict(date=today, updated=now.strftime("%H:%M"), total=len(items), clusters=len(merged),
                 unmatched=len(unmatched), sig=sig,
+                foreign=fetch_foreign(26),
                 counts={k: sum(1 for m in merged.values() if m["lvl"] == k) for k in "SAB"},
                 items=out_items,
                 unmatched_list=["｜".join([datetime.fromtimestamp(t, CN).strftime("%H:%M"),
