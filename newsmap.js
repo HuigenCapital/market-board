@@ -52,8 +52,30 @@
     return out;
   }
 
+  function saveWatch(v) {
+    try {
+      var o = JSON.parse(localStorage.getItem('mb_cfg') || '{}') || {};
+      o.watch = v;
+      localStorage.setItem('mb_cfg', JSON.stringify(o));
+    } catch (e) { }
+  }
+
+  function bindWatchInput() {
+    var inp = $('#nm-win'), btn = $('#nm-wsave'), msg = $('#nm-wmsg');
+    if (!inp || inp._b) return;
+    inp._b = 1;
+    inp.value = watchSet().join(',');
+    if (btn) btn.onclick = function () {
+      var v = inp.value.trim();
+      saveWatch(v);
+      if (msg) { msg.textContent = '已保存'; setTimeout(function () { msg.textContent = '—'; }, 1500); }
+      render();
+    };
+  }
+
   function render() {
     var d = S.data; if (!d) return;
+    bindWatchInput();
     var W = watchSet(), NAMES = S.names || {};
     var allHits = {};
 
@@ -145,6 +167,7 @@
       S.data = await r.json();
       await loadNames();
       render();
+      var _i = $('#nm-win'); if (_i) _i.value = watchSet().join(',');
     } catch (e) {
       $('#nm-list').innerHTML = '<div class="nm-empty">暂无数据（' + esc(e.message) + '）</div>';
     }

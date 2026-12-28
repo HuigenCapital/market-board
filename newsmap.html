@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>新闻映射 · 金融动态看板</title>
-<link rel="stylesheet" href="style.css?v=202612282017">
+<link rel="stylesheet" href="style.css?v=202612282021">
 <style>
 .nm-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .nm-stat{font-size:12.5px;color:#9aa4b2}
@@ -53,6 +53,12 @@
       纯规则引擎（关键词 → 主题 → 板块 / 产业链环节），不调用模型。S＝国家级政策·军事·央行·关税·重大数据；A＝部委/协会/龙头/价格数据；B＝其余。盘面列＝当日板块涨幅/主力净额（腾讯口径），用来判断"发酵没发酵"。T+1 对账另算。个股列按主题人工维护的映射（点一下进个股多级别页），★＝你在自选池里的标的。
     </div>
     <div id="nm-watch" class="nm-row" style="display:none;margin-top:6px"></div>
+    <div class="nm-row" style="margin-top:8px">
+      <b>自选池</b>　<input id="nm-win" placeholder="600760,301269（逗号分隔，与大盘页同步）"
+        style="width:min(360px,62vw);background:#1a1f2e;border:1px solid #2c3448;border-radius:6px;color:#e5e7eb;padding:5px 8px;font:12px/1.4 inherit">
+      <button id="nm-wsave" class="tab" style="margin-left:6px">保存</button>
+      <span id="nm-wmsg" class="hint"></span>
+    </div>
   </section>
 
   <section class="card">
@@ -66,8 +72,8 @@
   </section>
 </main>
 
-<script src="newsmap.js?v=202612282017"></script>
-<script src="nav.js?v=202612282017"></script>
-<script src="widget.js?v=202612282017"></script>
+<script src="newsmap.js?v=202612282021"></script>
+<script src="nav.js?v=202612282021"></script>
+<script src="widget.js?v=202612282021"></script>
 </body>
 </html>
