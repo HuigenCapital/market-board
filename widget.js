@@ -58,16 +58,15 @@
     var box = el('div', '', 'background:#141824;border:1px solid #2c3448;border-radius:10px;padding:14px;width:min(420px,94vw);max-height:86vh;overflow:auto;display:flex;flex-direction:column;gap:9px;font-size:13px;color:#d8dee9');
     box.innerHTML =
       '<div style="font-weight:700;font-size:14px">💬 问题反馈</div>' +
-      '<div style="color:#8b95a7;font-size:12px;line-height:1.6">这里没有服务器，提交＝把反馈文本<b>复制到你的剪贴板</b>，然后粘贴发给 Elliot（微信/群）即可；也可以点下面的 GitHub Issue 直接提交。</div>' +
+      '<div style="color:#8b95a7;font-size:12px;line-height:1.6">选一下类型、写清哪里不对，然后任选一条路发出去：<b>GitHub Issue</b>（需 GitHub 账号）或<b>发邮件</b>（主题和正文已帮你填好）。</div>' +
       '<div id="fb-tags" style="display:flex;flex-wrap:wrap;gap:6px"></div>' +
       '<textarea id="fb-txt" placeholder="具体哪一处不对？比如：新闻映射 10:20 那条板块写错了 / 大盘页某个数字和软件对不上" style="width:100%;min-height:96px;background:#1a1f2e;border:1px solid #2c3448;border-radius:6px;color:#e5e7eb;padding:8px;font:13px/1.5 inherit;resize:vertical"></textarea>' +
       '<div id="fb-meta" style="color:#6b7280;font-size:11px;word-break:break-all"></div>' +
       '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">' +
-      '<button id="fb-go" style="background:#2563eb;border:none;color:#fff;border-radius:6px;padding:7px 14px;font-size:13px;cursor:pointer">复制反馈文本</button>' +
-      '<a id="fb-issue" target="_blank" rel="noopener" style="color:#7aa7ff;font-size:12px;text-decoration:none">去 GitHub 提 Issue →</a>' +
+      '<a id="fb-issue" target="_blank" rel="noopener" style="background:#2563eb;color:#fff;border-radius:6px;padding:7px 14px;font-size:13px;text-decoration:none">去 GitHub 提 Issue</a>' +
+      '<a id="fb-mail" style="color:#7aa7ff;font-size:12.5px;text-decoration:none">用邮件发（elliotcai1027@163.com）→</a>' +
       '<button id="fb-cancel" style="margin-left:auto;background:none;border:1px solid #2c3448;color:#9aa4b2;border-radius:6px;padding:5px 10px;font-size:12px;cursor:pointer">关闭</button>' +
-      '</div>' +
-      '<div id="fb-ok" style="color:#34d399;font-size:12px;display:none">✅ 已复制，去微信粘贴发给 Elliot 就行</div>';
+      '</div>';
     mask.appendChild(box);
     document.body.appendChild(mask);
 
@@ -100,19 +99,15 @@
       var iu = 'https://github.com/HuigenCapital/market-board/issues/new?title=' +
         encodeURIComponent('[反馈] ' + (picked || '看板问题')) + '&body=' + encodeURIComponent(full());
       box.querySelector('#fb-issue').href = iu;
+      box.querySelector('#fb-mail').href = 'mailto:elliotcai1027@163.com?subject=' +
+        encodeURIComponent('[看板反馈] ' + (picked || '问题反馈')) + '&body=' + encodeURIComponent(full());
     }
     box.querySelector('#fb-txt').addEventListener('input', sync);
     sync();
 
-    box.querySelector('#fb-go').onclick = function () {
-      var t = box.querySelector('#fb-txt').value.trim();
-      if (!t) { box.querySelector('#fb-txt').focus(); return; }
-      copy(full()).then(function (ok) {
-        var ok_el = box.querySelector('#fb-ok');
-        ok_el.style.display = ok ? 'block' : 'none';
-        if (!ok) alert('复制失败，请手动选中文本复制');
-      });
-    };
+    box.querySelector('#fb-issue').addEventListener('click', function () {
+      if (!box.querySelector('#fb-txt').value.trim()) { box.querySelector('#fb-txt').focus(); }
+    });
     box.querySelector('#fb-cancel').onclick = function () { mask.remove(); };
     mask.onclick = function (e) { if (e.target === mask) mask.remove(); };
   }
