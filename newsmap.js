@@ -136,7 +136,8 @@
         '<div class="nm-h"><span class="tm">' + esc(it.t) + '</span><span class="th">' + esc(it.theme) + '</span>' +
         '<span class="dir ' + dirCls + '">' + esc(it.arrow) + '</span>' +
         '<span class="cnt">' + esc(it.t2) + ' 末次 · ' + it.n + ' 条</span>' +
-        (it.pushed ? '<span class="tg">已推送</span>' : '') + '</div>' +
+        (it.pushed ? '<span class="tg">已推送</span>' : '') +
+        (it.fgn ? '<span class="tg">含外盘 ' + it.fgn + '</span>' : '') + '</div>' +
         '<div class="nm-row">' + esc(it.head) + '</div>' +
         '<div class="nm-row"><b>映射</b>　' + chips + '</div>' +
         (stk ? '<div class="nm-row"><b>个股</b>　' + stk + '</div>' : '') + pos +
@@ -151,7 +152,8 @@
         '<span class="mono" style="color:#6b7280;font-size:11.5px;flex:none">' + esc(x.t) + '</span>' +
         '<span style="color:#818cf8;font-size:11.5px;flex:none">' + esc(x.src) + '</span>' +
         '<span style="flex:1"><a href="' + esc(x.u || '#') + '" target="_blank" rel="noopener" style="color:#d8dee9;text-decoration:none">' +
-        esc(x.tt) + '</a>' + (x.th ? ' <span class="tg">' + esc(x.th) + '</span>' : '') + '</span></div>';
+        esc(x.zh || x.tt) + '</a>' + (x.zh ? ' <span style="color:#6b7280;font-size:11px" title="英文原文">· ' + esc(x.tt) + '</span>' : '') +
+        (x.th ? ' <span class="tg">' + esc(x.th) + '</span>' : '') + '</span></div>';
     }).join('') : '<span class="hint">—</span>';
 
     var un = d.unmatched_list || [];
