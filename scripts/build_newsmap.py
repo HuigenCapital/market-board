@@ -377,7 +377,7 @@ def build_json(out="data/newsmap.json"):
             t=datetime.fromtimestamp(m["first"], CN).strftime("%H:%M"),
             t2=datetime.fromtimestamp(m["last"], CN).strftime("%H:%M"),
             n=m["n"], theme="＋".join(dict.fromkeys(RULES[i]["th"] for i in m["rules"])),
-            head=re.sub(r"\s+", " ", m["txt"])[:110], ind=ind, arrow=arrow, stk=stk_for(m["ths"]),
+            head=re.sub(r"\s+", " ", m["txt"])[:110], txt=re.sub(r"\s+", " ", " ".join(x[1] for x in m.get("all", [])))[:600], ind=ind, arrow=arrow, stk=stk_for(m["ths"]),
             verify=verify(ind or [m["txt"][:6]], mv, zt),
             pos=[RULES[i]["pos"] for i in m["rules"]],
             link=[RULES[i]["link"] for i in m["rules"]], pushed=False))
