@@ -3,7 +3,7 @@
 用法: python scripts/news_map.py [--start "2026-12-28 07:00"] [--top 40] [--verify 1]
 输出: tmp/news_map_MMDD.txt + memory/news_map.jsonl（累积，供 T+1 对账）
 """
-import hashlib, io, json, re, time
+import argparse, hashlib, io, json, os, re, time
 from datetime import datetime, timezone, timedelta
 import requests
 
@@ -272,6 +272,65 @@ def build_clusters(items):
     return merged, unmatched, dropped
 
 
+# ---------------- 主题 → 个股 + 实时报价 ----------------
+_TM = None
+
+
+def theme_map():
+    global _TM
+    if _TM is None:
+        try:
+            _TM = json.load(io.open("data/theme_stocks.json", encoding="utf-8"))
+        except Exception:
+            _TM = {}
+    return _TM
+
+
+def quotes(codes):
+    """腾讯批量报价 → {code: [name, price, pct]}"""
+    out = {}
+    codes = [c for c in dict.fromkeys(codes)][:400]
+    for i in range(0, len(codes), 50):
+        part = codes[i:i + 50]
+        q = ",".join(("sh" if c[0] in "69" else ("bj" if c[0] in "48" else "sz")) + c for c in part)
+        if i:
+            time.sleep(0.35)
+        for _try in range(2):
+          try:
+            r = S.get("https://qt.gtimg.cn/q=" + q, timeout=10,
+                      headers={"User-Agent": "Mozilla/5.0", "Referer": "https://gu.qq.com/"})
+            r.encoding = "gbk"
+            n0 = len(out)
+            for line in r.text.split(";"):
+                kv = line.strip().split("=")
+                if len(kv) != 2 or "~" not in kv[1]:
+                    continue
+                f = kv[1].strip('"').split("~")
+                if len(f) < 33:
+                    continue
+                out[f[2]] = [f[1], float(f[3] or 0), float(f[32] or 0)]
+            if len(out) > n0:
+                break
+          except Exception:
+            time.sleep(0.5)
+            continue
+    return out
+
+
+def cluster_stocks(themes, cap=8):
+    tm = theme_map()
+    codes = []
+    for th in themes:
+        for c, n in tm.get(th, []):
+            if c not in codes:
+                codes.append(c)
+    if not codes:
+        return []
+    q = quotes(codes)
+    rows = [[c, q[c][0], q[c][2]] for c in codes if c in q][:cap]
+    return rows
+
+
 
 CN = timezone(timedelta(hours=8))
 
@@ -287,6 +346,24 @@ def build_json(out="data/newsmap.json"):
     items = fetch_cls(t0)
     merged, unmatched, dropped = build_clusters(items)
     mv, zt = market_ctx()
+    _tm = theme_map()
+    _allc = []
+    for g, m in merged.items():
+        m["ths"] = list(dict.fromkeys(RULES[i]["th"] for i in m["rules"]))
+        for th in m["ths"]:
+            for c, n in _tm.get(th, []):
+                if c not in _allc:
+                    _allc.append(c)
+    _q = quotes(_allc)
+
+    def stk_for(ths):
+        seen = []
+        for th in ths:
+            for c, n in _tm.get(th, []):
+                if c in _q and c not in seen:
+                    seen.append(c)
+        return [[c, _q[c][0], _q[c][2]] for c in seen[:8]]
+
     rank = {"S": 0, "A": 1, "B": 2}
     order = sorted(merged.items(), key=lambda kv: (rank[kv[1]["lvl"]], kv[1]["first"]))
     out_items = []
@@ -300,7 +377,7 @@ def build_json(out="data/newsmap.json"):
             t=datetime.fromtimestamp(m["first"], CN).strftime("%H:%M"),
             t2=datetime.fromtimestamp(m["last"], CN).strftime("%H:%M"),
             n=m["n"], theme="＋".join(dict.fromkeys(RULES[i]["th"] for i in m["rules"])),
-            head=re.sub(r"\s+", " ", m["txt"])[:110], ind=ind, arrow=arrow,
+            head=re.sub(r"\s+", " ", m["txt"])[:110], ind=ind, arrow=arrow, stk=stk_for(m["ths"]),
             verify=verify(ind or [m["txt"][:6]], mv, zt),
             pos=[RULES[i]["pos"] for i in m["rules"]],
             link=[RULES[i]["link"] for i in m["rules"]], pushed=False))
