@@ -1,10 +1,10 @@
 {
  "date": "2026-12-30",
- "updated": "22:00",
+ "updated": "22:15",
  "foreign": [
   {
-   "ts": 1798639136,
-   "t": "12-30 21:58",
+   "ts": 1798639651,
+   "t": "12-30 22:07",
    "src": "CNBC",
    "tt": "After years of waiting, some rare disease patients got first treatments this year",
    "u": "https://www.cnbc.com/2026/12/30/some-rare-disease-patients-got-first-approved-treatments-this-year.html",
@@ -138,15 +138,6 @@
    "zh": "谷歌表示，攻击者在网络入侵中窃取了Gemini AI模型的代码"
   },
   {
-   "ts": 1798572456,
-   "t": "12-30 03:27",
-   "src": "CNBC",
-   "tt": "What new memory price forecasts mean for Micron — plus, Starbucks experiments",
-   "u": "https://www.cnbc.com/investingclub/2026/12/29/what-new-memory-price-forecasts-mean-for-micron-plus-starbucks-experiments.html",
-   "th": "",
-   "zh": "新的内存价格预测对美光意味着什么——此外，星巴克的试验"
-  },
-  {
    "ts": 1798563372,
    "t": "12-30 00:56",
    "src": "CNBC",
@@ -235,11 +226,20 @@
    "u": "https://www.cnbc.com/2026/12/28/cuba-flight-disruptions-travel-insurance-refunds.html",
    "th": "地缘冲突/军事打击",
    "zh": "美国对古巴的袭击扰乱了航班。旅行保险可能涵盖哪些内容"
+  },
+  {
+   "ts": 1798519362,
+   "t": "12-29 12:42",
+   "src": "CNBC",
+   "tt": "Tougher U.S. chip curbs put Washington and Beijing’s trade truce to test",
+   "u": "https://www.cnbc.com/2026/12/29/chip-export-bill-us-china.html",
+   "th": "出口管制/实体清单",
+   "zh": "美国对芯片实施更严厉的限制，将考验华盛顿与北京的贸易休战"
   }
  ],
- "total": 449,
+ "total": 455,
  "clusters": 27,
- "unmatched": 72,
+ "unmatched": 73,
  "counts": {
   "S": 7,
   "A": 2,
@@ -796,8 +796,8 @@
    "t2": "21:59",
    "n": 1,
    "theme": "涨价/提价",
-   "head": "茅台回应飞天茅台涨价传闻 财联社12月30日电，贵州茅台股价一路拉升，收盘报1568元/股，涨幅为2.35%，创下近两年新高，总市值攀升至1.96万亿元。值得注意的是，今年10月以来，贵州茅台股价持续上行，至今累计涨幅已",
-   "txt": "茅台回应飞天茅台涨价传闻 财联社12月30日电，贵州茅台股价一路拉升，收盘报1568元/股，涨幅为2.35%，创下近两年新高，总市值攀升至1.96万亿元。值得注意的是，今年10月以来，贵州茅台股价持续上行，至今累计涨幅已接近30%。股价上涨的背后，是近期在茅粉微信群、股吧等社交平台发酵的一则传闻——有消息称，飞天茅台近期或将提价，价格有望上调至1819元/瓶。针对这一市场传闻，记者于12月30日以投资者身份致电贵州茅台。公司相关工作人员明确表示：“网上谣传不可信，请以官方消息为准。” （上证报）",
+   "head": "茅台工作人员回应飞天茅台涨价传闻：网上谣传不可信 财联社12月30日电，贵州茅台股价一路拉升，收盘报1568元/股，涨幅为2.35%，创下近两年新高，总市值攀升至1.96万亿元。值得注意的是，今年10月以来，贵州茅台股价",
+   "txt": "茅台工作人员回应飞天茅台涨价传闻：网上谣传不可信 财联社12月30日电，贵州茅台股价一路拉升，收盘报1568元/股，涨幅为2.35%，创下近两年新高，总市值攀升至1.96万亿元。值得注意的是，今年10月以来，贵州茅台股价持续上行，至今累计涨幅已接近30%。股价上涨的背后，是近期在茅粉微信群、股吧等社交平台发酵的一则传闻——有消息称，飞天茅台近期或将提价，价格有望上调至1819元/瓶。针对这一市场传闻，记者于12月30日以投资者身份致电贵州茅台。公司相关工作人员明确表示：“网上谣传不可信，请以官方消息为准。” （上证报）",
    "ind": [],
    "arrow": "利多",
    "verify": "无对应板块数据（可能今日未发酵）",
