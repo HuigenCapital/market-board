@@ -1,7 +1,16 @@
 {
  "date": "2026-12-30",
- "updated": "11:45",
+ "updated": "11:50",
  "foreign": [
+  {
+   "ts": 1798602519,
+   "t": "12-30 11:48",
+   "src": "CNBC",
+   "tt": "Trump says patience with 'Cuban dictatorship is not unlimited' as UN condemns American strikes",
+   "u": "https://www.cnbc.com/2026/12/30/us-cuba-attack-trump-un.html",
+   "th": "地缘冲突/军事打击",
+   "zh": "特朗普表示，对“古巴独裁政权”的耐心“并非无限”，此前联合国谴责美国的制裁措施。"
+  },
   {
    "ts": 1798601196,
    "t": "12-30 11:26",
@@ -10,15 +19,6 @@
    "u": "https://www.cnbc.com/2026/12/30/anthropic-claude-privacy-backlash.html",
    "th": "",
    "zh": "Claude Desktop的隐私问题反弹考验着Anthropic的安全宣传"
-  },
-  {
-   "ts": 1798600070,
-   "t": "12-30 11:07",
-   "src": "CNBC",
-   "tt": "Trump says patience with 'Cuban dictatorship is not unlimited' as UN condemns American strikes",
-   "u": "https://www.cnbc.com/2026/12/30/us-cuba-attack-trump-un.html",
-   "th": "地缘冲突/军事打击",
-   "zh": "特朗普表示，对“古巴独裁政权”的耐心“并非无限”，此前联合国谴责美国的制裁措施。"
   },
   {
    "ts": 1798595172,
@@ -694,7 +694,7 @@
    "grp": "GEO",
    "lvl": "B",
    "t": "08:44",
-   "t2": "11:07",
+   "t2": "11:48",
    "n": 5,
    "theme": "古巴/镍钴供应＋地缘冲突/军事打击",
    "head": "特朗普称鲁比奥正与古巴代表谈判 财联社12月30日电，美国总统特朗普29日称，国务卿鲁比奥正与古巴代表谈判，进展非常顺利。 （央视新闻）",
