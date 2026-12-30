@@ -1,20 +1,7 @@
 {
  "date": "2026-12-30",
- "updated": "08:27",
- "total": 0,
- "clusters": 2,
- "unmatched": 0,
- "sig": "[[{\"arrow\": \"双向\", \"fgn\": 1, \"grp\": \"GEO\", \"head\": \"【外盘·Bloomberg】特朗普接待地区领导人之际，白宫赞扬古巴罢工\", \"ind\": [\"镍\", \"钴\", \"有色金属\"], \"link\": [\"供应扰动→镍价↑→三元前驱体/不锈钢成本↑；钴价联动\"], \"lvl\": \"B\", \"n\": 1, \"pos\": [\"上游资源（古巴镍钴，全球储量约 5%，Moa 镍矿）\"], \"pushed\": false, \"stk\": [[\"603799\", \"华友钴业\", -2.68], [\"300618\", \"寒锐钴业\", 0.93], [\"002340\", \"格林美\", -1.89], [\"603993\", \"洛阳钼业\", -0.82], [\"600711\", \"盛屯矿业\", -1.18], [\"000060\", \"中金岭南\", -0.88], [\"600490\", \"鹏欣资源\", 0.22]], \"t\": \"07:24\", \"t2\": \"07:24\", \"theme\": \"古巴/镍钴供应\", \"txt\": \"【外盘·Bloomberg】特朗普接待地区领导人之际，白宫赞扬古巴罢工\", \"verify\": \"有色金属概念 -0.05%/-18.0亿\"}, {\"arrow\": \"双向\", \"fgn\": 1, \"grp\": \"FED\", \"head\": \"【外盘·Bloomberg】通胀风险导致国债收益率攀升，金价持续下跌\", \"ind\": [\"黄金\", \"成长股\"], \"link\": [\"通胀韧性→降息预期下调→金价受压、成长估值分母↑\"], \"lvl\": \"B\", \"n\": 1, \"pos\": [\"宏观（无风险利率）\"], \"pushed\": false, \"stk\": [[\"600547\", \"山东黄金\", 1.45], [\"600489\", \"中金黄金\", 2.02], [\"601899\", \"紫金矿业\", -0.33], [\"000603\", \"盛达资源\", 4.16], [\"600988\", \"赤峰黄金\", 4.57], [\"002155\", \"湖南黄金\", 1.71]], \"t\": \"07:32\", \"t2\": \"07:32\", \"theme\": \"美联储/通胀\", \"txt\": \"【外盘·Bloomberg】通胀风险导致国债收益率攀升，金价持续下跌\", \"verify\": \"黄金概念 +0.14%/-6.2亿\"}], 0, 0]",
+ "updated": "08:30",
  "foreign": [
-  {
-   "ts": 1798589400,
-   "t": "12-30 08:10",
-   "src": "Bloomberg",
-   "tt": "Asian Equities Poised to Drop, Treasuries Decline: Markets Wrap",
-   "u": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOTEhrNWZPcVU2VkNFTW5kZzRHMkcxd084cjRPRUlxREFEdXRTdTVkam02d0E1eFVieDVRX0RGbDBTQkRUeGJBcDZFSUNNT0pqc1g3VTJ1YzNyNHVyRERlbTVYcTRfY1d1VFhLVjJjNW5iSUxEeFhlSXZISkJtU3BLSV9JYUZsZVpLcU44VFlIY1c2NlNI?oc=5",
-   "th": "",
-   "zh": "亚洲股市即将下跌，国债下跌：市场结束"
-  },
   {
    "ts": 1798588789,
    "t": "12-30 07:59",
@@ -22,205 +9,7 @@
    "tt": "China's stock market is headed for its worst year since 2022. Here’s what to expect in 2027",
    "u": "https://www.cnbc.com/2026/12/30/china-stock-slump-ai-2027.html",
    "th": "",
-   "zh": "中国股市将迎来2022年以来最糟糕的一年。以下是2027年的预期"
-  },
-  {
-   "ts": 1798588634,
-   "t": "12-30 07:57",
-   "src": "Bloomberg",
-   "tt": "Dollar Caps Best Year Since 2024 as Investors Bet on More Gains",
-   "u": "https://www.bloomberg.com/news/articles/2026-12-29/dollar-caps-best-year-since-2024-as-investors-bet-on-more-gains",
-   "th": "",
-   "zh": "投资者押注美元将迎来2024年以来最好的一年"
-  },
-  {
-   "ts": 1798587540,
-   "t": "12-30 07:39",
-   "src": "Bloomberg",
-   "tt": "Nor’easter Knocks Out Power to 650,000 as Another US Storm Looms",
-   "u": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNMmJzcnhteENQdVBNcU9JdURYdXc4S2V1MG81dlpvRmVYYm92aWY5VHU1UUFncnp3RXZxYlpkbW94TW5KRFdRRW9FMlFwa0s0YjNyajBOeTJZTVkySDdJOFN1ajVpNFZiR3Rac2VVZnBpTExiSTJuak9BeUpZaFRfX2ZqV1ZMOXRjZ3pVX0ZfcmExOTh5OVl5bmEwMzlCNHZEenlkOGhDYnV0VWZ1R1ZweE1KTXBCdw?oc=5",
-   "th": "",
-   "zh": "美国另一场风暴逼近，东北风暴导致 65 万人断电"
-  },
-  {
-   "ts": 1798587152,
-   "t": "12-30 07:32",
-   "src": "Bloomberg",
-   "tt": "Gold Holds Decline as Treasury Yields Climb on Inflation Risk",
-   "u": "https://www.bloomberg.com/news/articles/2026-12-29/gold-holds-decline-as-treasury-yields-climb-on-inflation-risk",
-   "th": "",
-   "zh": "通胀风险导致国债收益率攀升，金价持续下跌"
-  },
-  {
-   "ts": 1798586677,
-   "t": "12-30 07:24",
-   "src": "Bloomberg",
-   "tt": "White House Hails Cuba Strike as Trump Hosts Regional Leaders",
-   "u": "https://www.bloomberg.com/news/articles/2026-12-29/white-house-hails-cuba-strike-as-trump-hosts-regional-leaders",
-   "th": "地缘冲突/军事打击",
-   "zh": "特朗普接待地区领导人之际，白宫赞扬古巴罢工"
-  },
-  {
-   "ts": 1798586597,
-   "t": "12-30 07:23",
-   "src": "Bloomberg",
-   "tt": "Global Warming Has Lombard Odier Urging Clients to Look at Water",
-   "u": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQR1dBb1BQTGRSc3JHZzZxeW8xOURVQlV1UEdsamt4dk5CbEFoY1kwQWREb0Y1cTZmWVZLVGJ3bW9hUkozUnh5allaN0tjSXNRWTZpdHhWM2JSWXRVby1KMWxOUGZrZkY4N3VGclU3d2VVNlRmTHJ4cURwdnI1UnNsS3A4Y2NOMkhlWWdJMHlwRnZJSjBsWXB2S1pxcGxUczZCeElVUXJlUkxLaWdFemljTWFWYUdpUXRNbWc?oc=5",
-   "th": "",
-   "zh": "全球变暖促使 Lombard Odier 敦促客户关注水资源"
-  },
-  {
-   "ts": 1798586452,
-   "t": "12-30 07:20",
-   "src": "Reuters",
-   "tt": "Bomb threat prompts evacuation of Frontier Airlines plane at New York airport",
-   "u": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPVUkzSjFkaFZGV1NzSGFReFJBU29walg2dGFlTk5SNnVTX3F4Mk02NDBnUnRlZjVvQWYxQlN0ZGRQQXNhSU95UW5RajdYZFNIX29pQ1VmUW9FMzdUOFFTVHlDRWdBSmloc1lxb2hxdnJlYm9KOEF2MWRVRnZwcGVQdUxiQkswd1QyZklEX0RNUXB3YjhPcW0xV1dqTk5Td2lqR3NvYjl1TU5TdFdpanQwZVJNeVJpQVk?oc=5",
-   "th": "",
-   "zh": "炸弹威胁促使纽约机场边疆航空公司飞机疏散"
-  },
-  {
-   "ts": 1798585989,
-   "t": "12-30 07:13",
-   "src": "Bloomberg",
-   "tt": "Latest Oil Market News and Analysis for Dec. 30",
-   "u": "https://www.bloomberg.com/news/articles/2026-12-29/latest-oil-market-news-and-analysis-for-dec-30",
-   "th": "",
-   "zh": "12 月 30 日最新石油市场新闻和分析"
-  },
-  {
-   "ts": 1798585676,
-   "t": "12-30 07:07",
-   "src": "Reuters",
-   "tt": "Judge says paid access to Trump's social media posts likely unconstitutional",
-   "u": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQa09WQ0VIbUFmRk5JZUE0VzRGaHNlNDVoU3RvS3NUM1NvY0R5QXRSZXBKcF9wS084NUlWOVNWUzJHeG9mMkdMbXZxTlZ1cVpQMTRERWdNQXR5VUxKT2t4enVEQmUtMC1hRG1PTmQ5TU9zY2w1V1VodzhrYV9nU0dEUkVfdEhQbEIwTmg0eDEyQ1Y3a1ZxdUZWNHdGM0tIbk43cWVmVTJRdGV6SzRmZnhmN2JodThnZVdiUHBlMHBZZHVJOFU?oc=5",
-   "th": "",
-   "zh": "法官称付费访问特朗普的社交媒体帖子可能违反宪法"
-  },
-  {
-   "ts": 1798585226,
-   "t": "12-30 07:00",
-   "src": "Bloomberg",
-   "tt": "Prabowo's Indonesia Spending Plans Fuel Discontent as Schools, Clinics Left Out",
-   "u": "https://www.bloomberg.com/news/features/2026-12-29/prabowo-s-indonesia-spending-plans-fuel-discontent-as-schools-clinics-left-out",
-   "th": "",
-   "zh": "普拉博沃的印度尼西亚支出计划加剧了不满，因为学校、诊所被排除在外"
-  },
-  {
-   "ts": 1798585112,
-   "t": "12-30 06:58",
-   "src": "Bloomberg",
-   "tt": "Elizabeth Holmes’ Bid To Toss Conviction Comes Too Late, US Says",
-   "u": "https://www.bloomberg.com/news/articles/2026-12-29/elizabeth-holmes-bid-to-toss-conviction-comes-too-late-us-says",
-   "th": "",
-   "zh": "美国称伊丽莎白·霍姆斯撤销定罪的努力为时已晚"
-  },
-  {
-   "ts": 1798584874,
-   "t": "12-30 06:54",
-   "src": "Reuters",
-   "tt": "North Korea's Kim says he has 'good feelings' towards Trump, state media reports",
-   "u": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNWnptMDFja1FrNzBCRVdka2RWMi1MdV9udU03bUctcWw5amFSTEE3NXp1SUJ4RG9yXzRPRXhmSE1iWGF0REN1Nl9XQ2l5TEJPZEpwV2hfOThRdnI2bnNTWElNTmxidW5ZWWVTNTNGRkVHTE1aX3JlS0I5eWdlVEZXTm9FaUp0ODZrTGhWVTEzZGVvT3RfekljMVNibER5dzVWalppSkdYN3MxdkdyeEpJQ2N3eTRBX1VaS1dwa2NjenZDQmlMXzBFdnVLMA?oc=5",
-   "th": "",
-   "zh": "据官方媒体报道，朝鲜金正恩表示他对特朗普有“好感”"
-  },
-  {
-   "ts": 1798584789,
-   "t": "12-30 06:53",
-   "src": "Bloomberg",
-   "tt": "Google System Breached by Hacker Who Stole Gemini AI Model Code",
-   "u": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQZE5maU0ySG1yaDJUTlM5YWpINlM2Nk5JYzlxaEQwWnQ0bUY0RGcyeEJxbGZGZkNhdXQtTEROei1XUVpnaWxxYXRHdmVRU3RoaXBVQy1DT21zVjVmMElrc3NhTWVPYlBRQVlEazVzN3huQUFyOGotTDFuVXIzMnlwOVpxcWtUbGEzQmFUQW9JU183SU5iQ1lKRXdYcGI0ODlyYURjcS1RQ3FMVGw1M0ZRWWhEeHE?oc=5",
-   "th": "人工智能",
-   "zh": "谷歌系统被黑客窃取 Gemini AI 模型代码"
-  },
-  {
-   "ts": 1798584613,
-   "t": "12-30 06:50",
-   "src": "Reuters",
-   "tt": "Musk, Altman among AI bosses to face US Congress as Democrats seek regulation",
-   "u": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPTEd1ZGJyaTBFdUxJMlFyZVBPWE9SNDAxWTAtbHlmdXF0X1FXVE5ZT0VDRllQS2FzXzRGMnFzYmpIdENnazlUSzFJdTg4NW1PQW0wRmNxWm5BaDZNa0tlYTNLQ3dUVVpWZ1JPbmpOMFpGQ0laNkVsc3RLbTRmN0FIbjhzY1lUZlZrOW9Dd3BKRWk0a3RUYnVTaDRjYjdNUDMtUzZYVXBkR3Y?oc=5",
-   "th": "人工智能",
-   "zh": "随着民主党寻求监管，马斯克、奥特曼等人工智能大佬将面临美国国会"
-  },
-  {
-   "ts": 1798584361,
-   "t": "12-30 06:46",
-   "src": "Bloomberg",
-   "tt": "Rubio Spoke to Castro Family Member After Strikes on Cuba",
-   "u": "https://www.bloomberg.com/news/articles/2026-12-29/rubio-spoke-to-castro-family-member-after-strikes-on-cuba",
-   "th": "地缘冲突/军事打击",
-   "zh": "卢比奥在古巴袭击后与卡斯特罗家族成员通话"
-  },
-  {
-   "ts": 1798583742,
-   "t": "12-30 06:35",
-   "src": "Bloomberg",
-   "tt": "Cuba Clash Rockets to Top of Democrats’ Rapid-Fire Agenda",
-   "u": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOZGxEZlZvUTVwXy00cXlFdDhneER4VHhyam55aXQtcDNHOFN3ZmpSS21CSmpJNUNtalVfYmM0NkFiVi1VSUtvbEFMSVZJLWhDMno2VF9TVjVva0M3bENiTktTS2N3ck9oZmlmV09udThmTkhXSVZVMjVwMUlvVTVSanhzZkFwVmZ0TTZwVlQ4VS12dWNGQ1dnZEU3VndzLVlXRTU4YWFkalA1WjR5bHdF?oc=5",
-   "th": "",
-   "zh": "古巴与火箭队的冲突成为民主党快速议程的首要议题"
-  },
-  {
-   "ts": 1798583599,
-   "t": "12-30 06:33",
-   "src": "Reuters",
-   "tt": "Oil prices dip despite Gulf tanker attacks",
-   "u": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPc2lIcTZLdTJpUDFtQ2JUTlp0LThNbUVjZ094RHE1X2ZmSmJ1LS16ZFNoYkFRZjFIelpYaEpMYmlIVkxsZ2RVLUNuazFSc0FWRDdrYnpTMDBTQ2dSMWFrc3NHY0tSNjNwQ0RLZGdyLXZONkJsV3dHX1NQdU1LSU5Gd2w1SFQyWTdBREs0OVBGX0I0VjJZVFNZYkhyVmljYTZ5ZEE?oc=5",
-   "th": "油气",
-   "zh": "尽管海湾油轮遭到袭击，油价仍然下跌"
-  },
-  {
-   "ts": 1798583232,
-   "t": "12-30 06:27",
-   "src": "Reuters",
-   "tt": "Sherritt chief hopes US will lift sanctions on Cuba mine soon, shares soar",
-   "u": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQM0syYWZpV2VyNFJiQ0p6bWRDbzhrQ0tsb2ZxbGJMZXdRWmEzQ0lDTFVqenJoXzhqZnVZck1oaERUVFByLXdCeEJMOUMzTU15dVdORUtoSUlkcDhWT0dzaDAyaEJQbGZyd2poT3NIM2kzeEM1SGpSTTJiaHRLZFlSUTdJc3hoOWVSWDNyY2hlX3YtY243cTV5ckdmcXl5Y1BRdzB3d3k4VGk4UG9TNDZILTNvNkd6MG13LURUYWNGWTlxVjFhSFMtUkR1dw?oc=5",
-   "th": "出口管制/实体清单",
-   "zh": "谢里特首席执行官希望美国尽快解除对古巴矿场的制裁，股价飙升"
-  },
-  {
-   "ts": 1798582918,
-   "t": "12-30 06:21",
-   "src": "Reuters",
-   "tt": "More than 100 law experts say in letter US attack on Cuba was 'manifestly unlawful'",
-   "u": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQMHVNU3hrelRXS1RfWXFBOWF4UWtQaXZKVllYWkxWbkt5aGlnYXRZSVRsSkdXS0ZETHplMUlwaWRiWmlDbnlKZkExSUFHWE00QW54YWY2WngwOHY0U1lHV1FxU194UDdvUDhNUkdFLUtUMEZCd050SktxZG1hMTJybUtxUlUxUFlzVWVvbHJ1M3M1MmoweDd4bVFZUDh2UHdPbmFHbC0zcFo5U214TEU4c1BWUnpSRFUyYWUtWVAzVS1jRTJ5UjRZ?oc=5",
-   "th": "",
-   "zh": "100多名法律专家在信中表示，美国对古巴的袭击“明显非法”"
-  },
-  {
-   "ts": 1798582855,
-   "t": "12-30 06:20",
-   "src": "Bloomberg",
-   "tt": "Asian Equities Decline, Treasuries Hold Losses: Markets Wrap",
-   "u": "https://www.bloomberg.com/news/articles/2026-12-29/stock-market-today-dow-s-p-live-updates",
-   "th": "",
-   "zh": "亚洲股市下跌，国债承压：市场总结"
-  },
-  {
-   "ts": 1798582408,
-   "t": "12-30 06:13",
-   "src": "Reuters",
-   "tt": "Google says hacker stole code of two Gemini AI models in data breach",
-   "u": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPTl9XaktTYjRCMlNwZ3Y4LXdkREFPTXpUY0tjYWQycjlrc3A2S1gyd0JDM29QbmdJUWJPMUMxMTJtb1lfVVZnQlZreXJUMUIyTGlMSXNjLTA5VkhmLW9OOE1qQ2E1emJ4Sjc4dG5EMy0xekpObzFpVEkwZVljV1pKS3NjTnJ4b2wwSDExZV9kYkFSeGhUSVhTQTBWVTAzWnpwTG9YZlZnN2NFZDRjUHNqREhLSVRReTM5R2ZJMGpLdEdmTEZy?oc=5",
-   "th": "人工智能",
-   "zh": "谷歌称黑客在数据泄露中窃取了两个 Gemini AI 模型的代码"
-  },
-  {
-   "ts": 1798581515,
-   "t": "12-30 05:58",
-   "src": "Reuters",
-   "tt": "US judge blocks Kalshi, Coinbase stock perpetuals",
-   "u": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNZm9Uckp3ZUFKVmw1WkR3OWo0RGZpdUktdEJlR2NSMDVSSi1MSG1ZeTJsak5mNHN2OUJ6OWFWOVNQYWRiREVnaDhHR1d4anJJdmg5WFkwb0Y5cTNJUEtubzNUeGd4UEt3cXllbjFKVmplWktfbmd3VTJ5Q2RBSlhldmt6Rmc0ZWc1LWg4di1SU3FqMUJPYkZ1VDlMdXhJNnNLd2dBNw?oc=5",
-   "th": "",
-   "zh": "美国法官禁止 Kalshi 和 Coinbase 股票永续合约"
-  },
-  {
-   "ts": 1798581435,
-   "t": "12-30 05:57",
-   "src": "Reuters",
-   "tt": "FAA eases Cuba airspace restrictions for US airlines after military strikes",
-   "u": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPd0wtYlZfX2FqM3NyRG96M204YmtJY2pSTzFRZmF1M2t4YXpCVVVzdEJLWlZWUk5QdlRDX0JvZ2VMVEltWDNNZTd2R0tFMXhDUVJpU0wtM3otYmx5djdSYXVRQ0ZObmVJbzNLR2cySmotY2dOQ1dLUkNTdjJxU214bTNBTDh2X1ZsM25faUVjNVNWMnJ6ZVRqOXUtT3JPS21jS1VXUkd1R2dMWFhtTlRFaVMxUWtESXl0Ymc?oc=5",
-   "th": "地缘冲突/军事打击",
-   "zh": "军事袭击后，美国联邦航空局放宽了对美国航空公司的古巴领空限制"
+   "zh": "中国股市正走向 2022 年以来的最差年份。以下是 2027 年的预期情况"
   },
   {
    "ts": 1798581223,
@@ -229,39 +18,254 @@
    "tt": "House Democrats call Musk, Amodei, Altman, Zuckerberg to testify in February",
    "u": "https://www.cnbc.com/2026/12/29/house-democrats-ai-hearing-musk-altman-zuckerberg.html",
    "th": "",
-   "zh": "众议院民主党人要求马斯克、阿莫代、奥尔特曼、扎克伯格在二月份作证"
+   "zh": "众议院民主党人召集马斯克、阿莫代、奥特曼、扎克伯格于2月出庭作证"
   },
   {
-   "ts": 1798581142,
-   "t": "12-30 05:52",
-   "src": "Reuters",
-   "tt": "Two Arizona Air National Guard fighter jets collide on Tucson runway",
-   "u": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPUVFFQndlUXdrenNRcEtrSWtrS1RTTzR6T0dJeWNTX0NiWWFZNWQyVlUwZEVXM1BRX1NPUENDNkkyNHJOWnpIN01xcUVJYUtLTEo4NnlkbGl5ZUdROU9nMHNCeFBxTUxLdjB0V2dXdm9sT2hNNnNySTBIWlJKSVc4X2JRQlVQUUFaZHNCZnZ1SGxsMmQwREpYZ0tVR2p1QkhPWGJ0YVJPT05zcExSVzdvV0xZbFM?oc=5",
+   "ts": 1798579907,
+   "t": "12-30 05:31",
+   "src": "CNBC",
+   "tt": "What Trump’s Cuba strike could mean for China’s Taiwan plans",
+   "u": "https://www.cnbc.com/2026/12/29/trump-cuba-china-taiwan.html",
+   "th": "地缘冲突/军事打击",
+   "zh": "特朗普对古巴的打击可能对中国的台湾计划有何影响"
+  },
+  {
+   "ts": 1798578677,
+   "t": "12-30 05:11",
+   "src": "CNBC",
+   "tt": "10-year Treasury yield tops 5.06% as investors look ahead to Fed minutes",
+   "u": "https://www.cnbc.com/2026/12/29/treasury-yields-holiday-week.html",
+   "th": "美联储/利率",
+   "zh": "10年期国债收益率升至5.06%，投资者静待美联储会议纪要"
+  },
+  {
+   "ts": 1798578526,
+   "t": "12-30 05:08",
+   "src": "CNBC",
+   "tt": "Google says attacker stole code of Gemini AI models in cyber breach",
+   "u": "https://www.cnbc.com/2026/12/29/google-says-attacker-stole-code-of-gemini-ai-models-in-cyber-breach.html",
+   "th": "人工智能",
+   "zh": "谷歌表示，攻击者在网络入侵中窃取了Gemini AI模型的代码"
+  },
+  {
+   "ts": 1798572456,
+   "t": "12-30 03:27",
+   "src": "CNBC",
+   "tt": "What new memory price forecasts mean for Micron — plus, Starbucks experiments",
+   "u": "https://www.cnbc.com/investingclub/2026/12/29/what-new-memory-price-forecasts-mean-for-micron-plus-starbucks-experiments.html",
    "th": "",
-   "zh": "两架亚利桑那州空军国民警卫队战斗机在图森跑道上相撞"
+   "zh": "新的内存价格预测对美光意味着什么——此外，星巴克的试验"
+  },
+  {
+   "ts": 1798563372,
+   "t": "12-30 00:56",
+   "src": "CNBC",
+   "tt": "If you trade on prediction markets, avoid these 4 types of wagers, experts say",
+   "u": "https://www.cnbc.com/make-it/2026/12/29/prediction-market-contracts-to-avoid.html",
+   "th": "",
+   "zh": "专家表示，如果您在预测市场上交易，请避免这4种类型的投注"
+  },
+  {
+   "ts": 1798563333,
+   "t": "12-30 00:55",
+   "src": "CNBC",
+   "tt": "Amazon shares are doing something unusual",
+   "u": "https://www.cnbc.com/2026/12/29/amazon-shares-are-doing-something-unusual.html",
+   "th": "",
+   "zh": "亚马逊的股价表现不寻常"
+  },
+  {
+   "ts": 1798555867,
+   "t": "12-29 22:51",
+   "src": "CNBC",
+   "tt": "2026 was a pivotal year for prediction markets. What awaits them in 2027",
+   "u": "https://www.cnbc.com/2026/12/29/what-2027-has-in-store-for-prediction-markets.html",
+   "th": "",
+   "zh": "2026年是预测市场的一个关键年份。2027年等待着它们的是什么？"
+  },
+  {
+   "ts": 1798553526,
+   "t": "12-29 22:12",
+   "src": "CNBC",
+   "tt": "Corporate insiders used trusts to avoid gift tax and pass at least $178 billion to heirs, study finds",
+   "u": "https://www.cnbc.com/2026/12/29/executives-passed-178-billion-to-heirs-tax-free-using-trusts-new-study.html",
+   "th": "",
+   "zh": "研究发现，公司内部人士利用信托来避缴赠与税，并将至少1780亿美元的财富传给继承人"
+  },
+  {
+   "ts": 1798552985,
+   "t": "12-29 22:03",
+   "src": "CNBC",
+   "tt": "Starbucks to test new food items in 2027 as turnaround gains steam",
+   "u": "https://www.cnbc.com/2026/12/29/starbucks-2027-food-menu-tests.html",
+   "th": "",
+   "zh": "星巴克将在2027年试推新餐品，以期扭亏为盈"
+  },
+  {
+   "ts": 1798549910,
+   "t": "12-29 21:11",
+   "src": "CNBC",
+   "tt": "Cuba posed ‘direct threat to our homeland’, says Trump after U.S. attacks island",
+   "u": "https://www.cnbc.com/2026/12/28/trump-cuba-strikes-press-conference.html",
+   "th": "",
+   "zh": "特朗普在美军袭击古巴后表示，古巴对“我们的国土构成直接威胁”"
+  },
+  {
+   "ts": 1798549211,
+   "t": "12-29 21:00",
+   "src": "CNBC",
+   "tt": "Trump says U.S. has 'total control' of Hormuz as Iran questions Washington's commitment to talks",
+   "u": "https://www.cnbc.com/2026/12/29/us-trump-iran-war-oil.html",
+   "th": "",
+   "zh": "特朗普表示美国对霍尔木兹海峡拥有“完全控制权”，而伊朗则对华盛顿的谈判诚意提出质疑"
+  },
+  {
+   "ts": 1798545813,
+   "t": "12-29 20:03",
+   "src": "CNBC",
+   "tt": "From the jet fuel crunch to AI frenzy: 8 charts that defined the year in global markets",
+   "u": "https://www.cnbc.com/2026/12/29/global-markets-year-in-charts.html",
+   "th": "人工智能",
+   "zh": "从航空燃油危机到人工智能热潮：8张图表勾勒全球市场年度概况"
+  },
+  {
+   "ts": 1798543170,
+   "t": "12-29 19:19",
+   "src": "CNBC",
+   "tt": "American Airlines pauses Cuba flights until at least Jan. 2, following post-attack ban by FAA",
+   "u": "https://www.cnbc.com/2026/12/28/cuba-flights-halted-after-us-attack.html",
+   "th": "",
+   "zh": "继美国联邦航空管理局（FAA）在袭击事件后实施禁令，美国航空公司至少在1月2日之前暂停飞往古巴的航班。"
+  },
+  {
+   "ts": 1798542310,
+   "t": "12-29 19:05",
+   "src": "CNBC",
+   "tt": "Markets shrug off U.S. strike on Cuba",
+   "u": "https://www.cnbc.com/2026/12/29/cuba-strike-markets-muted-trump.html",
+   "th": "地缘冲突/军事打击",
+   "zh": "市场对美国对古巴的制裁反应平淡"
+  },
+  {
+   "ts": 1798539833,
+   "t": "12-29 18:23",
+   "src": "CNBC",
+   "tt": "U.S. strikes on Cuba disrupted flights. What travel insurance may cover",
+   "u": "https://www.cnbc.com/2026/12/28/cuba-flight-disruptions-travel-insurance-refunds.html",
+   "th": "地缘冲突/军事打击",
+   "zh": "美国对古巴的袭击扰乱了航班。旅行保险可能涵盖哪些内容"
+  },
+  {
+   "ts": 1798519362,
+   "t": "12-29 12:42",
+   "src": "CNBC",
+   "tt": "Tougher U.S. chip curbs put Washington and Beijing’s trade truce to test",
+   "u": "https://www.cnbc.com/2026/12/29/chip-export-bill-us-china.html",
+   "th": "出口管制/实体清单",
+   "zh": "美国对芯片实施更严厉的限制，将考验华盛顿与北京的贸易休战"
+  },
+  {
+   "ts": 1798515883,
+   "t": "12-29 11:44",
+   "src": "CNBC",
+   "tt": "The Iran war tested crypto. Here's how Dubai and bitcoin fared",
+   "u": "https://www.cnbc.com/2026/12/29/dubai-crypto-iran-war-bitcoin.html",
+   "th": "加密/稳定币",
+   "zh": "伊朗战争对加密货币进行了考验。以下是迪拜和比特币的表现"
+  },
+  {
+   "ts": 1798495355,
+   "t": "12-29 06:02",
+   "src": "CNBC",
+   "tt": "U.S. investors double down on domestic prediction markets after regulatory losses in India",
+   "u": "https://www.cnbc.com/2026/12/28/india-online-gaming-ban-us-prediction-markets-investors.html",
+   "th": "",
+   "zh": "继在印度遭遇监管损失后，美国投资者加倍押注国内预测市场"
+  },
+  {
+   "ts": 1798487815,
+   "t": "12-29 03:56",
+   "src": "CNBC",
+   "tt": "The housing market is still struggling, but prices keep rising. Here's why",
+   "u": "https://www.cnbc.com/2026/12/28/the-housing-market-is-still-struggling-but-prices-keep-rising-heres-why.html",
+   "th": "",
+   "zh": "房地产市场仍不景气，但房价却持续上涨。原因如下："
+  },
+  {
+   "ts": 1798482678,
+   "t": "12-29 02:31",
+   "src": "CNBC",
+   "tt": "Trump says U.S. launched a ‘precision strike’ against Cuba",
+   "u": "https://www.cnbc.com/2026/12/28/cuba-precision-strike-trump-missile.html",
+   "th": "地缘冲突/军事打击",
+   "zh": "特朗普称美国对古巴发动了“精确打击”"
+  },
+  {
+   "ts": 1798479071,
+   "t": "12-29 01:31",
+   "src": "CNBC",
+   "tt": "From AI bets to oil shocks: Turbulent 2026 in six charts",
+   "u": "https://www.cnbc.com/2026/12/28/2026-markets-in-six-charts-sp-500-nvidia-oil-and-the-fed.html",
+   "th": "人工智能",
+   "zh": "从人工智能赌注到石油冲击：用六张图表看动荡的2026年"
+  },
+  {
+   "ts": 1798478205,
+   "t": "12-29 01:16",
+   "src": "CNBC",
+   "tt": "Singapore charges former Nvidia customer Megaspeed over $162 million in alleged criminal proceeds",
+   "u": "https://www.cnbc.com/2026/12/28/singapore-megaspeed-charges-nvidia-servers.html",
+   "th": "人工智能",
+   "zh": "新加坡对英伟达前客户Megaspeed提起诉讼，指控其涉嫌犯罪所得超过1.62亿美元"
+  },
+  {
+   "ts": 1798477161,
+   "t": "12-29 00:59",
+   "src": "CNBC",
+   "tt": "Nvidia may be a coiled spring. Here's how Mike Khouw is trading it",
+   "u": "https://www.cnbc.com/2026/12/28/nvidia-may-be-a-coiled-spring-heres-how-mike-khouw-is-trading-it.html",
+   "th": "人工智能",
+   "zh": "英伟达可能是一只蓄势待发的弹簧。以下是Mike Khouw如何交易该股票"
+  },
+  {
+   "ts": 1798468405,
+   "t": "12-28 22:33",
+   "src": "CNBC",
+   "tt": "The Federal Reserve is the 'most dangerous enemy' of the U.S., Trump says, calling for lower rates",
+   "u": "https://www.cnbc.com/2026/12/28/trump-fed-rates-inflation-warsh.html",
+   "th": "美联储/利率",
+   "zh": "特朗普称美联储是美国的“最危险敌人”，并呼吁降息"
   }
  ],
+ "total": 379,
+ "clusters": 21,
+ "unmatched": 33,
  "counts": {
-  "S": 0,
-  "A": 0,
-  "B": 2
+  "S": 6,
+  "A": 4,
+  "B": 11
  },
  "items": [
   {
    "grp": "GEO",
-   "lvl": "B",
-   "t": "07:24",
-   "t2": "07:24",
-   "n": 1,
-   "theme": "古巴/镍钴供应",
-   "head": "【外盘·Bloomberg】特朗普接待地区领导人之际，白宫赞扬古巴罢工",
-   "txt": "【外盘·Bloomberg】特朗普接待地区领导人之际，白宫赞扬古巴罢工",
+   "lvl": "S",
+   "t": "15:20",
+   "t2": "19:05",
+   "n": 27,
+   "theme": "古巴/镍钴供应＋地缘冲突/军事打击",
+   "head": "外交部：美方应当立即停止对古巴一切形式的胁迫施压 财联社12月29日电，外交部发言人毛宁29日在例行记者会上答问时表示，针对美国对古巴发动打击，中方第一时间阐明了严正立场。包括拉美国家在内的许多国家都公开谴责美国动武。美",
+   "txt": "外交部：美方应当立即停止对古巴一切形式的胁迫施压 财联社12月29日电，外交部发言人毛宁29日在例行记者会上答问时表示，针对美国对古巴发动打击，中方第一时间阐明了严正立场。包括拉美国家在内的许多国家都公开谴责美国动武。美方应当立即停止对古巴的军事行动，停止一切形式的胁迫施压，避免将局势推向更加危险的境地，损害拉美和加勒比的和平区地位。 美国将美国航班飞越古巴的禁令延长至格林尼治标准时间晚7点。 俄罗斯总统普京与古巴领导人讨论了两国双边关系。 联合国安理会29日就古巴局势举行紧急会议。 （央视新闻） 美国民主党参议员Hickenlooper致信总统特朗普，要求其就古巴相关问题作出回应。 俄罗斯驻联合国代表表示，古巴既未研发也未获取用于攻击美国的进攻性武器。 美国调整古巴相关空域飞行限制范围 财联社12月30日电，美国联邦航空局29日发布航行通告，不再限制美国民航航班进入包括古巴首都哈瓦那上空在内的部分空域，但对古巴东部部分空域的禁飞令将持续至美国东部时间30日14时（北京时间31日3时）。 【外盘·CNBC】特朗普对古巴的打击可能对中国的台湾计划有何影响 【外盘·CNBC】市场对美国对古巴的制裁反应平淡 英国称不支持美国袭击古巴 财联社12月29日电，英国外交大臣米利班德12月29日表示，英国政府无法支持美国对古巴发动军事行动，因为英国没看到能够支持对古巴动武正当性的证据。米利班德还",
    "ind": [
     "镍",
     "钴",
-    "有色金属"
+    "有色金属",
+    "军工",
+    "油气",
+    "黄金",
+    "航运"
    ],
    "arrow": "双向",
+   "verify": "有色金属概念 -0.05%/-18.0亿；涨停 军工电子×1；军工 +1.60%/+28.9亿；黄金概念 +0.14%/-6.2亿；航运概念 -0.05%/-3.6亿",
    "stk": [
     [
      "603799",
@@ -297,32 +301,105 @@
      "600490",
      "鹏欣资源",
      0.22
+    ],
+    [
+     "600760",
+     "中航沈飞",
+     0.25
     ]
    ],
-   "fgn": 1,
-   "verify": "有色金属概念 -0.05%/-18.0亿",
+   "fgn": 5,
    "pos": [
-    "上游资源（古巴镍钴，全球储量约 5%，Moa 镍矿）"
+    "上游资源（古巴镍钴，全球储量约 5%，Moa 镍矿）",
+    "事件驱动（不落产业链，属风险溢价）"
    ],
    "link": [
-    "供应扰动→镍价↑→三元前驱体/不锈钢成本↑；钴价联动"
+    "供应扰动→镍价↑→三元前驱体/不锈钢成本↑；钴价联动",
+    "风险溢价↑→军工/黄金↑、原油与运价↑；对制造业成本与风险偏好是逆风"
+   ],
+   "pushed": false
+  },
+  {
+   "grp": "R25",
+   "lvl": "S",
+   "t": "16:22",
+   "t2": "07:00",
+   "n": 10,
+   "theme": "网络安全",
+   "head": "印度储备银行计划加强对银行的网络安全监管。",
+   "txt": "印度储备银行计划加强对银行的网络安全监管。 10天6板天融信：公司暂未形成后量子密码相关产品收入 财联社12月29日电，天融信(002212.SZ)公告称，公司股票连续两个交易日收盘价格涨幅偏离值累计超过20%，属于股票交易异常波动。经自查并向第一大股东核实，不存在应披露而未披露的重大事项。公司注意到近期后量子密码相关报道引发市场大量关注和讨论，同时，AI安全亦受到市场持续关注。目前国内后量子密码算法标准尚未发布，公司暂未形成后量子密码相关产品收入；公司AI安全业务处于初期发展阶段，市场需求尚在发展过程中，暂未形成大规模收入，不会对公司当期经营业绩产生重大影响。上述业务存在市场发展节奏的不确定性，及公司拓展进度、盈利贡献不及预期的风险。 印度央行计划加强网络安全监管 财联社12月29日电，印度央行表示，在发生一系列网络攻击后，正在探索通过监控和自动风险评估来加强对贷款机构网络安全监管的方法。 2连板通鼎互联：不涉及AI网络安全业务 与市场热议的概念直接相关的业务收入占公司营收比例较小 财联社12月29日电，通鼎互联(002491.SZ)发布股票交易异常波动公告，公司关注到，近期市场对网络安全等概念关注度较高。公司安全业务板块主要涉及网络安全、储能安防两大领域，其中网络安全业务以网络可视化产品及解决方案为主，具体包括高性能DPI设备、分流器、IDC/ISP信息安全管理系统和安全服务等",
+   "ind": [
+    "网络安全",
+    "数据安全"
+   ],
+   "arrow": "利多",
+   "verify": "网络安全 +4.82%/+65.4亿",
+   "stk": [
+    [
+     "688489",
+     "三未信安",
+     8.49
+    ],
+    [
+     "002439",
+     "启明星辰",
+     10.0
+    ],
+    [
+     "688561",
+     "奇安信-U",
+     20.0
+    ],
+    [
+     "300454",
+     "深信服",
+     6.36
+    ],
+    [
+     "688023",
+     "安恒信息",
+     8.37
+    ],
+    [
+     "002212",
+     "天融信",
+     9.98
+    ],
+    [
+     "003029",
+     "吉大正元",
+     10.0
+    ],
+    [
+     "300579",
+     "数字认证",
+     7.68
+    ]
+   ],
+   "fgn": 0,
+   "pos": [
+    "中游 设备/软件 → 下游 政企（合规驱动）"
+   ],
+   "link": [
+    "攻击事件→排查→合规预算→密码机/安全设备订单"
    ],
    "pushed": false
   },
   {
    "grp": "FED",
-   "lvl": "B",
-   "t": "07:32",
-   "t2": "07:32",
-   "n": 1,
+   "lvl": "S",
+   "t": "17:21",
+   "t2": "05:11",
+   "n": 4,
    "theme": "美联储/通胀",
-   "head": "【外盘·Bloomberg】通胀风险导致国债收益率攀升，金价持续下跌",
-   "txt": "【外盘·Bloomberg】通胀风险导致国债收益率攀升，金价持续下跌",
+   "head": "泰国维持2027年及中期通胀目标区间为1%—3% 财联社12月29日电，泰国政府内阁决定，将2027年及中期的总体通胀目标区间维持在1%—3%，以应对能源价格、全球贸易及气候相关扰动带来的持续不确定性。泰国国家经济与社会",
+   "txt": "泰国维持2027年及中期通胀目标区间为1%—3% 财联社12月29日电，泰国政府内阁决定，将2027年及中期的总体通胀目标区间维持在1%—3%，以应对能源价格、全球贸易及气候相关扰动带来的持续不确定性。泰国国家经济与社会发展委员会（NESDC）秘书长达努查·皮查亚南（Danucha Pichayanan）周二表示，内阁已批准财政部与泰国央行货币政策委员会（MPC）共同商定的货币政策框架。财政部和泰国央行将于2027年密切监测经济形势及通胀走势。 美联储周二隔夜逆回购协议（RRP）使用规模为7.25亿美元。 美联储明年1月加息25个基点的概率为85% 财联社12月30日电，据CME“美联储观察”：美联储明年1月维持利率不变的概率为15%，加息25个基点的概率为85%。美联储到明年3月维持利率不变的概率为4%，累计加息25个基点的概率为33.6%，累计加息50个基点的概率为62.4%。 【外盘·CNBC】10年期国债收益率升至5.06%，投资者静待美联储会议纪要",
    "ind": [
     "黄金",
     "成长股"
    ],
    "arrow": "双向",
+   "verify": "黄金概念 +0.14%/-6.2亿",
    "stk": [
     [
      "600547",
@@ -356,7 +433,6 @@
     ]
    ],
    "fgn": 1,
-   "verify": "黄金概念 +0.14%/-6.2亿",
    "pos": [
     "宏观（无风险利率）"
    ],
@@ -364,7 +440,1205 @@
     "通胀韧性→降息预期下调→金价受压、成长估值分母↑"
    ],
    "pushed": false
+  },
+  {
+   "grp": "POLICY_FUND",
+   "lvl": "S",
+   "t": "18:32",
+   "t2": "18:37",
+   "n": 6,
+   "theme": "汇金/平准/国家队",
+   "head": "国务院国资委有关负责同志就健全中央企业常态化稳市机制答记者问：在央企控股上市公司股价非理性下跌等情况下积极增持股票 财联社12月29日电，近年来国务院国资委和中央企业在稳市方面开展了哪些工作？下一步将如何指导中央企业开展",
+   "txt": "国务院国资委有关负责同志就健全中央企业常态化稳市机制答记者问：在央企控股上市公司股价非理性下跌等情况下积极增持股票 财联社12月29日电，近年来国务院国资委和中央企业在稳市方面开展了哪些工作？下一步将如何指导中央企业开展常态化稳市工作？国务院国资委有关负责同志表示，下一步，一是加大回购增持力度。国务院国资委将指导中央企业进一步深化落实《关于支持中央企业控股上市公司股票回购增持的意见》，将股票回购注销作为市值管理的重要工具和长期性基础性投资者回报安排，在央企控股上市公司股价非理性下跌等情况下积极增持股票；指导中央企业提前筹划回购增持预案，健全决策和执行的快速反应机制，提升稳市工作的敏捷度和精准性；持续督导中央企业及控股上市公司积极落实增持回购计划，引导中央企业在稳定资本市场预期、提振投资者信心方面当好表率、作出示范。 二是用好配套支持政策。国务院国资委将指导中国诚通、中国国新和具备条件的中央企业用好用足股票回购增持贷款，积极开展有关股票回购和增持。进一步强化考核引领，对稳市工作取得积极成效的，在中央企业负责人经营业绩考核中给予加分奖励；因稳市工作对经济效益、资产负债率等考核指标产生负面影响的，在考核评价中予以剔除。坚持包容审慎监管，对忠实勤勉、未牟私利前提下，股票回购增持可能产生的损失给予客观评价，坚决落实“三个区分开来”，按规定程序容错免责。 三是坚守依法合规底线。国务院国资委将加",
+   "ind": [
+    "银行",
+    "红利",
+    "券商"
+   ],
+   "arrow": "利多",
+   "verify": "银行 +0.93%/-0.3亿；参股券商 +0.31%/-2.6亿",
+   "stk": [
+    [
+     "601398",
+     "工商银行",
+     0.34
+    ],
+    [
+     "601939",
+     "建设银行",
+     0.17
+    ],
+    [
+     "601288",
+     "农业银行",
+     1.44
+    ],
+    [
+     "601988",
+     "中国银行",
+     0.43
+    ],
+    [
+     "600030",
+     "中信证券",
+     0.47
+    ],
+    [
+     "601688",
+     "华泰证券",
+     0.0
+    ],
+    [
+     "601211",
+     "国泰海通",
+     0.2
+    ],
+    [
+     "600999",
+     "招商证券",
+     1.05
+    ]
+   ],
+   "fgn": 0,
+   "pos": [
+    "资金面（非产业链）"
+   ],
+   "link": [
+    "平准功能强化→宽基 ETF 净流入→权重/红利先承接：指数下限上移、上涨斜率有限"
+   ],
+   "pushed": false
+  },
+  {
+   "grp": "R16",
+   "lvl": "S",
+   "t": "20:25",
+   "t2": "07:29",
+   "n": 8,
+   "theme": "油气",
+   "head": "欧盟进口禁令即将生效 俄罗斯LNG运输船罕见在冬季穿越北极海域东行 财联社12月29日电，俄罗斯派出一艘液化天然气(LNG)运输船向东穿越北极海域，开启一次罕见的冬季航行，随着欧洲收紧限制措施，此次航行凸显出俄罗斯将燃料",
+   "txt": "欧盟进口禁令即将生效 俄罗斯LNG运输船罕见在冬季穿越北极海域东行 财联社12月29日电，俄罗斯派出一艘液化天然气(LNG)运输船向东穿越北极海域，开启一次罕见的冬季航行，随着欧洲收紧限制措施，此次航行凸显出俄罗斯将燃料出口转向亚洲所面临的挑战。船舶追踪数据显示，Christophe de Margerie号运输船周日在Novatek牵头开发的北极LNG2项目装载货物，随后沿北方海航道向东航行。 波兰将燃油价格上限延长至2027年。 华尔街一边倒看空油价 Energy Aspects警告做空交易恐非坦途 财联社12月29日电，Energy Aspects Ltd.的Amrita Sen警告称，进入2027年之际华尔街对原油走势近乎一致看空，这样的共识是危险地一边倒，可能引发新一轮波动的风险。“说清楚一点，我们并不看涨原油，”Sen周二表示。“但我们想说的是，这个市场不会是一个轻松做空的对象，价格不会就此暴跌。”Sen表示，市场在前两年都对供应做出了同样的看空判断，而当市场看法变得如此一致时，由于没有任何缓冲，就会为剧烈的空头回补式反弹创造条件。Sen说，交易员在12月已经领教了这种剧烈震荡的效应，布伦特原油跌至80美元出头的区间。“随后在没有太多消息推动的情况下，价格就反弹了约10美元，”Sen说。“这是我最担心市场判断出错的地方，就是大家只是想当然地认为这会是一个非常简单、轻松的",
+   "ind": [
+    "油气开采",
+    "油服"
+   ],
+   "arrow": "双向",
+   "verify": "无对应板块数据（可能今日未发酵）",
+   "stk": [
+    [
+     "601857",
+     "中国石油",
+     -0.7
+    ],
+    [
+     "600028",
+     "中国石化",
+     -0.85
+    ],
+    [
+     "600938",
+     "中国海油",
+     -0.16
+    ],
+    [
+     "600256",
+     "广汇能源",
+     0.62
+    ],
+    [
+     "600803",
+     "新奥股份",
+     -0.22
+    ],
+    [
+     "603619",
+     "中曼石油",
+     0.49
+    ],
+    [
+     "600583",
+     "海油工程",
+     -1.03
+    ],
+    [
+     "600968",
+     "海油发展",
+     0.0
+    ]
+   ],
+   "fgn": 0,
+   "pos": [
+    "上游 开采 → 中游 油服/炼化 → 下游 化工"
+   ],
+   "link": [
+    "油价↑→上游利润/油服资本开支↑，化工成本端↑"
+   ],
+   "pushed": false
+  },
+  {
+   "grp": "R18",
+   "lvl": "S",
+   "t": "02:17",
+   "t2": "02:17",
+   "n": 1,
+   "theme": "央行流动性",
+   "head": "美联储周二隔夜逆回购协议（RRP）使用规模为7.25亿美元。",
+   "txt": "美联储周二隔夜逆回购协议（RRP）使用规模为7.25亿美元。",
+   "ind": [
+    "银行",
+    "地产",
+    "券商"
+   ],
+   "arrow": "利多",
+   "verify": "银行 +0.93%/-0.3亿；涨停 房地产开×2；房地产 -1.02%/-4.5亿；参股券商 +0.31%/-2.6亿",
+   "stk": [
+    [
+     "600036",
+     "招商银行",
+     1.2
+    ],
+    [
+     "002142",
+     "宁波银行",
+     2.25
+    ],
+    [
+     "600919",
+     "江苏银行",
+     2.46
+    ],
+    [
+     "601838",
+     "成都银行",
+     1.45
+    ],
+    [
+     "300059",
+     "东方财富",
+     -0.28
+    ],
+    [
+     "600048",
+     "保利发展",
+     -1.12
+    ],
+    [
+     "000002",
+     "万  科Ａ",
+     -2.04
+    ],
+    [
+     "002244",
+     "滨江集团",
+     -2.12
+    ]
+   ],
+   "fgn": 0,
+   "pos": [
+    "资金面（非产业链）"
+   ],
+   "link": [
+    "跨年流动性投放→资金利率下行→高股息/利率敏感（地产、券商）"
+   ],
+   "pushed": false
+  },
+  {
+   "grp": "R23",
+   "lvl": "A",
+   "t": "15:50",
+   "t2": "16:26",
+   "n": 2,
+   "theme": "算力/数据中心",
+   "head": "粤万年青：控股子公司签署2.46亿元算力综合服务合同 财联社12月29日电，粤万年青(301111.SZ)公告称，公司控股子公司万宏智算与B公司签署《算力综合服务协议》，向其提供算力综合服务，合作期限60个月，合同总价款",
+   "txt": "粤万年青：控股子公司签署2.46亿元算力综合服务合同 财联社12月29日电，粤万年青(301111.SZ)公告称，公司控股子公司万宏智算与B公司签署《算力综合服务协议》，向其提供算力综合服务，合作期限60个月，合同总价款2.46亿元(含税，预估金额)。合同自双方盖章之日起生效，预计对公司2026年度经营成果不会产生重大影响。合同总金额为预估金额，不构成业绩承诺，且履行周期较长、设备采购成本较高，整体业务毛利率约10%-20%，实际收入及利润存在不确定性。资金主要来源于自有资金、股东借款及金融机构融资，若融资受阻可能影响履约进度。 超颖电子：拟70.4亿元投建泰国AI算力高阶印制电路板项目第二期 财联社12月29日电，超颖电子(603175.SH)公告称，公司全资子公司泰国超颖拟在泰国巴真府304工业园投资建设AI算力高阶印制电路板项目第二期，预计总投资金额为70.4亿元。项目聚焦服务器及存储领域高多层板、高阶HDI印制电路板产能扩充，建设期30个月。该事项尚需提交公司股东会审议，目前处于前期筹备阶段，尚需办理相关审批/核准/备案/登记工作，存在不确定性风险。",
+   "ind": [
+    "算力硬件",
+    "液冷",
+    "电源设备"
+   ],
+   "arrow": "利多",
+   "verify": "液冷概念 +1.17%/+53.9亿",
+   "stk": [
+    [
+     "000977",
+     "浪潮信息",
+     2.94
+    ],
+    [
+     "603019",
+     "中科曙光",
+     3.19
+    ],
+    [
+     "601138",
+     "工业富联",
+     0.4
+    ],
+    [
+     "000938",
+     "紫光股份",
+     7.16
+    ],
+    [
+     "688256",
+     "寒武纪",
+     0.18
+    ],
+    [
+     "688041",
+     "海光信息",
+     4.48
+    ],
+    [
+     "300442",
+     "润泽科技",
+     0.62
+    ],
+    [
+     "300383",
+     "光环新网",
+     1.26
+    ]
+   ],
+   "fgn": 0,
+   "pos": [
+    "上游 电力/冷却 → 中游 服务器/芯片 → 下游 云厂"
+   ],
+   "link": [
+    "云厂 capex→服务器/电力设备；电力是新的瓶颈环节"
+   ],
+   "pushed": false
+  },
+  {
+   "grp": "R29",
+   "lvl": "A",
+   "t": "18:45",
+   "t2": "22:01",
+   "n": 15,
+   "theme": "消费/以旧换新",
+   "head": "两部门发布2027年实施大规模设备更新和消费品以旧换新政策：支持乘用车新能源替代 财联社12月29日电，国家发展改革委、财政部发布关于2027年实施大规模设备更新和消费品以旧换新政策的通知，优化消费品以旧换新实施方式。突",
+   "txt": "两部门发布2027年实施大规模设备更新和消费品以旧换新政策：支持乘用车新能源替代 财联社12月29日电，国家发展改革委、财政部发布关于2027年实施大规模设备更新和消费品以旧换新政策的通知，优化消费品以旧换新实施方式。突出精准化精细化要求，在促进消费的同时，更加注重发挥政策推动节能降碳、智能升级和保安全惠民生的综合效应。综合各地区相关商品消费和换新潜力、政策及资金执行情况、审计发现问题等因素，系统评估地方工作成效，合理确定各地区资金分配规模。支持个人消费者报废或置换个人名下乘用车、皮卡车，并购置新能源乘用车、新能源皮卡车；支持个人消费者新购新能源乘用车、新能源皮卡车。支持居民家庭厨房燃气安防配件和燃烧器具安全节能改造、卫生间节水和适老化改造、购置家庭清洁机器人。支持北方地区清洁取暖“煤改气”用户更换燃气壁挂炉，加大对最低生活保障对象和特困人员所在家庭补助力度。 2027年大规模设备更新和消费品以旧换新政策发布 支持家庭安全节能适老更新改造、家庭清洁机器人购置 财联社12月29日电，国家发展改革委、财政部关于2027年实施大规模设备更新和消费品以旧换新政策的通知。通知明确，支持家庭安全节能适老更新改造、家庭清洁机器人购置。支持居民家庭厨房燃气安防配件和燃烧器具安全节能改造、卫生间节水和适老化改造、购置家庭清洁机器人。 两部门：2027年保持设备更新政策支持力度 优化支持领域和内容 财",
+   "ind": [
+    "家电",
+    "汽车",
+    "消费电子"
+   ],
+   "arrow": "利多",
+   "verify": "涨停 小家电×1；涨停 汽车零部×7；汽车零部件概念 +1.51%/+23.9亿；涨停 消费电子×1；消费电子产业 +1.05%/+28.7亿",
+   "stk": [
+    [
+     "000333",
+     "美的集团",
+     -0.08
+    ],
+    [
+     "000651",
+     "格力电器",
+     0.89
+    ],
+    [
+     "600690",
+     "海尔智家",
+     0.86
+    ],
+    [
+     "000921",
+     "海信家电",
+     0.49
+    ],
+    [
+     "002508",
+     "老板电器",
+     0.33
+    ],
+    [
+     "002242",
+     "九阳股份",
+     -2.96
+    ],
+    [
+     "002032",
+     "苏 泊 尔",
+     -0.18
+    ],
+    [
+     "002594",
+     "比亚迪",
+     0.9
+    ]
+   ],
+   "fgn": 0,
+   "pos": [
+    "下游 需求端（政策补贴）"
+   ],
+   "link": [
+    "补贴→销量前置→龙头受益，透支次年需求"
+   ],
+   "pushed": false
+  },
+  {
+   "grp": "R8",
+   "lvl": "A",
+   "t": "20:55",
+   "t2": "03:27",
+   "n": 2,
+   "theme": "存储",
+   "head": "TCL中环：子公司拟82亿元投建合肥集成电路用半导体大硅片项目 适用于闪存芯片、动态随机存储芯片等领域 财联社12月29日电，TCL中环(002129.SZ)公告称，公司控股子公司中环领先拟与合肥经开区管委会签署投资协议",
+   "txt": "TCL中环：子公司拟82亿元投建合肥集成电路用半导体大硅片项目 适用于闪存芯片、动态随机存储芯片等领域 财联社12月29日电，TCL中环(002129.SZ)公告称，公司控股子公司中环领先拟与合肥经开区管委会签署投资协议，在合肥实施集成电路用半导体大硅片项目，投资总额约82亿元，主要生产12英寸集成电路用硅单晶抛光片及外延片，适用于逻辑芯片、闪存芯片、动态随机存储芯片、图像传感器、显示驱动芯片、高端封装等领域。规划12英寸抛光片40万片/月、外延片20万片/月产能。中环领先拟与合肥建投、合肥海恒共同设立合资公司作为项目实施主体，注册资本31亿元，其中中环领先出资17亿元持股54.84%，合肥建投、合肥海恒各出资7亿元各持股22.58%。该投资事项与前期深圳项目累计投资金额超过公司最近一期经审计净资产的50%，尚需提交股东会审议。 【外盘·CNBC】新的内存价格预测对美光意味着什么——此外，星巴克的试验",
+   "ind": [
+    "存储"
+   ],
+   "arrow": "双向",
+   "verify": "存储器 +1.04%/+13.0亿",
+   "stk": [
+    [
+     "603986",
+     "兆易创新",
+     1.17
+    ],
+    [
+     "300223",
+     "君正股份",
+     0.91
+    ],
+    [
+     "688008",
+     "澜起科技",
+     2.18
+    ],
+    [
+     "301308",
+     "江波龙",
+     -0.08
+    ],
+    [
+     "688525",
+     "佰维存储",
+     -1.61
+    ],
+    [
+     "001309",
+     "德明利",
+     -0.26
+    ],
+    [
+     "300475",
+     "香农芯创",
+     -0.61
+    ],
+    [
+     "688766",
+     "普冉股份",
+     0.62
+    ]
+   ],
+   "fgn": 1,
+   "pos": [
+    "上游 晶圆/颗粒 → 中游 模组 → 下游 服务器/消费"
+   ],
+   "link": [
+    "涨价利好颗粒/模组，压制下游整机毛利"
+   ],
+   "pushed": false
+  },
+  {
+   "grp": "R27",
+   "lvl": "A",
+   "t": "02:31",
+   "t2": "02:31",
+   "n": 1,
+   "theme": "农业",
+   "head": "据巴西全国谷物出口商协会（ANEC）预测，2026年巴西大豆出口量将达到创纪录的1.139亿吨，而2025年为1.087亿吨。",
+   "txt": "据巴西全国谷物出口商协会（ANEC）预测，2026年巴西大豆出口量将达到创纪录的1.139亿吨，而2025年为1.087亿吨。",
+   "ind": [
+    "养殖",
+    "种业"
+   ],
+   "arrow": "双向",
+   "verify": "无对应板块数据（可能今日未发酵）",
+   "stk": [
+    [
+     "000998",
+     "隆平高科",
+     -1.0
+    ],
+    [
+     "002041",
+     "登海种业",
+     -0.89
+    ],
+    [
+     "002385",
+     "大北农",
+     -0.36
+    ],
+    [
+     "601952",
+     "苏垦农发",
+     -1.22
+    ],
+    [
+     "600598",
+     "北大荒",
+     1.08
+    ],
+    [
+     "002714",
+     "牧原股份",
+     0.9
+    ],
+    [
+     "300498",
+     "温氏股份",
+     0.0
+    ],
+    [
+     "002311",
+     "海大集团",
+     0.29
+    ]
+   ],
+   "fgn": 0,
+   "pos": [
+    "上游 种/饲料 → 中游 养殖 → 下游 食品加工"
+   ],
+   "link": [
+    "猪价/粮价→成本与利润再分配"
+   ],
+   "pushed": false
+  },
+  {
+   "grp": "R30",
+   "lvl": "B",
+   "t": "15:20",
+   "t2": "20:56",
+   "n": 3,
+   "theme": "地产",
+   "head": "TATA房地产董事会批准三家子公司与本公司合并。",
+   "txt": "TATA房地产董事会批准三家子公司与本公司合并。 惠誉评级称，欧洲、中东和非洲地区零售房地产投资信托基金在利率上升之际追求租金增长。 北京今年涉宅用地出让收官：全年土地出让金1095.5亿元 财联社12月29日电，北京城市副中心0902街区FZX-0902-6005、6007地块落槌成交，中建玖合发展集团有限公司以底价34.6亿元竞得地块。随着上述地块落槌，2026年北京宅地出让就此收官。根据中指研究院统计，北京全年实现涉宅用地出让金1095.5亿元，同比下降23%；平均溢价率8.08%，较去年抬升约1.5个百分点。公开信息显示，今年北京成交住宅（含涉宅）用地合计48宗，较去年增加8宗。 （澎湃）",
+   "ind": [
+    "地产",
+    "建材",
+    "家居"
+   ],
+   "arrow": "利多",
+   "verify": "涨停 房地产开×2；房地产 -1.02%/-4.5亿；智能家居 +0.94%/+4.3亿",
+   "stk": [
+    [
+     "600048",
+     "保利发展",
+     -1.12
+    ],
+    [
+     "000002",
+     "万  科Ａ",
+     -2.04
+    ],
+    [
+     "001979",
+     "招商蛇口",
+     -1.02
+    ],
+    [
+     "600325",
+     "华发股份",
+     -8.33
+    ],
+    [
+     "002244",
+     "滨江集团",
+     -2.12
+    ],
+    [
+     "601155",
+     "新城控股",
+     -9.16
+    ],
+    [
+     "600383",
+     "金地集团",
+     -1.96
+    ],
+    [
+     "600266",
+     "城建发展",
+     2.11
+    ]
+   ],
+   "fgn": 0,
+   "pos": [
+    "下游 终端需求"
+   ],
+   "link": [
+    "政策松→销售/竣工→建材/家居后周期"
+   ],
+   "pushed": false
+  },
+  {
+   "grp": "R26",
+   "lvl": "B",
+   "t": "15:24",
+   "t2": "21:39",
+   "n": 13,
+   "theme": "创新药",
+   "head": "单抗联盟集采今日开标 24家企业45个产品拟中选 财联社12月29日电，今天（29日），首次单克隆抗体类生物药全国集采在安徽合肥开标产生拟中选结果。7个通用名8个品种的单抗类注射剂品种全部采购成功，24家企业的45个产品",
+   "txt": "单抗联盟集采今日开标 24家企业45个产品拟中选 财联社12月29日电，今天（29日），首次单克隆抗体类生物药全国集采在安徽合肥开标产生拟中选结果。7个通用名8个品种的单抗类注射剂品种全部采购成功，24家企业的45个产品获得拟中选资格，治疗领域覆盖结直肠癌、肺癌、骨巨细胞瘤、乳腺癌、慢性淋巴细胞白血病等重大疾病，以及类风湿关节炎、强直性脊柱炎、骨质疏松等需要长期用药的慢性疾病。后续中选企业将开展生产供应准备，预计相关患者2027年6月能够用上质优价宜的中选药品。 长春高新：子公司GenSci155注射液临床试验申请获批 财联社12月29日电，长春高新(000661.SZ)公告称，公司控股子公司金赛药业收到国家药监局核准签发的《药物临床试验批准通知书》，金赛药业GenSci155注射液境内生产药品注册临床试验申请获得批准，适应症为脑出血。GenSci155注射液为金赛药业自主研发的长效化脂肪酸偶联重组人IGF-1类似物，注册分类为治疗用生物制品1类，给药途径为静脉注射。临床前研究表明其在大鼠脑出血模型中具有神经保护功能。由于医药产品研发周期长、环节多，本次临床试验后续进程及结果尚存在不确定性。 诺和诺德回应玛仕度肽临床试验优于司美格鲁肽：研究指标与证据不全 财联社12月29日电，针对信达生物宣称玛仕度肽改善脂肪肝与减重头对头研究优于司美格鲁肽一事，诺和诺德向界面新闻表示，信达生物的G",
+   "ind": [
+    "创新药",
+    "CXO"
+   ],
+   "arrow": "利多",
+   "verify": "无对应板块数据（可能今日未发酵）",
+   "stk": [
+    [
+     "600276",
+     "恒瑞医药",
+     0.02
+    ],
+    [
+     "002422",
+     "科伦药业",
+     -0.74
+    ],
+    [
+     "688266",
+     "泽璟制药-U",
+     -1.59
+    ],
+    [
+     "688443",
+     "智翔金泰-U",
+     0.95
+    ],
+    [
+     "688137",
+     "近岸蛋白",
+     1.79
+    ],
+    [
+     "688331",
+     "荣昌生物",
+     0.29
+    ],
+    [
+     "603259",
+     "药明康德",
+     0.87
+    ]
+   ],
+   "fgn": 0,
+   "pos": [
+    "上游 原料/CDMO → 中游 药企 → 下游 医保/商保"
+   ],
+   "link": [
+    "授权出海（BD）→首付款确认→CXO 订单跟随"
+   ],
+   "pushed": false
+  },
+  {
+   "grp": "R24",
+   "lvl": "B",
+   "t": "15:26",
+   "t2": "07:37",
+   "n": 5,
+   "theme": "机器人/具身智能",
+   "head": "珠海冠宇引入机器人产业投资基金 财联社12月29日电，珠海冠宇公告，控股子公司浙江冠宇以投前估值46亿元完成增资扩股，引入粤财工融人工智能与机器人产业投资基金等五家外部投资者，合计增资10.6亿元，以增强持续经营和发展能",
+   "txt": "珠海冠宇引入机器人产业投资基金 财联社12月29日电，珠海冠宇公告，控股子公司浙江冠宇以投前估值46亿元完成增资扩股，引入粤财工融人工智能与机器人产业投资基金等五家外部投资者，合计增资10.6亿元，以增强持续经营和发展能力、补充流动资金、优化财务结构。完成后珠海冠宇仍为第一大股东并保持控制权，目前投资者均已全额支付对价，增资完成交割。 目前，在智能机器人电池领域，公司正携手多家客户加速拓展、推动业务落地；未来将与越来越多合作伙伴共建生态，持续推动软包电池在机器人产业规模化应用，机器人电池业务将成为公司增长新引擎，带动机器人产业与锂电池行业协同发展。 追觅多条核心产线复工 主要供应海外市场 财联社12月29日电，有劳务中介人士透露，追觅位于苏州吴淞江科技产业园的工厂正在招募车间工人，近期将安排上工。 12月29日，从知情人士处获悉，追觅此次计划复工的业务涉及多条扫地机器人产线，产品涵盖基础款和高端款，主要面向欧洲、东南亚及新兴区市场订单需求。 就上述信息向追觅方面求证，尚未获得回复。 （界面新闻） 今日投资舆情热点 1）网络安全：Cloudflare称，12月1日以来，其应急响应团队REACT收到的网络安全求助数量激增3000%。 2）机器人：《2027年我国具身智能产业发展形势展望》报告显示，今年前9个月智能仿生机器人出口近1.7万台，价值14.17亿元。 3）算力硬件：因物料紧缺",
+   "ind": [
+    "机器人"
+   ],
+   "arrow": "利多",
+   "verify": "机器人执行器概念 +1.35%/+5.1亿",
+   "stk": [
+    [
+     "002050",
+     "三花智控",
+     0.23
+    ],
+    [
+     "601689",
+     "拓普集团",
+     1.59
+    ],
+    [
+     "603728",
+     "鸣志电器",
+     -1.36
+    ],
+    [
+     "688017",
+     "绿的谐波",
+     1.07
+    ],
+    [
+     "002472",
+     "双环传动",
+     1.3
+    ],
+    [
+     "003021",
+     "兆威机电",
+     -0.14
+    ],
+    [
+     "603667",
+     "五洲新春",
+     0.85
+    ],
+    [
+     "601100",
+     "恒立液压",
+     1.66
+    ]
+   ],
+   "fgn": 0,
+   "pos": [
+    "上游 减速器/丝杠/电机 → 中游 本体 → 下游 场景"
+   ],
+   "link": [
+    "出货量→零部件国产化（谐波/行星滚柱丝杠）先受益"
+   ],
+   "pushed": false
+  },
+  {
+   "grp": "R7",
+   "lvl": "B",
+   "t": "16:09",
+   "t2": "19:23",
+   "n": 2,
+   "theme": "PCB/载板",
+   "head": "香港恒生指数收涨0.5% 恒生科技指数涨0.48% 财联社12月29日电，香港恒生指数收涨0.5%，恒生科技指数涨0.48%。光通信、PCB、半导体板块涨幅居前，东山精密涨超14%，海光芯正涨超11%，汇聚科技涨超7%，",
+   "txt": "香港恒生指数收涨0.5% 恒生科技指数涨0.48% 财联社12月29日电，香港恒生指数收涨0.5%，恒生科技指数涨0.48%。光通信、PCB、半导体板块涨幅居前，东山精密涨超14%，海光芯正涨超11%，汇聚科技涨超7%，中际旭创涨超6%，建滔积层板涨超5%，华虹宏力涨超4%，澜起科技涨3%。 生益科技：子公司拟68.8亿元投建高性能覆铜板项目 财联社12月29日电，生益科技(600183.SH)公告称，公司全资子公司苏州生益科技有限公司拟投资建设“科创东区第二工厂”项目，总投资约68.8亿元。本期项目产品定位为汽车领域用高、中Tg的FR-4等覆铜板以及粘结片、5G通讯领域和AI服务器用高频、高速产品、封装领域用封装基板材料产品及高密度产品，以生产高性能覆铜板为主，预计年产能6500万平方米覆铜板及8400万米商品粘结片。项目分两期建设，一期投资约38.3亿元，预计2028年投产；二期投资约30.5亿元，预计2030年投产。",
+   "ind": [
+    "PCB"
+   ],
+   "arrow": "利多",
+   "verify": "PCB概念 +0.79%/+21.1亿",
+   "stk": [
+    [
+     "002463",
+     "沪电股份",
+     1.52
+    ],
+    [
+     "002916",
+     "深南电路",
+     0.79
+    ],
+    [
+     "688183",
+     "生益电子",
+     1.18
+    ],
+    [
+     "300476",
+     "胜宏科技",
+     -0.53
+    ],
+    [
+     "002436",
+     "兴森科技",
+     2.87
+    ],
+    [
+     "603228",
+     "景旺电子",
+     1.45
+    ],
+    [
+     "002815",
+     "崇达技术",
+     2.89
+    ],
+    [
+     "600183",
+     "生益科技",
+     0.99
+    ]
+   ],
+   "fgn": 0,
+   "pos": [
+    "中游 制造"
+   ],
+   "link": [
+    "算力→高层板/HDI 紧缺→扩产资本开支"
+   ],
+   "pushed": false
+  },
+  {
+   "grp": "R31",
+   "lvl": "B",
+   "t": "16:34",
+   "t2": "06:02",
+   "n": 5,
+   "theme": "贵金属",
+   "head": "现货白银日内涨幅扩大至2%，报42.76美元/盎司。",
+   "txt": "现货白银日内涨幅扩大至2%，报42.76美元/盎司。 现货黄金日内跌幅超1%，报3555.13美元/盎司。 现货黄金失守3550美元/盎司，日内跌1.25%。 现货白银日内跌幅超2%，报41.037美元/盎司。 COMEX黄金期货收跌1.3%，报3556.2美元/盎司；COMEX白银期货收跌1.19%，报41.395美元/盎司。",
+   "ind": [
+    "黄金"
+   ],
+   "arrow": "利多",
+   "verify": "黄金概念 +0.14%/-6.2亿",
+   "stk": [
+    [
+     "600547",
+     "山东黄金",
+     1.45
+    ],
+    [
+     "600489",
+     "中金黄金",
+     2.02
+    ],
+    [
+     "600988",
+     "赤峰黄金",
+     4.57
+    ],
+    [
+     "002155",
+     "湖南黄金",
+     1.71
+    ],
+    [
+     "000975",
+     "山金国际",
+     3.66
+    ],
+    [
+     "000603",
+     "盛达资源",
+     4.16
+    ],
+    [
+     "000426",
+     "兴业银锡",
+     1.16
+    ],
+    [
+     "601212",
+     "白银有色",
+     0.48
+    ]
+   ],
+   "fgn": 0,
+   "pos": [
+    "上游 资源/冶炼"
+   ],
+   "link": [
+    "实际利率↓→金价↑→矿企利润弹性"
+   ],
+   "pushed": false
+  },
+  {
+   "grp": "R37",
+   "lvl": "B",
+   "t": "17:16",
+   "t2": "17:16",
+   "n": 1,
+   "theme": "有色/工业金属",
+   "head": "伦铜库存减少450吨 财联社12月29日电，伦敦金属交易所（LME）数据显示：铝库存减少500吨，铜库存减少450吨，锌库存减少1450吨，锡库存减少70吨，铅库存减少1525吨，镍库存减少1782吨。",
+   "txt": "伦铜库存减少450吨 财联社12月29日电，伦敦金属交易所（LME）数据显示：铝库存减少500吨，铜库存减少450吨，锌库存减少1450吨，锡库存减少70吨，铅库存减少1525吨，镍库存减少1782吨。",
+   "ind": [
+    "有色金属"
+   ],
+   "arrow": "双向",
+   "verify": "有色金属概念 -0.05%/-18.0亿",
+   "stk": [
+    [
+     "601899",
+     "紫金矿业",
+     -0.33
+    ],
+    [
+     "603993",
+     "洛阳钼业",
+     -0.82
+    ],
+    [
+     "600362",
+     "江西铜业",
+     -0.28
+    ],
+    [
+     "000630",
+     "铜陵有色",
+     -0.71
+    ],
+    [
+     "000807",
+     "云铝股份",
+     -1.23
+    ],
+    [
+     "000933",
+     "神火股份",
+     -0.82
+    ],
+    [
+     "002532",
+     "天山铝业",
+     -1.41
+    ],
+    [
+     "601600",
+     "中国铝业",
+     -0.93
+    ]
+   ],
+   "fgn": 0,
+   "pos": [
+    "上游 资源"
+   ],
+   "link": [
+    "供给扰动/美元→金属价→冶炼利润"
+   ],
+   "pushed": false
+  },
+  {
+   "grp": "R12",
+   "lvl": "B",
+   "t": "17:58",
+   "t2": "17:58",
+   "n": 1,
+   "theme": "光伏",
+   "head": "ST国晟：拟申请全资光伏子公司乾景睿科破产清算 财联社12月29日电，ST国晟(603778.SH)公告称，公司拟作为债权人向人民法院申请全资子公司江苏乾景睿科新能源有限公司破产清算。乾景睿科主营异质结、TOPCON等电",
+   "txt": "ST国晟：拟申请全资光伏子公司乾景睿科破产清算 财联社12月29日电，ST国晟(603778.SH)公告称，公司拟作为债权人向人民法院申请全资子公司江苏乾景睿科新能源有限公司破产清算。乾景睿科主营异质结、TOPCON等电池/组件光伏业务，受光伏行业产能过剩、组件价格长期低位影响，2025年光伏板块营收7.95亿元，同比下降59.51%，毛利率-20.68%，整体经营持续亏损。乾景睿科旗下三家主要子公司自2026年9月8日起因无订单停产至今，乾景睿科已资不抵债，2026年9月末净资产-4.25亿元。若法院受理破产申请并指定管理人，公司将不再拥有乾景睿科控制权，其不再纳入合并报表范围，公司短期内将无主要经营业务，持续经营能力将受重大影响，公司将积极拓展园林工程等业务。该议案尚需提交股东会审议，法院是否受理及最终裁决存在不确定性。",
+   "ind": [
+    "光伏"
+   ],
+   "arrow": "双向",
+   "verify": "光伏概念 +0.36%/-6.9亿",
+   "stk": [
+    [
+     "601012",
+     "隆基绿能",
+     -3.8
+    ],
+    [
+     "600438",
+     "通威股份",
+     -3.73
+    ],
+    [
+     "300274",
+     "阳光电源",
+     -2.85
+    ],
+    [
+     "002459",
+     "晶澳科技",
+     -2.85
+    ],
+    [
+     "002129",
+     "TCL中环",
+     -3.27
+    ],
+    [
+     "603806",
+     "福斯特",
+     -3.39
+    ],
+    [
+     "601865",
+     "福莱特",
+     -8.94
+    ],
+    [
+     "600732",
+     "爱旭股份",
+     -8.79
+    ]
+   ],
+   "fgn": 0,
+   "pos": [
+    "上游 硅料/玻璃 → 中游 硅片/电池 → 下游 组件/电站"
+   ],
+   "link": [
+    "产能出海/反内卷→价格修复；出海建厂=设备/玻璃受益"
+   ],
+   "pushed": false
+  },
+  {
+   "grp": "R4",
+   "lvl": "B",
+   "t": "18:16",
+   "t2": "18:16",
+   "n": 1,
+   "theme": "光纤光缆",
+   "head": "长飞光纤：子公司参与设立私募基金 出资3.51亿元 财联社12月29日电，长飞光纤(601869.SH)公告称，公司全资子公司武汉市长飞资本管理有限责任公司作为有限合伙人参与设立江苏国泰海通长飞智能并购产业基金合伙企业(",
+   "txt": "长飞光纤：子公司参与设立私募基金 出资3.51亿元 财联社12月29日电，长飞光纤(601869.SH)公告称，公司全资子公司武汉市长飞资本管理有限责任公司作为有限合伙人参与设立江苏国泰海通长飞智能并购产业基金合伙企业(有限合伙)，私募基金规模为14.18亿元，其中长飞资本以自有资金认缴出资3.51亿元，占出资总额的24.75%。该基金聚焦人工智能、光电子、激光、半导体及应用等领域产业并购整合和战略投资。本次投资不构成重大资产重组，亦不构成关联交易，无需经董事会或股东会审议。",
+   "ind": [
+    "光通信",
+    "光纤预制棒"
+   ],
+   "arrow": "利多",
+   "verify": "通信 +1.87%/+49.8亿",
+   "stk": [
+    [
+     "601869",
+     "长飞光纤",
+     -0.78
+    ],
+    [
+     "600487",
+     "亨通光电",
+     0.63
+    ],
+    [
+     "600522",
+     "中天科技",
+     0.68
+    ],
+    [
+     "600498",
+     "烽火通信",
+     4.28
+    ],
+    [
+     "002491",
+     "通鼎互联",
+     9.99
+    ],
+    [
+     "600105",
+     "永鼎股份",
+     0.92
+    ],
+    [
+     "000070",
+     "特发信息",
+     1.77
+    ]
+   ],
+   "fgn": 0,
+   "pos": [
+    "上游 棒/纤/缆 → 中游 光模块 → 下游 数据中心"
+   ],
+   "link": [
+    "数据中心资本开支→纤缆需求→棒纤缆利润弹性（本次由统计局利润 +6.6 倍验证）"
+   ],
+   "pushed": false
+  },
+  {
+   "grp": "R15",
+   "lvl": "B",
+   "t": "19:16",
+   "t2": "20:06",
+   "n": 2,
+   "theme": "电力/电网",
+   "head": "“疆电入渝”工程累计入渝电量突破500亿千瓦时 财联社12月29日电，截至12月29日12时，哈密—重庆±800千伏特高压直流输电工程（“疆电入渝”工程）累计入渝电量突破500亿千瓦时。",
+   "txt": "“疆电入渝”工程累计入渝电量突破500亿千瓦时 财联社12月29日电，截至12月29日12时，哈密—重庆±800千伏特高压直流输电工程（“疆电入渝”工程）累计入渝电量突破500亿千瓦时。 巴基斯坦政府下调工业用电价格。",
+   "ind": [
+    "电力",
+    "电网设备"
+   ],
+   "arrow": "利多",
+   "verify": "电力物联网 +1.46%/-0.5亿；涨停 电网设备×1",
+   "stk": [
+    [
+     "600406",
+     "国电南瑞",
+     0.08
+    ],
+    [
+     "000400",
+     "许继电气",
+     0.71
+    ],
+    [
+     "600312",
+     "平高电气",
+     1.51
+    ],
+    [
+     "002028",
+     "思源电气",
+     0.09
+    ],
+    [
+     "600089",
+     "特变电工",
+     -2.79
+    ],
+    [
+     "600550",
+     "保变电气",
+     0.92
+    ],
+    [
+     "601179",
+     "中国西电",
+     0.21
+    ],
+    [
+     "601567",
+     "三星电气",
+     -0.62
+    ]
+   ],
+   "fgn": 0,
+   "pos": [
+    "上游 煤/风/光 → 中游 电网调度 → 下游 工商业"
+   ],
+   "link": [
+    "负荷/交易电量↑→容量电价与电网投资→设备（变压器/开关）订单"
+   ],
+   "pushed": false
+  },
+  {
+   "grp": "R11",
+   "lvl": "B",
+   "t": "22:06",
+   "t2": "22:06",
+   "n": 1,
+   "theme": "核聚变/核技术",
+   "head": "2连板兰石重装：无与可控核聚变商业化有关业务 财联社12月29日电，兰石重装(603169.SH)发布异动公告，公司关注到近期市场对可控核聚变等概念关注度较高。经核实，公司无与可控核聚变商业化有关业务，无对应客户及在手订",
+   "txt": "2连板兰石重装：无与可控核聚变商业化有关业务 财联社12月29日电，兰石重装(603169.SH)发布异动公告，公司关注到近期市场对可控核聚变等概念关注度较高。经核实，公司无与可控核聚变商业化有关业务，无对应客户及在手订单；仅少量微通道、板式换热器产品应用于可控核聚变科研试验装置配套，相关业务收入累计金额为500.3万元（未经审计），对公司营业收入及利润增长没有实质或重大影响。公司可控核聚变业务商业化尚远，敬请投资者理性判断，注意热点概念相关业务的不确定性风险。",
+   "ind": [
+    "可控核聚变",
+    "超导",
+    "核电"
+   ],
+   "arrow": "利多",
+   "verify": "超导概念 -0.25%/-3.2亿；核电概念 +0.75%/-1.9亿",
+   "stk": [
+    [
+     "600363",
+     "ST联光",
+     -10.03
+    ],
+    [
+     "688122",
+     "西部超导",
+     -2.57
+    ],
+    [
+     "000969",
+     "安泰科技",
+     1.37
+    ],
+    [
+     "600577",
+     "精达股份",
+     -1.18
+    ],
+    [
+     "603011",
+     "合锻智能",
+     6.54
+    ],
+    [
+     "688776",
+     "国光电气",
+     9.24
+    ],
+    [
+     "000777",
+     "中核科技",
+     2.68
+    ],
+    [
+     "002438",
+     "江苏神通",
+     1.6
+    ]
+   ],
+   "fgn": 0,
+   "pos": [
+    "上游 超导带材/钨/包层 → 中游 磁体/真空室 → 下游 电站"
+   ],
+   "link": [
+    "政策+招标→超导带材/钨铜/包层第一受益"
+   ],
+   "pushed": false
+  },
+  {
+   "grp": "R38",
+   "lvl": "B",
+   "t": "08:16",
+   "t2": "08:16",
+   "n": 1,
+   "theme": "煤炭",
+   "head": "中信证券：2027年煤炭行业供需基本平衡 煤价中枢有望继续抬升 财联社12月30日电，中信证券研报指出，2027年行业供给或继续受到安监因素的约束，供给弹性受限，难以恢复到矿难前水平，需求虽缺乏增长动力，但行业供需基本平",
+   "txt": "中信证券：2027年煤炭行业供需基本平衡 煤价中枢有望继续抬升 财联社12月30日电，中信证券研报指出，2027年行业供给或继续受到安监因素的约束，供给弹性受限，难以恢复到矿难前水平，需求虽缺乏增长动力，但行业供需基本平衡，煤价中枢有望继续抬升，利好板块估值改善及红利龙头稳健增长。在红利风格轮动与阶段性煤价预期差之间，我们建议把握红利龙头、具备alpha的公司以及业绩弹性大的标的。",
+   "ind": [
+    "煤炭"
+   ],
+   "arrow": "双向",
+   "verify": "煤炭 -1.00%/-3.9亿",
+   "stk": [
+    [
+     "601088",
+     "中国神华",
+     -0.31
+    ],
+    [
+     "601225",
+     "陕西煤业",
+     -0.96
+    ],
+    [
+     "600188",
+     "兖矿能源",
+     -1.51
+    ],
+    [
+     "601898",
+     "中煤能源",
+     -0.14
+    ],
+    [
+     "601666",
+     "平煤股份",
+     -1.07
+    ],
+    [
+     "600985",
+     "淮北矿业",
+     -3.43
+    ],
+    [
+     "601699",
+     "潞安环能",
+     -1.98
+    ],
+    [
+     "600546",
+     "山煤国际",
+     -2.08
+    ]
+   ],
+   "fgn": 0,
+   "pos": [
+    "上游 资源"
+   ],
+   "link": [
+    "供给约束→煤价→高股息"
+   ],
+   "pushed": false
   }
  ],
- "unmatched_list": []
+ "unmatched_list": [
+  "15:41｜花旗表示，铁矿石价格与“非传统”出口国（即澳大利亚、巴西和南非以外的国家）供应量之间的正相关关系开始减弱。",
+  "15:49｜普京会见斯洛伐克总理 讨论双边关系及能源安全 财联社12月29日电，俄罗斯克里姆林宫发布消息称，俄总统普京28日在克里姆林宫会见斯洛伐克总理菲佐，双方围绕双边关系、经贸合作、能源安",
+  "16:00｜十四届全国人大四次会议8406件代表建议全部办理完毕 财联社12月29日电，十四届全国人大常委会第二十六次会议12月29日听取全国人大常委会代表工作委员会关于十四届全国人大四次会议",
+  "16:03｜李强会见柬埔寨首相洪玛奈 2026年12月29日，国务院总理李强在广西桂林会见来华出席澜沧江－湄公河合作第五次领导人会议的柬埔寨首相洪玛奈。 李强表示，今年以来，习近平主席同柬埔寨",
+  "16:04｜《停车场（库）信息联网通用技术要求》国家标准发布 财联社12月29日电，市场监管总局（国家标准委）批准发布《停车场（库）信息联网通用技术要求》国家标准（GB/T 29745—202",
+  "16:27｜六部门：四类贷款贴息政策延至2027年底 财联社12月29日电，财政部、国家发展改革委、工业和信息化部、商务部、中国人民银行、金融监管总局等多部门12月29日发布通知，延续并优化实",
+  "16:27｜周鸿祎：AI攻击智能体已基本全自动 入侵到资金转移以小时甚至分钟计 《科创板日报》29日讯，360集团就“银企支付ERP被攻击”事件举办媒体说明会。集团董事长周鸿祎表示，攻击智能体",
+  "16:44｜国家能源局规范电力新业态并网 明确接入流程和投资运营管理要求 财联社12月29日电，国家能源局印发《电力领域新业态并网技术经济规范（暂行）》（国能发电力〔2026〕113号），《规",
+  "16:52｜上期能源：2026年12月29日，3组实际控制关系账户在相关合约上账户组日内开仓交易量超限达到处理标准，决定对相关客户在相应品种上采取限制开仓的监管措施。",
+  "17:09｜王毅：2027年将奋力书写中国特色大国外交新华章 2026年12月29日，中共中央政治局委员、外交部长王毅在2026年国际形势与中国外交研讨会上表示，2027年是党和国家发展征程上",
+  "17:10｜上海国际能源交易中心：对部分客户采取限制开仓监管措施 财联社12月29日电，上海国际能源交易中心发布关于对部分客户采取限制开仓监管措施的公告：2026年12月29日，3组实际控制关",
+  "17:12｜佳禾食品：控股股东终止筹划控制权变更事项 股票复牌 财联社12月29日电，佳禾食品(605300.SH)公告称，公司控股股东、实际控制人柳新荣、唐正青及一致行动人吉安市汇鑫管理咨询",
+  "17:12｜泰国农业部长：泰国橡胶产业已做好应对欧盟零毁林法规准备 财联社12月29日电，泰国农业与合作社部长素里亚·庄隆隆吉（Suriya Juangroongruangkit）表示，泰国橡",
+  "17:24｜深交所发布创业板股票做市交易业务规则及配套业务指南 财联社12月29日电，为落实深化创业板改革部署要求，促进增强市场内在稳定性，在中国证监会统筹指导下，深交所制定了《深圳证券交易所",
+  "17:39｜多省市抛出数百亿至千亿级水运投资计划 财联社12月29日电，随着各省份“十五五”规划及其他相关规划的陆续披露，一场围绕内河航道、船闸枢纽和港口能级建设的投资热潮来了。根据公开规划梳",
+  "18:27｜科伦药业：调整回购股份价格上限至40元/股并延长实施期限12个月 财联社12月29日电，科伦药业(002422.SZ)公告称，公司拟将回购股份价格上限由34.41元/股调整为40元",
+  "18:52｜明阳电气：预计2026年净利润同比下降23.51%-37.11% 财联社12月29日电，明阳电气(301291.SZ)公告称，预计2026年归属于上市公司股东的净利润为3.70亿元",
+  "19:19｜“两新”政策带动设备工器具购置投资连续三年保持较快增长 财联社12月29日电，国家发展改革委介绍，在大规模设备更新政策带动下，2024年、2025年和2026年前11个月，设备工器",
+  "19:21｜科创板做市指南修订 引导做市商更加规范、持续、稳定提供流动性 财联社12月29日电，上交所近日结合科创板市场运行实际和市场主体诉求，修订完善了《上海证券交易所证券交易业务指南第8号",
+  "19:30｜我国首个企业智能化成熟度评估国家标准在京发布 财联社12月29日电，我国首个企业智能化成熟度评估国家标准在北京正式对外发布，这份国家标准将为国内企业智能化转型提供可参照的评估框架与"
+ ]
 }
