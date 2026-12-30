@@ -1,7 +1,25 @@
 {
  "date": "2026-12-30",
- "updated": "12:35",
+ "updated": "12:45",
  "foreign": [
+  {
+   "ts": 1798605487,
+   "t": "12-30 12:38",
+   "src": "CNBC",
+   "tt": "Asian bank cyberattacks led to $20 million in unauthorized transfers. What could change in 2027",
+   "u": "https://www.cnbc.com/2026/12/30/asia-bank-cyberattacks-transfer-delays.html",
+   "th": "",
+   "zh": "亚洲银行遭受的网络攻击导致了2000万美元的未经授权转账。2027 年可能发生的变化"
+  },
+  {
+   "ts": 1798605453,
+   "t": "12-30 12:37",
+   "src": "CNBC",
+   "tt": "Claude Desktop privacy backlash tests Anthropic’s safety pitch",
+   "u": "https://www.cnbc.com/2026/12/30/anthropic-claude-privacy-backlash.html",
+   "th": "",
+   "zh": "Claude Desktop的隐私问题反弹考验着Anthropic的安全宣传"
+  },
   {
    "ts": 1798603765,
    "t": "12-30 12:09",
@@ -10,24 +28,6 @@
    "u": "https://www.cnbc.com/2026/12/30/us-cuba-attack-trump-un.html",
    "th": "地缘冲突/军事打击",
    "zh": "特朗普表示对“古巴独裁政权”的耐心“并非无限”，而联合国秘书长则谴责美国的袭击。"
-  },
-  {
-   "ts": 1798601196,
-   "t": "12-30 11:26",
-   "src": "CNBC",
-   "tt": "Claude Desktop privacy backlash tests Anthropic’s safety pitch",
-   "u": "https://www.cnbc.com/2026/12/30/anthropic-claude-privacy-backlash.html",
-   "th": "",
-   "zh": "Claude Desktop的隐私问题反弹考验着Anthropic的安全宣传"
-  },
-  {
-   "ts": 1798595172,
-   "t": "12-30 09:46",
-   "src": "CNBC",
-   "tt": "Asian bank cyberattacks led to $20 million in unauthorized transfers. What could change in 2027",
-   "u": "https://www.cnbc.com/2026/12/30/asia-bank-cyberattacks-transfer-delays.html",
-   "th": "",
-   "zh": "亚洲银行遭受的网络攻击导致了2000万美元的未经授权转账。2027 年可能发生的变化"
   },
   {
    "ts": 1798588789,
@@ -228,9 +228,9 @@
    "zh": "英伟达可能是一只蓄势待发的弹簧。以下是Mike Khouw如何交易该股票"
   }
  ],
- "total": 136,
+ "total": 138,
  "clusters": 13,
- "unmatched": 20,
+ "unmatched": 21,
  "counts": {
   "S": 4,
   "A": 1,
@@ -498,7 +498,7 @@
    "grp": "R25",
    "lvl": "A",
    "t": "07:00",
-   "t2": "09:46",
+   "t2": "12:38",
    "n": 6,
    "theme": "网络安全",
    "head": "谷歌披露Gemini模型测试环境遭网络入侵 攻击者窃取两个模型版本的代码 财联社12月30日电，谷歌当地时间12月29日披露，12月24日至25日，公司一个托管Gemini模型的独立云端测试环境遭未经授权访问。攻击者利用",
