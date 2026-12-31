@@ -1,15 +1,55 @@
 {
  "date": "2026-12-31",
- "updated": "11:25",
+ "updated": "11:29",
+ "total": 115,
+ "clusters": 16,
+ "unmatched": 10,
+ "sig": "[[{\"arrow\": \"双向\", \"fgn\": 1, \"grp\": \"FED\", \"head\": \"韩国12月CPI同比增长2.9%，预估为2.7%。\", \"ind\": [\"黄金\", \"成长股\"], \"link\": [\"通胀韧性→降息预期下调→金价受压、成长估值分母↑\"], \"lvl\": \"S\", \"n\": 4, \"pos\": [\"宏观（无风险利率）\"], \"pushed\": false, \"stk\": [[\"600547\", \"山东黄金\", 0.92], [\"600489\", \"中金黄金\", 1.95], [\"601899\", \"紫金矿业\", 7.09], [\"000603\", \"盛达资源\", 1.93], [\"600988\", \"赤峰黄金\", 1.45], [\"002155\", \"湖南黄金\", 1.67]], \"t\": \"07:00\", \"t2\": \"08:22\", \"theme\": \"美联储/通胀\", \"txt\": \"韩国12月CPI同比增长2.9%，预估为2.7%。 韩国央行预计核心通胀率将在一段时间内保持高位。 Fundstrat预计美联储政策转松 标普500明年上看8900点 财联社12月31日电，Fundstrat联合创始人兼研究主管Tom Lee在近期致客户报告中表示，他预计2027年市场的重要主题之一，将是美联储脱离“鹰派极值”立场，甚至可能转为鸽派，并将标普500指数的年底目标设在8900点，较原文发稿时水平高约20%。 【外盘·Bloomberg】战争和加息加剧，金价将迎来 2013 年以来最糟糕的一年\", \"verify\": \"黄金概念 +2.63%/+35.6亿\"}, {\"arrow\": \"双向\", \"fgn\": 3, \"grp\": \"GEO\", \"head\": \"古巴副外长：目前古美没有进行谈判 财联社12月31日电，古巴副外长德科西奥12月30日表示，目前古巴和美国之间没有进行谈判，也没有结构化的对话进程。德科西奥在社交媒体上表示，古美双方有过沟通，这种沟通一直存在，也很自然，\", \"ind\": [\"镍\", \"钴\", \"有色金属\", \"军工\", \"油气\", \"黄金\", \"航运\"], \"link\": [\"供应扰动→镍价↑→三元前驱体/不锈钢成本↑；钴价联动\", \"风险溢价↑→军工/黄金↑、原油与运价↑；对制造业成本与风险偏好是逆风\"], \"lvl\": \"S\", \"n\": 7, \"pos\": [\"上游资源（古巴镍钴，全球储量约 5%，Moa 镍矿）\", \"事件驱动（不落产业链，属风险溢价）\"], \"pushed\": false, \"stk\": [[\"603799\", \"华友钴业\", 3.5], [\"300618\", \"寒锐钴业\", 2.59], [\"002340\", \"格林美\", 1.71], [\"603993\", \"洛阳钼业\", 10.03], [\"600711\", \"盛屯矿业\", 8.47], [\"000060\", \"中金岭南\", 3.3], [\"600490\", \"鹏欣资源\", 3.87], [\"600760\", \"中航沈飞\", 1.17]], \"t\": \"08:32\", \"t2\": \"11:26\", \"theme\": \"古巴/镍钴供应＋地缘冲突/军事打击\", \"txt\": \"古巴副外长：目前古美没有进行谈判 财联社12月31日电，古巴副外长德科西奥12月30日表示，目前古巴和美国之间没有进行谈判，也没有结构化的对话进程。德科西奥在社交媒体上表示，古美双方有过沟通，这种沟通一直存在，也很自然，因为古巴愿意通过对话解决分歧。美军28日凌晨对古巴发动空袭。古巴国家主席迪亚斯-卡内尔同日表示，美国声称古巴对其国家安全构成威胁的说法纯属捏造。美国总统特朗普29日称，美国国务卿鲁比奥正与古巴代表谈判，进展“非常顺利”。 （新华社） 特朗普称已就军事打击古巴致函美国会 财联社12月31日电，据美国方面当地时间12月30日消息，美国总统特朗普已就对古巴发动军事打击致函国会，称这些打击“有限、审慎且经过策划”。 （央视新闻） 俄乌第二轮临时停火开始生效 财联社12月31日电，记者获悉，当地时间12月31日凌晨，俄罗斯国防部发布公告称，自莫斯科时间2026年12月31日0时1分至2027年1月2日0时1分，俄军在特别军事行动的整条交火线上实施为期48小时的停火。俄国防部强调，如果乌军违反停火规定，或企图对俄罗斯境内的居民点和设施实施打击，俄军将作出相应回应。此前，俄乌曾宣布于岁末年初停火三次，此次停火是相关安排中的第二轮。 （CCTV国际时讯） 古巴国家主席批评阿根廷和哥伦比亚政府支持美对古动武 财联社12月31日电，古巴国家主席迪亚斯-卡内尔在接受采访时，批评阿根廷和哥\", \"verify\": \"有色金属 +3.67%/+35.7亿；涨停 军工电子×3；军工 +2.23%/+32.9亿；黄金概念 +2.63%/+35.6亿；航运概念 +0.45%/-1.7亿\"}, {\"arrow\": \"利多\", \"fgn\": 0, \"grp\": \"R18\", \"head\": \"央行今日进行9935亿元人民币隔夜逆回购操作，操作利率为1.25%。\", \"ind\": [\"银行\", \"地产\", \"券商\"], \"link\": [\"跨年流动性投放→资金利率下行→高股息/利率敏感（地产、券商）\"], \"lvl\": \"S\", \"n\": 1, \"pos\": [\"资金面（非产业链）\"], \"pushed\": false, \"stk\": [[\"600036\", \"招商银行\", -1.35], [\"002142\", \"宁波银行\", -1.81], [\"600919\", \"江苏银行\", -2.6], [\"601838\", \"成都银行\", -1.87], [\"300059\", \"东方财富\", 0.06], [\"600048\", \"保利发展\", -0.19], [\"000002\", \"万  科Ａ\", -1.68], [\"002244\", \"滨江集团\", -0.61]], \"t\": \"09:22\", \"t2\": \"09:22\", \"theme\": \"央行流动性\", \"txt\": \"央行今日进行9935亿元人民币隔夜逆回购操作，操作利率为1.25%。\", \"verify\": \"银行 -2.04%/-15.0亿；房地产 +0.04%/-2.3亿；参股券商 +0.90%/+2.2亿\"}, {\"arrow\": \"双向\", \"fgn\": 1, \"grp\": \"R3\", \"head\": \"国务院关税税则委员会发布公告调整对原产于加拿大的部分进口商品加征关税措施 财联社12月31日电，据财政部官网，为落实中加两国领导人深圳会晤达成的重要共识，根据《中华人民共和国关税法》、《中华人民共和国海关法》、《中华人民\", \"ind\": [\"出口链\", \"纺织服装\", \"家电\"], \"link\": [\"加征→出口毛利压缩；我国自主调整税目多为进口暂定税率→利好进口原料用户，需看清单\"], \"lvl\": \"S\", \"n\": 6, \"pos\": [\"下游出口（成本/订单转移）\"], \"pushed\": false, \"stk\": [[\"600448\", \"华纺股份\", 0.0], [\"000726\", \"鲁  泰Ａ\", 0.16], [\"603558\", \"健盛集团\", 0.71], [\"002083\", \"孚日股份\", -0.38], [\"002705\", \"新宝股份\", 1.0], [\"002444\", \"巨星科技\", 0.78], [\"603338\", \"浙江鼎力\", -0.33], [\"603129\", \"春风动力\", 0.38]], \"t\": \"10:51\", \"t2\": \"10:52\", \"theme\": \"关税\", \"txt\": \"国务院关税税则委员会发布公告调整对原产于加拿大的部分进口商品加征关税措施 财联社12月31日电，据财政部官网，为落实中加两国领导人深圳会晤达成的重要共识，根据《中华人民共和国关税法》、《中华人民共和国海关法》、《中华人民共和国对外贸易法》等法律法规和国际法基本原则，国务院关税税则委员会发布公告，自2027年1月1日至2028年12月31日，调整《国务院关税税则委员会关于对原产于加拿大的部分进口商品加征关税的公告》（税委会公告2025年第3号）规定的加征关税措施，继续不加征对原产于加拿大的油渣饼、豌豆加征的100%关税以及对原产于加拿大的龙虾、蟹加征的25%关税，不加征对原产于加拿大的海参、象拔蚌等软体动物、部分小虾及对虾、部分猪肉、部分鱼加征的25%关税。 本次中加调整双边加征关税措施，有利于进一步深化中加经贸合作，更好实现互利共赢。 商务部新闻发言人就调整对加拿大反歧视措施答记者问 财联社12月31日电，商务部新闻发言人就调整对加拿大反歧视措施答记者问。问：我们注意到，近日加拿大延长和扩大了对华部分钢铝产品加征关税豁免措施，随后商务部也发布了调整对加拿大反歧视措施的公告。能否介绍相关情况？ 答：依据《中华人民共和国对外贸易法》相关规定，商务部于2024年9月26日就加拿大对华相关限制性措施发起反歧视调查，并于2025年3月8日发布裁定公告，宣布对加采取加征关税的反歧视措施。202\", \"verify\": \"无对应板块数据（可能今日未发酵）\"}, {\"arrow\": \"双向\", \"fgn\": 0, \"grp\": \"R12\", \"head\": \"美对华光伏反倾销终裁税率有变 公司回应系常规正常浮动 财联社12月31日电，美国商务部12月28日公布对华晶硅光伏电池及组件反倾销行政复审终裁，将列名主体分为三档现金保证金率：越南VSUN系5家适用6.25%；比亚迪香港\", \"ind\": [\"光伏\"], \"link\": [\"产能出海/反内卷→价格修复；出海建厂=设备/玻璃受益\"], \"lvl\": \"S\", \"n\": 1, \"pos\": [\"上游 硅料/玻璃 → 中游 硅片/电池 → 下游 组件/电站\"], \"pushed\": false, \"stk\": [[\"601012\", \"隆基绿能\", 2.81], [\"600438\", \"通威股份\", 0.82], [\"300274\", \"阳光电源\", 1.27], [\"002459\", \"晶澳科技\", 2.75], [\"002129\", \"TCL中环\", 3.09], [\"603806\", \"福斯特\", 0.37], [\"601865\", \"福莱特\", 0.14], [\"600732\", \"爱旭股份\", 2.44]], \"t\": \"11:16\", \"t2\": \"11:16\", \"theme\": \"光伏\", \"txt\": \"美对华光伏反倾销终裁税率有变 公司回应系常规正常浮动 财联社12月31日电，美国商务部12月28日公布对华晶硅光伏电池及组件反倾销行政复审终裁，将列名主体分为三档现金保证金率：越南VSUN系5家适用6.25%；比亚迪香港公司、晶澳越南公司、隆基马来西亚公司、晶科马来西亚公司等10家适用20.71%；阿特斯系14家适用25.43%。 与6月24日初裁相比，阿特斯税率下调0.68个百分点，VSUN上调4.19个百分点，其余获单独税率企业上调0.7个百分点。另有5家企业未获单独税率资格，适用238.95%的中国普遍税率。12月31日，上述列名企业中，一位不愿具名的相关负责人对界面新闻表示，本轮属于常规年度行政复审，税率随核算年份正常浮动，短期内对企业正常经营冲击有限，“全球化贸易壁垒是行业共同面临的挑战”。 （界面新闻）\", \"verify\": \"光伏概念 +1.34%/+14.2亿\"}, {\"arrow\": \"利多\", \"fgn\": 2, \"grp\": \"R25\", \"head\": \"Anthropic首席执行官称在本周网络攻击中没有失守 财联社12月31日电，Anthropic首席执行官达里奥·阿莫代伊发帖称，“我们在本周的网络攻击中没有被攻破”，Anthropic的安全防护能力需要“在不久的将来大\", \"ind\": [\"网络安全\", \"数据安全\"], \"link\": [\"攻击事件→排查→合规预算→密码机/安全设备订单\"], \"lvl\": \"A\", \"n\": 6, \"pos\": [\"中游 设备/软件 → 下游 政企（合规驱动）\"], \"pushed\": false, \"stk\": [[\"688489\", \"三未信安\", 9.95], [\"002439\", \"启明星辰\", 5.45], [\"688561\", \"奇安信-U\", 20.01], [\"300454\", \"深信服\", 9.98], [\"688023\", \"安恒信息\", 12.03], [\"002212\", \"天融信\", 9.97], [\"003029\", \"吉大正元\", 10.01], [\"300579\", \"数字认证\", 10.46]], \"t\": \"07:39\", \"t2\": \"08:47\", \"theme\": \"网络安全\", \"txt\": \"Anthropic首席执行官称在本周网络攻击中没有失守 财联社12月31日电，Anthropic首席执行官达里奥·阿莫代伊发帖称，“我们在本周的网络攻击中没有被攻破”，Anthropic的安全防护能力需要“在不久的将来大大加强”。 网络安全概念涨势扩大 三六零等十余股涨停 财联社12月31日电，网络安全概念涨势扩大，天融信走出12天7板，三六零、国芯科技、紫光股份、南天信息等多股涨停，众诚科技、盛邦安全、奇安信均涨超14%。 深成指涨逾1% 上涨个股超4300只 财联社12月31日电，指数走强，深成指拉升涨逾1.01%，沪指涨0.15%，创业板指涨0.67%，网络安全、信创、影视传媒等板块指数涨幅居前，沪深京三市超4300股上涨。 创业板指、科创50双双涨逾1% 网络安全方向持续领涨 财联社12月31日电，指数走强，创业板指、科创50均涨逾1%，沪指涨0.36%，深成指涨1.37%，网络安全、信创、工业金属板块领涨，沪深京三市上涨个股超4700只。 【外盘·Reuters】独家报道：据知情人士透露，与谷歌 AI 漏洞几乎同时发生，Anthropic 也遭遇了不成功的黑客攻击 【外盘·Reuters】澳大利亚 Woolworths 因网络攻击损失 6.47 亿美元销售额，目前正在恢复中\", \"verify\": \"网络安全 +5.67%/+85.1亿\"}, {\"arrow\": \"利多\", \"fgn\": 0, \"grp\": \"R21\", \"head\": \"中信建投：稀土管理罚则公布 战略价值继续强化 财联社12月31日电，中信建投研报称，近日工信部公布《〈稀土管理条例〉设定的相关行政处罚事项裁量权基准表》，第一次对六类违规行为的罚则细节公布了可计算的处罚标准，是稀土行业管\", \"ind\": [\"稀土永磁\"], \"link\": [\"配额/出口管制→价格与磁材毛利\"], \"lvl\": \"A\", \"n\": 1, \"pos\": [\"上游 冶炼 → 中游 磁材 → 下游 电机/军工\"], \"pushed\": false, \"stk\": [[\"600111\", \"北方稀土\", 0.67], [\"000831\", \"中国稀土\", 0.0], [\"600392\", \"盛和资源\", -0.75], [\"600259\", \"中稀有色\", -0.22], [\"600549\", \"厦门钨业\", 2.09], [\"300748\", \"金力永磁\", 1.23], [\"000970\", \"中科三环\", 0.31], [\"600366\", \"宁波韵升\", -0.29]], \"t\": \"07:56\", \"t2\": \"07:56\", \"theme\": \"稀土\", \"txt\": \"中信建投：稀土管理罚则公布 战略价值继续强化 财联社12月31日电，中信建投研报称，近日工信部公布《〈稀土管理条例〉设定的相关行政处罚事项裁量权基准表》，第一次对六类违规行为的罚则细节公布了可计算的处罚标准，是稀土行业管控限严的进一步细化。据百川数据，1-11月我国稀土出口呈现量减价增现象，出口量减少8.5%，出口金额增长40.8%，其中氧化铽、氧化钇出口分别同比减少72%、37%，氧化镝、氧化镥、氧化铕则因2025年基数过小原因，出口分别同比增长15%、27%、8564%。美国MATCH法案加剧大国博弈，稀土仍是焦点之一，关注稀土战略价值及投资机会。国内稀土产业整合继续，头部企业将受益于整合之后带来的协同效应。\", \"verify\": \"稀土永磁 +1.04%/-2.4亿\"}, {\"arrow\": \"利多\", \"fgn\": 0, \"grp\": \"R23\", \"head\": \"华为算力概念回暖 常山北明直线涨停 财联社12月31日电，早盘华为算力概念大面积回暖，常山北明直线涨停，卡莱特涨超10%，此前证通电子涨停，银信科技、荣联科技、拓维信息、四川长虹等跟涨。消息面上，华为轮值董事长徐直军在2\", \"ind\": [\"算力硬件\", \"液冷\", \"电源设备\"], \"link\": [\"云厂 capex→服务器/电力设备；电力是新的瓶颈环节\"], \"lvl\": \"A\", \"n\": 1, \"pos\": [\"上游 电力/冷却 → 中游 服务器/芯片 → 下游 云厂\"], \"pushed\": false, \"stk\": [[\"000977\", \"浪潮信息\", 3.24], [\"603019\", \"中科曙光\", 1.86], [\"601138\", \"工业富联\", 0.74], [\"000938\", \"紫光股份\", 10.02], [\"688256\", \"寒武纪\", -1.59], [\"688041\", \"海光信息\", -1.68], [\"300442\", \"润泽科技\", 2.62], [\"300383\", \"光环新网\", 3.64]], \"t\": \"09:55\", \"t2\": \"09:55\", \"theme\": \"算力/数据中心\", \"txt\": \"华为算力概念回暖 常山北明直线涨停 财联社12月31日电，早盘华为算力概念大面积回暖，常山北明直线涨停，卡莱特涨超10%，此前证通电子涨停，银信科技、荣联科技、拓维信息、四川长虹等跟涨。消息面上，华为轮值董事长徐直军在2027年新年致辞中表示，2026年销售收入预计超过1万亿元人民币，创历史新高。徐直军表示，算力基础设施是确定性的大机会，2027年是迈向发展的关键一年。\", \"verify\": \"液冷概念 +2.27%/+39.4亿\"}, {\"arrow\": \"双向\", \"fgn\": 0, \"grp\": \"R8\", \"head\": \"韩媒称苹果接受三星电子提价 手机内存供货价上调约30% 财联社12月31日电，据韩国《首尔经济日报》援引市场调研机构群智咨询的消息，三星电子要求将供应苹果的移动DRAM价格上调约30%。该机构还称，苹果已接受涨价。报道指\", \"ind\": [\"存储\"], \"link\": [\"涨价利好颗粒/模组，压制下游整机毛利\"], \"lvl\": \"A\", \"n\": 1, \"pos\": [\"上游 晶圆/颗粒 → 中游 模组 → 下游 服务器/消费\"], \"pushed\": false, \"stk\": [[\"603986\", \"兆易创新\", 0.81], [\"300223\", \"君正股份\", 0.99], [\"688008\", \"澜起科技\", 1.03], [\"301308\", \"江波龙\", 0.78], [\"688525\", \"佰维存储\", 1.21], [\"001309\", \"德明利\", 0.17], [\"300475\", \"香农芯创\", -0.8], [\"688766\", \"普冉股份\", 0.17]], \"t\": \"10:33\", \"t2\": \"10:33\", \"theme\": \"存储\", \"txt\": \"韩媒称苹果接受三星电子提价 手机内存供货价上调约30% 财联社12月31日电，据韩国《首尔经济日报》援引市场调研机构群智咨询的消息，三星电子要求将供应苹果的移动DRAM价格上调约30%。该机构还称，苹果已接受涨价。报道指出，主要存储芯片厂商将更多产能转向利润率较高的高带宽存储器（HBM）和服务器用DDR5，移动DRAM供应因此趋紧。群智咨询预计，2027年一季度，4GB LPDDR4X和12GB LPDDR5X的合约价将分别环比上涨21%和13%。报道还称，SK海力士也在移动DRAM供货谈判中提出涨价，已有客户愿意接受。\", \"verify\": \"存储器 +1.40%/+8.7亿\"}, {\"arrow\": \"双向\", \"fgn\": 1, \"grp\": \"R37\", \"head\": \"LME伦铜涨超5% 财联社12月31日电，LME伦铜涨幅扩大，现涨5.06%，最新报12612.5美元/吨。\", \"ind\": [\"有色金属\"], \"link\": [\"供给扰动/美元→金属价→冶炼利润\"], \"lvl\": \"A\", \"n\": 3, \"pos\": [\"上游 资源\"], \"pushed\": false, \"stk\": [[\"601899\", \"紫金矿业\", 7.09], [\"603993\", \"洛阳钼业\", 10.03], [\"600362\", \"江西铜业\", 8.34], [\"000630\", \"铜陵有色\", 7.51], [\"000807\", \"云铝股份\", 1.95], [\"000933\", \"神火股份\", 1.35], [\"002532\", \"天山铝业\", 1.4], [\"601600\", \"中国铝业\", 2.25]], \"t\": \"10:47\", \"t2\": \"08:58\", \"theme\": \"有色/工业金属\", \"txt\": \"LME伦铜涨超5% 财联社12月31日电，LME伦铜涨幅扩大，现涨5.06%，最新报12612.5美元/吨。 金属铜概念异动拉升 金诚信逼近涨停 财联社12月31日电，金属铜概念异动拉升，金诚信逼近涨停，西部矿业、江西铜业、铜陵有色、北方铜业跟涨。消息面上，上期所沪铜主力合约直线拉升大涨6%，报97060元/吨。LME伦铜涨幅扩大，现涨5.06%，最新报12612.5美元/吨。 【外盘·Bloomberg】铜价将迎来 2022 年以来的首次年度下跌，结束动荡的一年\", \"verify\": \"有色金属 +3.67%/+35.7亿\"}, {\"arrow\": \"利多\", \"fgn\": 0, \"grp\": \"R24\", \"head\": \"受市场环境变化等多重因素影响 港股市场多只新股暂缓上市 财联社12月31日电，近期，港股市场再次出现多起新股在挂牌前夕暂缓上市的案例。12月28日，优艾智合机器人、精实测控同一天宣布，延迟全球发售与港股上市计划。据Liv\", \"ind\": [\"机器人\"], \"link\": [\"出货量→零部件国产化（谐波/行星滚柱丝杠）先受益\"], \"lvl\": \"B\", \"n\": 2, \"pos\": [\"上游 减速器/丝杠/电机 → 中游 本体 → 下游 场景\"], \"pushed\": false, \"stk\": [[\"002050\", \"三花智控\", 3.11], [\"601689\", \"拓普集团\", 5.11], [\"603728\", \"鸣志电器\", 0.9], [\"688017\", \"绿的谐波\", 5.4], [\"002472\", \"双环传动\", 5.36], [\"003021\", \"兆威机电\", 3.93], [\"603667\", \"五洲新春\", 7.16], [\"601100\", \"恒立液压\", 3.58]], \"t\": \"07:43\", \"t2\": \"09:05\", \"theme\": \"机器人/具身智能\", \"txt\": \"受市场环境变化等多重因素影响 港股市场多只新股暂缓上市 财联社12月31日电，近期，港股市场再次出现多起新股在挂牌前夕暂缓上市的案例。12月28日，优艾智合机器人、精实测控同一天宣布，延迟全球发售与港股上市计划。据LiveReport统计，2026年港股累计有9家公司在完成招股后延迟或终止上市。业内人士认为，这一现象并非单纯的企业“主动撤单”，而是新股破发概率上升、市场环境变化等多重因素共同作用的结果。与此同时，随着发行人更加谨慎地选择发行窗口，港股市场也有望从过去追求发行数量和融资规模，逐步转向更加重视企业质量与长期价值。 （证券时报） 独家｜吉利汽车具身机器人EvaBot 拟于2027年实现特定场景使用 财联社12月31日电，财联社记者独家获悉，吉利汽车集团12月30日召开内部战略解析会，披露围绕超级Eva在具身智能领域的三种智能形态。其中，EvaCar面向个人用户，是自主智能移动空间；EvaCab面向城市交通运营方，把定制车辆、运营平台、补能、维保和调度连成体系；EvaBot则是具身机器人，2027年将实现特定场景使用，在自有制造基地和门店跑通任务。此外，会上还披露吉利计划成立能源、电子、智能体三大产业军团，均为事业群级别，以加速从智能制造型企业进一步向AI科技型企业转变。 （财联社记者 刘阳）\", \"verify\": \"机器人执行器概念 +2.86%/+3.8亿\"}, {\"arrow\": \"双向\", \"fgn\": 0, \"grp\": \"R33\", \"head\": \"机构：2026年中国折叠屏手机销量预计达1044万台 同比下滑2% 《科创板日报》31日讯，据CINNO Research最新报告，2026年前三季度，中国折叠屏手机市场销量约704万台，同比下降18%；预计全年销量约1\", \"ind\": [\"消费电子\"], \"link\": [\"出货量→零组件（光学/结构件）\"], \"lvl\": \"B\", \"n\": 1, \"pos\": [\"下游 终端\"], \"pushed\": false, \"stk\": [[\"002475\", \"立讯精密\", 4.1], [\"002241\", \"歌尔股份\", 2.22], [\"300433\", \"蓝思科技\", 2.36], [\"002600\", \"领益智造\", 1.99], [\"002938\", \"鹏鼎控股\", 1.49], [\"601231\", \"环旭电子\", 2.37], [\"002273\", \"水晶光电\", 2.13], [\"300115\", \"长盈精密\", 15.49]], \"t\": \"08:17\", \"t2\": \"08:17\", \"theme\": \"消费电子\", \"txt\": \"机构：2026年中国折叠屏手机销量预计达1044万台 同比下滑2% 《科创板日报》31日讯，据CINNO Research最新报告，2026年前三季度，中国折叠屏手机市场销量约704万台，同比下降18%；预计全年销量约1044万台，同比下滑2%。随着苹果、华为年末新品集中上市，市场有望在四季度明显回暖。\", \"verify\": \"涨停 消费电子×2；消费电子代工 +2.79%/+10.7亿\"}, {\"arrow\": \"利多\", \"fgn\": 0, \"grp\": \"R22\", \"head\": \"中信证券：MATCH法案进一步收紧供给 光刻机供应链国产化加速 财联社12月31日电，中信证券研报称，光刻机是半导体制造中价值量和技术壁垒最高的设备之一，当前全球高端光刻机市场仍由海外厂商主导。随着国内晶圆厂持续扩产、国\", \"ind\": [\"半导体设备\"], \"link\": [\"晶圆厂扩产/国产化率→设备订单→零部件（阀门/静电吸盘）传导\"], \"lvl\": \"B\", \"n\": 2, \"pos\": [\"上游 零部件 → 中游 整机 → 下游 晶圆厂\"], \"pushed\": false, \"stk\": [[\"002371\", \"北方华创\", 0.06], [\"688012\", \"中微公司\", -0.51], [\"688072\", \"拓荆科技\", -0.73], [\"688037\", \"芯源微\", -0.29], [\"688120\", \"华海清科\", 2.28], [\"688082\", \"盛美上海\", 0.39], [\"300567\", \"精测电子\", -2.22], [\"300604\", \"长川科技\", -2.55]], \"t\": \"08:20\", \"t2\": \"09:31\", \"theme\": \"半导体设备\", \"txt\": \"中信证券：MATCH法案进一步收紧供给 光刻机供应链国产化加速 财联社12月31日电，中信证券研报称，光刻机是半导体制造中价值量和技术壁垒最高的设备之一，当前全球高端光刻机市场仍由海外厂商主导。随着国内晶圆厂持续扩产、国产光刻机及核心零部件技术不断突破，叠加MATCH法案有望进一步收紧浸没式光刻机进口通道，中信证券认为国产光刻机产业链有望加速由技术研发迈向规模化商业应用，整机、核心零部件及配套设备厂商有望持续受益。 我国牵头修订的锰矿铁含量测定国际标准发布 财联社12月31日电，据国家标准委消息，我国牵头修订的《锰矿石和锰精矿 铁含量的测定 火焰原子吸收光谱法》国际标准近日正式发布。该标准以中国、德国、俄罗斯、哈萨克斯坦等国14家检测机构协同试验验证结果为依据，多国专家携手参与修订工作，将为全球锰矿石和锰精矿贸易提供统一的技术支撑。 全球锰矿、锰精矿资源高度集中于海外，中国是全球最大的进口国。1990版《锰矿石和锰精矿 铁含量的测定 火焰原子吸收光谱法》国际标准在标准试样、试剂等方面与现代检测技术不相适应。本次修订，从整体结构和表述上进行了更新，试样使用量（99.99%铁）由4000克减少到2000克，试剂盐酸使用量由10毫升减少到6毫升，样品质量由1克减少到0.5克，同时对仪器及结果计算等表述进行完善，增加测试报告，精准检测锰矿石和锰精矿的铁含量。该标准将统一全球检测方法，降低检\", \"verify\": \"涨停 半导体×1；半导体设备概念 +0.93%/+3.9亿\"}, {\"arrow\": \"双向\", \"fgn\": 1, \"grp\": \"R16\", \"head\": \"国内商品期货早盘开盘 甲醇跌超3% 财联社12月31日电，国内商品期货早盘开盘，跌多涨少。甲醇跌超3%，沪银、原油跌超2%，沪锌、沪铝等跌超1%，纸浆、玻璃等小幅下跌；SS、焦煤等涨超1%，焦炭、沪铜等小幅上涨。\", \"ind\": [\"油气开采\", \"油服\"], \"link\": [\"油价↑→上游利润/油服资本开支↑，化工成本端↑\"], \"lvl\": \"B\", \"n\": 5, \"pos\": [\"上游 开采 → 中游 油服/炼化 → 下游 化工\"], \"pushed\": false, \"stk\": [[\"601857\", \"中国石油\", -0.69], [\"600028\", \"中国石化\", -1.0], [\"600938\", \"中国海油\", 0.29], [\"600256\", \"广汇能源\", 0.37], [\"600803\", \"新奥股份\", -1.09], [\"603619\", \"中曼石油\", 2.5], [\"600583\", \"海油工程\", -0.13], [\"600968\", \"海油发展\", -0.22]], \"t\": \"09:00\", \"t2\": \"10:12\", \"theme\": \"油气\", \"txt\": \"国内商品期货早盘开盘 甲醇跌超3% 财联社12月31日电，国内商品期货早盘开盘，跌多涨少。甲醇跌超3%，沪银、原油跌超2%，沪锌、沪铝等跌超1%，纸浆、玻璃等小幅下跌；SS、焦煤等涨超1%，焦炭、沪铜等小幅上涨。 布伦特原油期货涨幅扩大至1%，报85.98美元/桶。 国际油价快速走高 WTI原油期货涨超2% 财联社12月31日电，国际油价快速走高，WTI原油期货突破78美元/桶，日内涨2.17%。布伦特原油期货涨幅扩大至2%，报86.039美元/桶。 国际原油期货涨幅扩大至3% 财联社12月31日电，WTI原油期货日内涨3%，现报78.67美元/桶。布伦特原油期货日内涨3%，现报86.85美元/桶。 【外盘·Bloomberg】战争抑制需求，中国液化天然气进口量创八年新低\", \"verify\": \"无对应板块数据（可能今日未发酵）\"}, {\"arrow\": \"利多\", \"fgn\": 0, \"grp\": \"R42\", \"head\": \"横琴口岸年出入境澳门居民首破千万人次 财联社12月31日电，据珠海边检总站横琴边检站，今年以来，经横琴口岸出入境的澳门居民突破1000万人次，同比增长31.9%，占口岸客流总数的26.4%。这是横琴口岸开通以来，澳门居民\", \"ind\": [\"港口\", \"物流\"], \"link\": [\"通关便利→口岸/物流效率，弹性有限、多为情绪\"], \"lvl\": \"B\", \"n\": 1, \"pos\": [\"中游 流通\"], \"pushed\": false, \"stk\": [[\"000905\", \"厦门港务\", 1.84], [\"600755\", \"厦门国贸\", 0.19], [\"600057\", \"厦门象屿\", 0.17], [\"002163\", \"海南发展\", 1.15], [\"603069\", \"海汽集团\", 1.21], [\"600515\", \"海南机场\", 0.48], [\"002320\", \"海峡股份\", 0.4], [\"000507\", \"珠海港\", 0.68]], \"t\": \"10:20\", \"t2\": \"10:20\", \"theme\": \"区域/自贸\", \"txt\": \"横琴口岸年出入境澳门居民首破千万人次 财联社12月31日电，据珠海边检总站横琴边检站，今年以来，经横琴口岸出入境的澳门居民突破1000万人次，同比增长31.9%，占口岸客流总数的26.4%。这是横琴口岸开通以来，澳门居民年通关量首次突破1000万人次。 （大湾区之声）\", \"verify\": \"无对应板块数据（可能今日未发酵）\"}, {\"arrow\": \"利多\", \"fgn\": 0, \"grp\": \"R31\", \"head\": \"现货白银日内涨幅扩大至1%，报40.93美元/盎司。\", \"ind\": [\"黄金\"], \"link\": [\"实际利率↓→金价↑→矿企利润弹性\"], \"lvl\": \"B\", \"n\": 4, \"pos\": [\"上游 资源/冶炼\"], \"pushed\": false, \"stk\": [[\"600547\", \"山东黄金\", 0.92], [\"600489\", \"中金黄金\", 1.95], [\"600988\", \"赤峰黄金\", 1.45], [\"002155\", \"湖南黄金\", 1.67], [\"000975\", \"山金国际\", -2.11], [\"000603\", \"盛达资源\", 1.93], [\"000426\", \"兴业银锡\", 3.04], [\"601212\", \"白银有色\", 3.86]], \"t\": \"10:46\", \"t2\": \"10:53\", \"theme\": \"贵金属\", \"txt\": \"现货白银日内涨幅扩大至1%，报40.93美元/盎司。 现货白银价格突破41美元/盎司 财联社12月31日电，现货黄金价格涨0.70%，报3551.15美元/盎司；现货白银价格涨1.63%，报41.15美元/盎司。 现货白银日内涨幅扩大至2%，报41.33美元/盎司。 现货黄金日内涨幅扩大至1%，报3562.16美元/盎司。\", \"verify\": \"黄金概念 +2.63%/+35.6亿\"}], 10, 115]",
  "foreign": [
   {
-   "ts": 1798687373,
-   "t": "12-31 11:22",
+   "ts": 1798687580,
+   "t": "12-31 11:26",
    "src": "CNBC",
    "tt": "Crypto hack losses more than tripled to a record high in 2026 with overall theft at $10 billion",
    "u": "https://www.cnbc.com/2026/12/31/crypto-hack-losses-2026.html",
    "th": "加密/稳定币",
-   "zh": "2026年，加密货币黑客攻击损失增加两倍多，创历史新高，总被盗金额达100亿美元"
+   "zh": "2026 年加密货币黑客损失增加两倍多，创历史新高，盗窃总额达 100 亿美元"
+  },
+  {
+   "ts": 1798687104,
+   "t": "12-31 11:18",
+   "src": "Reuters",
+   "tt": "Judge rejects Google, Meta, TikTok bid to block California youth social media law",
+   "u": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPNDZ4SUZuNVJpdktKR3BHbEFOc3Y4dWFMeGJ4cFFKWVp3dWpVbGdGdlEyenpKSkZleTFMcDBCdWY3REtqNXByMjg4MF9CalAxejYxZUVaV1d2cXQzaVFSeDBFYzJZMy1rc2hhZmNtWDR3bFRkVDduMm11Tmx5TUR1UUpxTGw0SVFfbGJOMnoxb1o1X0FCUGUyZV9KMU8wTWVUbzY3Nm9yRkFveFo1NG5VOEV1LVRvd0VKR2c?oc=5",
+   "th": "",
+   "zh": "法官驳回谷歌、Meta、TikTok 阻止加州青少年社交媒体法的提议"
+  },
+  {
+   "ts": 1798686723,
+   "t": "12-31 11:12",
+   "src": "Bloomberg",
+   "tt": "All the Reasons the Dollar Kept Its Crown in 2026",
+   "u": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOZlhJdm5EMFh3eDZyOTAzTHRMclpzM2lzcEFwNTZDMmFwaDlvWDFlWEFuVFd5U0gwVVIzRF9ZTURGaTZMLUtaLWdEemIwX2lDOFhINUpQemh6alBabnlSUWtFSkNaQU9BQ3M5bGZtaUxfbWRibEw2VjBrRlFEbzE0U2hjOThsdVRqaEtlc3kzcGNSS092dTM3OVFMSFl5LXBLNlFkcDhB?oc=5",
+   "th": "",
+   "zh": "美元在 2026 年卫冕的所有原因"
+  },
+  {
+   "ts": 1798686241,
+   "t": "12-31 11:04",
+   "src": "Bloomberg",
+   "tt": "CoreWeave Readies for Another Dizzying Year in the AI Market",
+   "u": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPQTdZSVMxdUxiaDQzZGlldWIxZi1MdHhJc1hmTVVGbTN4QW10Q212T3RqWXFzTFJjN0JGajl2S1V4cE04MXZDNk5VYTZmNG9hUEZtRW5Yc0MyNkdzNVNzcFdEVFp4aTVibnBGenloUjVQcXUxRzZiZlhoNDZvYzg1TU1weFMwZ1FjTnZ4c3Jsc0N2enZQOThyZjJOT1VIQ2pYMWozbEV6dFU1N081YlZLdA?oc=5",
+   "th": "人工智能",
+   "zh": "CoreWeave 准备迎接人工智能市场又一个令人眼花缭乱的一年"
+  },
+  {
+   "ts": 1798685542,
+   "t": "12-31 10:52",
+   "src": "Bloomberg",
+   "tt": "Copper Spikes After US Announces Tariffs on Imports of the Metal",
+   "u": "https://www.bloomberg.com/news/articles/2026-12-31/copper-spikes-after-us-announces-tariffs-on-imports-of-the-metal",
+   "th": "出口管制/实体清单",
+   "zh": "美国宣布对金属进口征收关税后铜价飙升"
   },
   {
    "ts": 1798684973,
@@ -21,271 +61,231 @@
    "zh": "中国工厂活动连续第三个月萎缩"
   },
   {
+   "ts": 1798684613,
+   "t": "12-31 10:36",
+   "src": "Reuters",
+   "tt": "EXCLUSIVE: Anthropic saw unsuccessful hacking attempts around same time as Google AI breach, person says",
+   "u": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNX05MT29RcFNrRTZMVUxnZ1FTaTdaSnJVZFU3UVdwU0xqdUNmUVF6OU5Md3Q4aTBGU2dueVJNNGpkSEpMM3VNOWNZUUk5emltUXZnNzVnSkNNZzdKdUZHY1hna2p1UHA3VTd3MVEteVFIWW1XMUxac01qWnJ2a0ZpbjhLWlFtRTdheXJNcVhHdFdJOThEZlNKOU1jeS0xb2NGNHVMYjBTZ2p3Sm9ESFRzNmxFYmJ2eUs2aDNhQ1hlMG1MNlQwcDRKTlBGdnBZRUFyRGc?oc=5",
+   "th": "人工智能",
+   "zh": "独家报道：据知情人士透露，与谷歌 AI 漏洞几乎同时发生，Anthropic 也遭遇了不成功的黑客攻击"
+  },
+  {
+   "ts": 1798684609,
+   "t": "12-31 10:36",
+   "src": "Reuters",
+   "tt": "Yemen's Houthis threaten Riyadh commercial tower as Saudi Arabia intercepts missile",
+   "u": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQelY3ekpEWW5ONGNwVEZyalMzcEJRVVJveXhOSXJKZV96VC1aTm82a3cydGdSZ0NJV182SEt0LURKR0haRm9GVzJNeTNqUVV3TkZoYmNiNlNuZm84U01kWFpvdHptUnFSek9qNEd0VTdvaHhBMHRaLUVTeGZJLW5PeWdZRk5GLTZESFAxeDNPemxHTGFlSjhmMVRyTFZRWElPNFQtTVRCUi1LMjhZZHFhd1VMTUZTcnpwcXUxazBZTWFjWVE?oc=5",
+   "th": "地缘冲突/军事打击",
+   "zh": "沙特阿拉伯拦截导弹，也门胡塞武装威胁利雅得商业塔"
+  },
+  {
+   "ts": 1798684417,
+   "t": "12-31 10:33",
+   "src": "Bloomberg",
+   "tt": "India Rupee Posts Longest Losing Streak in 25 Years on Dollar Demand",
+   "u": "https://www.bloomberg.com/news/newsletters/2026-12-31/india-rupee-posts-longest-losing-streak-in-25-years-on-dollar-demand",
+   "th": "",
+   "zh": "印度卢比因美元需求出现25年来最长连续下跌"
+  },
+  {
+   "ts": 1798683544,
+   "t": "12-31 10:19",
+   "src": "Bloomberg",
+   "tt": "Taiwan’s Lai Urges Military to Better Prepare to Counter China",
+   "u": "https://www.bloomberg.com/news/articles/2026-12-31/taiwan-s-lai-urges-military-to-better-prepare-to-counter-china",
+   "th": "",
+   "zh": "台湾赖昌星敦促军方做好对抗中国的准备"
+  },
+  {
+   "ts": 1798683180,
+   "t": "12-31 10:13",
+   "src": "Bloomberg",
+   "tt": "California Floods Surge Before Fierce El Niño Storm Hits LA",
+   "u": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNd1lSWm1GNGVJZkI5aENRLU9CS1laeG1JY1VkTlpPdS04RjlvUHhnMnZ0cnlvdTlHUUhiTUdoWkRuNkVpeG1sTWU2YXJrVkRXc0VtYi05RXhGVUgyQ2FHdmxrb0RuR2tsRHdSSXJSMk43NEEwSDkwbi1PT0ZGUHh3UlFvRFU0MVdHaWhKdG1hOGVRU0dMT0lIQlZLT2JycENERGR0b2FDa2dkZW1PMGd1ZVhmRQ?oc=5",
+   "th": "",
+   "zh": "在猛烈的厄尔尼诺风暴袭击洛杉矶之前，加州洪水激增"
+  },
+  {
+   "ts": 1798683145,
+   "t": "12-31 10:12",
+   "src": "Bloomberg",
+   "tt": "China’s LNG Imports Set For Eight-Year Low as War Curbs Demand",
+   "u": "https://www.bloomberg.com/news/articles/2026-12-31/china-s-lng-imports-set-for-eight-year-low-as-war-curbs-demand",
+   "th": "",
+   "zh": "战争抑制需求，中国液化天然气进口量创八年新低"
+  },
+  {
+   "ts": 1798682003,
+   "t": "12-31 09:53",
+   "src": "Reuters",
+   "tt": "Panama sentences ex-president Martinelli to 10 years in prison for Odebrecht case",
+   "u": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPZXhiYWV2VWNKcDZmRkZDQjgxWm9VY1ZxZzBELTBkaVk1ZFVNR1JUQUlDejFUTXVqRUlUSFhGSHVfZGNZN0hUb1U0dGZ6cnZlWHUxSWpVNlZlTXhOcWtjQ194My1wRXFlZWwtTGx3YmRpRFNSYU4tSkhnbzBxRnZrTTM2VmhqcGI2Zm5qaWFHSjdUUTJZMXkxS0hDTHM1dDZES01hQUdpcWlFNDZNWFhHUkc1Qmp2cm8?oc=5",
+   "th": "",
+   "zh": "巴拿马因奥德布雷希特案判处前总统马蒂内利 10 年监禁"
+  },
+  {
+   "ts": 1798681920,
+   "t": "12-31 09:52",
+   "src": "Bloomberg",
+   "tt": "Malaysia’s UMNO Delays Decision on Future in Anwar Government",
+   "u": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNMm4xR2Y0dGVNOEtNUzlQOWEtVm9RaUpVZDd1S0hUc2JGc3VJaG9wLW5ZY2ladWJLOGRpbzFVTF9iZFkyY3FlZVI0MkxXcnlpc2F2cEQ3eTNjbl9NQkJBbm1jczV1cFU4cC1CYm02SG5MdUJIOUo2QnFKMTJySUhFMGZRY0ptT0U1dWswYTY4V0h2aHprZ1NuYXdESVViSHZhV19DVlpLUFd2RFRJMTFuNlVR?oc=5",
+   "th": "",
+   "zh": "马来西亚巫统推迟对安瓦尔政府未来的决定"
+  },
+  {
+   "ts": 1798681741,
+   "t": "12-31 09:49",
+   "src": "Reuters",
+   "tt": "New Mexico Epstein report exposes missed chances to investigate abuse",
+   "u": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQMnVibmVBVmVBZnNXSGtHUGpKaEM1N24tWm5PejZFRm1mMzM2TUlMZ0hXaDZ4TV9OUjZFX0NsRDdlYnI4TVd1dmpydU8wb0V4eG5oWHVrdG9kQUpud2N5NlJOTEZKei1TaHpUT1d0WlFGUXVXMURfd1k4RXNuX0c4c3kxOFdnS3dRVTdPSWtVTFRkd0ozS3NoQWprVm9YanJkNzFqWXQydkpnUWxWRWNiNVVrZGR5OTY0R0tV?oc=5",
+   "th": "",
+   "zh": "新墨西哥州爱泼斯坦报告揭露错失调查虐待行为的机会"
+  },
+  {
+   "ts": 1798681622,
+   "t": "12-31 09:47",
+   "src": "Reuters",
+   "tt": "Flood, avalanche warnings posted as California braces for year-end storms",
+   "u": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNVkdGTjJ5R1pTLUpISFFLUGIydy12dlpGSktfT3VLUWt2VERIU25UWGVPTm1hMGN5QXp0M2p1dmRhRWt0R1lQYjhMdFBBYnVDVC1fNlh2dXlZVVFKTERGVGVfMmRQSWJRVURnemwwemZ5VkkyMXdlQXJjc0l4a3hycDd5VkhTYU9Sb3drRWswck9udXY4bHE3NjBGdWFoOUlDZ1Qyb1JWQmdjV08td3NzNDM5cnpPMmpONjJmai0wSUs3TUc1Zmc2THVR?oc=5",
+   "th": "",
+   "zh": "加利福尼亚州发布洪水和雪崩警告，准备迎接年底风暴"
+  },
+  {
+   "ts": 1798681270,
+   "t": "12-31 09:41",
+   "src": "Reuters",
+   "tt": "After weeks of speculation, NSA identifies vulnerable cryptographic algorithms",
+   "u": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNSTBJX2ZXMGRDYXhKYzdJbGZqUHYxdDlpb083cVZNVWlSRzlObWltOVRjam5wVW1NYmZiWTRlZFRUUnRkQ1E0S3dCalJOa3c2M0R0VnhsSlJ5YWloeTFBSnNFd2JsSnFrUUNGczJuNjhkN01fSDNfN0JMU1hpZGQwbmZPYWoxOEVfWWF4dGlKYWFZQjlSekRrT3J0LWdaaTBqSklEWHBKdDB4WEJ0WW9pNWZ6VlVKU3IzQ3pFQUJSMUxIelQ2R1E?oc=5",
+   "th": "加密/稳定币",
+   "zh": "经过数周的猜测，美国国家安全局确定了易受攻击的加密算法"
+  },
+  {
+   "ts": 1798680442,
+   "t": "12-31 09:27",
+   "src": "Reuters",
+   "tt": "Tournament of Roses Parade in Pasadena, California, canceled for New Year's Day",
+   "u": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPQklnWTV2SlhqQTNsMDJYRm5SNWtkdHlYMEhiOWpHVlZMQzZabnJzUGZLb3AwZ01lZkh3dGFsazdVUHpTTm5YSHcxZ3RuUWp5QW5zcHAzd1B1OS1PYWpjR0Jqcm1wbUYzay1FRktrdld1M193NXRtRVFodmZlSDNDcnp3T2g3Y2RoWTBSMk9tV2M1MlY2UmoybFNQNUFwd1Q3RFRnMl9QWFRLUHlya3Bkdw?oc=5",
+   "th": "",
+   "zh": "加利福尼亚州帕萨迪纳玫瑰花车游行取消元旦"
+  },
+  {
+   "ts": 1798680180,
+   "t": "12-31 09:23",
+   "src": "Bloomberg",
+   "tt": "Bitcoin Reclaims $50,000 on Signs of Consensus on New Security",
+   "u": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPZ3JVbXpEc1RiNEdRTEFNbngwMEJoaVlpb01qVDI2NGpvLW9lM1hac3dldEZZZ204SDBYajROYVFXSm8tQnVqamdUbGhaN2hMYzEtWjJvNUtaRWVhQmJxMHNTVTIwME1WLVhNaGs2NmkwbDFibE9YbGR5cEdkTktULUU5aTBHWDlXZklJX3JOc25HZ3ZZRHF3VGJDSk04RGtfNExHU2hDMTFtbWxHMGplRERB?oc=5",
+   "th": "加密/稳定币",
+   "zh": "新安全措施达成共识，比特币重回 50,000 美元"
+  },
+  {
+   "ts": 1798678783,
+   "t": "12-31 08:59",
+   "src": "Reuters",
+   "tt": "Trump vetoes amendment to infrastructure bill as Democrats ready to control Congress",
+   "u": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOaTBmaUxLdVItaXd1YVpCRGRNTjlIWWlVREpIeTFkMk9LMXhMTlU0bTh4ZXpQcTlzN3ZLaWd4Z1lXMGFINmg1VjV4aUxodVpMTXNqN0ZrbXhsc1hOM0YzZldDQVhNaUFKcHY4OHpQNkpGdjA4V3VPdS1YTkpXQmg4c2R5R0E1YzhIRlhLRlpkVVhkZ0tla0dacWRUb1RTd1VPR3BKVjdmeWhET3gtZzY0NHJsSkdxMUhVb3FjbG95TlBReXhFenhn?oc=5",
+   "th": "",
+   "zh": "特朗普否决基础设施法案修正案，民主党准备控制国会"
+  },
+  {
+   "ts": 1798678735,
+   "t": "12-31 08:58",
+   "src": "Bloomberg",
+   "tt": "Copper to Cap Turbulent Year With First Annual Drop Since 2022",
+   "u": "https://www.bloomberg.com/news/articles/2026-12-31/copper-to-cap-turbulent-year-with-first-annual-drop-since-2022",
+   "th": "",
+   "zh": "铜价将迎来 2022 年以来的首次年度下跌，结束动荡的一年"
+  },
+  {
+   "ts": 1798678066,
+   "t": "12-31 08:47",
+   "src": "Reuters",
+   "tt": "Australia's Woolworths loses $647 million in sales to cyberattacks, recovery underway",
+   "u": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPRmh0RTVPN2N6VF95Rm55SlJkX09fd2dDZllrV3RUZlVheDJQSVB5QlZHMzkteFBrNkxBd21jX0M3RXZzNlBJT0tNV2lwTEFJQ0pNRGtqZWZHMEtHSUlTdVl1UXFkVDRrUGFSUjB2a0YwVGhJcHFxT0F6WDNYRzBibndkRWlLa0tJRWJGZmMwRlIxOXRmUmhKaHpGZmJZM2MxRVlTRFV6VWVsd25IYzI4NmRVbi0wM3FMb3FDMnU4NzBjeG5u?oc=5",
+   "th": "",
+   "zh": "澳大利亚 Woolworths 因网络攻击损失 6.47 亿美元销售额，目前正在恢复中"
+  },
+  {
    "ts": 1798676653,
    "t": "12-31 08:24",
    "src": "CNBC",
    "tt": "Inside India newsletter: Gold’s worst drop since 2013 puts India’s booming loan industry at risk",
    "u": "https://www.cnbc.com/2026/12/31/india-gold-loan-bain-blackstone.html",
    "th": "",
-   "zh": "Inside India通讯：黄金价格创2013年以来最大跌幅，印度蓬勃发展的贷款业面临风险"
+   "zh": "印度内部通讯：黄金自 2013 年以来最严重的跌幅使印度蓬勃发展的贷款行业面临风险"
   },
   {
-   "ts": 1798672394,
-   "t": "12-31 07:13",
-   "src": "CNBC",
-   "tt": "This tiny Asian country is set to be the first to fly tourists in air taxis",
-   "u": "https://www.cnbc.com/2026/12/31/sri-lanka-tourism-air-taxis-ehang-china.html",
+   "ts": 1798676608,
+   "t": "12-31 08:23",
+   "src": "Bloomberg",
+   "tt": "The US Benchmark Yield Is Set to End the Year at 25-Year Peak",
+   "u": "https://www.bloomberg.com/news/articles/2026-12-31/the-us-benchmark-yield-is-set-to-end-the-year-at-25-year-peak",
    "th": "",
-   "zh": "这个小小的亚洲国家将成为首个让游客乘坐空中出租车的国家"
+   "zh": "美国基准收益率今年年底将达到 25 年来的最高点"
   },
   {
-   "ts": 1798669299,
-   "t": "12-31 06:21",
-   "src": "CNBC",
-   "tt": "Snap agrees to pay up to $500 million in settlement with state AGs over child social media use",
-   "u": "https://www.cnbc.com/2026/12/30/snap-to-pay-up-to-500-million-in-settlement-child-social-media-use.html",
-   "th": "",
-   "zh": "Snap同意向各州总检察长支付高达5亿美元的和解金，以解决儿童使用社交媒体的问题"
-  },
-  {
-   "ts": 1798665467,
-   "t": "12-31 05:17",
-   "src": "CNBC",
-   "tt": "Short-term Treasury yields inch lower as investors assess Fed minutes",
-   "u": "https://www.cnbc.com/2026/12/30/us-treasurys-bonds-yields.html",
+   "ts": 1798676531,
+   "t": "12-31 08:22",
+   "src": "Bloomberg",
+   "tt": "Gold Set for Worst Year Since 2013 as War and Rate Hikes Bite",
+   "u": "https://www.bloomberg.com/news/articles/2026-12-31/gold-set-for-worst-year-since-2013-as-war-and-rate-hikes-bite",
    "th": "美联储/利率",
-   "zh": "随着投资者评估美联储会议纪要，短期国债收益率小幅走低"
+   "zh": "战争和加息加剧，金价将迎来 2013 年以来最糟糕的一年"
   },
   {
-   "ts": 1798660069,
-   "t": "12-31 03:47",
-   "src": "CNBC",
-   "tt": "Prediction market traders are split on rate outlook for 2027",
-   "u": "https://www.cnbc.com/2026/12/30/prediction-market-traders-are-split-on-rate-outlook-for-2027.html",
+   "ts": 1798675519,
+   "t": "12-31 08:05",
+   "src": "Reuters",
+   "tt": "Houthis say they attacked four Saudi sites after tanker struck at Aramco refinery",
+   "u": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQOVF1VjB6Skp6NGtCUVhWZ0NkQ3NqZmxVYkNpYUVXb1dGNGUxM1MwcnllcXc1cHRFSkpIbkcyWGtpMkRjc2x2NDh0bEE3NVFYQ1BhYmZ1cVl1LU00cjFjQ1hqS1FRbUxZZTc5NTdvQTlxalRYOEpBdlVLZHdMXzVTUmtCQ2hoaXQtMVlQVGo4Y1lpdEpMR08yeWNfYkNZVnBsa1pWTXpkVHNhWHFzYVQwYmhWZ2JoTFBNcFUyZjln?oc=5",
    "th": "",
-   "zh": "预测市场交易员对 2027 年利率展望存在分歧"
-  },
-  {
-   "ts": 1798659821,
-   "t": "12-31 03:43",
-   "src": "CNBC",
-   "tt": "Fed officials see more rate hikes ahead, with some open to bigger moves, minutes show",
-   "u": "https://www.cnbc.com/2026/12/30/fed-officials-see-more-rate-hikes-ahead-with-some-open-to-bigger-moves-minutes-show.html",
-   "th": "美联储/利率",
-   "zh": "会议纪要显示，美联储官员认为未来将有更多次加息，一些官员倾向于更大幅度的加息。"
-  },
-  {
-   "ts": 1798659806,
-   "t": "12-31 03:43",
-   "src": "CNBC",
-   "tt": "Elon Musk disputes a New York Times article that's pressuring SpaceX stock",
-   "u": "https://www.cnbc.com/investingclub/2026/12/30/elon-musk-disputes-a-new-york-times-article-thats-pressuring-spacex-stock.html",
-   "th": "",
-   "zh": "埃隆·马斯克对一篇令SpaceX股价承压的《纽约时报》文章提出质疑"
-  },
-  {
-   "ts": 1798655055,
-   "t": "12-31 02:24",
-   "src": "CNBC",
-   "tt": "Google says the Gemini hack was material. It hasn’t said why",
-   "u": "https://www.cnbc.com/2026/12/30/google-says-the-gemini-hack-was-material-it-hasnt-said-why.html",
-   "th": "",
-   "zh": "谷歌表示，Gemini 被黑客攻击是一件重大事件。但未说明原因"
-  },
-  {
-   "ts": 1798654478,
-   "t": "12-31 02:14",
-   "src": "CNBC",
-   "tt": "In-person career fairs in the age of AI: Why college kids will wait hours to talk to a human",
-   "u": "https://www.cnbc.com/make-it/2026/12/30/gen-z-college-career-fairs.html",
-   "th": "",
-   "zh": "人工智能时代的线下招聘会：为什么大学生愿意排队数小时只为与真人交谈"
-  },
-  {
-   "ts": 1798652368,
-   "t": "12-31 01:39",
-   "src": "CNBC",
-   "tt": "Restaurant bankruptcies hit record high in 2026",
-   "u": "https://www.cnbc.com/2026/12/30/restaurant-bankruptcies-2026.html",
-   "th": "",
-   "zh": "2026 年餐厅破产数创历史新高"
-  },
-  {
-   "ts": 1798648740,
-   "t": "12-31 00:39",
-   "src": "CNBC",
-   "tt": "Trump says patience with 'Cuban dictatorship is not unlimited' as UN chief condemns American strikes",
-   "u": "https://www.cnbc.com/2026/12/30/us-cuba-attack-trump-un.html",
-   "th": "地缘冲突/军事打击",
-   "zh": "特朗普表示对“古巴独裁政权”的耐心“并非无限”，而联合国秘书长则谴责美国的袭击。"
-  },
-  {
-   "ts": 1798648548,
-   "t": "12-31 00:35",
-   "src": "CNBC",
-   "tt": "How Trump is wielding Venezuela's oil to push for regime change in Cuba",
-   "u": "https://www.cnbc.com/2026/12/30/trump-cuba-attack-venezuela-oil.html",
-   "th": "",
-   "zh": "特朗普如何利用委内瑞拉的石油来推动古巴的政权更迭"
-  },
-  {
-   "ts": 1798639651,
-   "t": "12-30 22:07",
-   "src": "CNBC",
-   "tt": "After years of waiting, some rare disease patients got first treatments this year",
-   "u": "https://www.cnbc.com/2026/12/30/some-rare-disease-patients-got-first-approved-treatments-this-year.html",
-   "th": "",
-   "zh": "经过多年的等待，一些罕见病患者今年终于接受了首次治疗"
-  },
-  {
-   "ts": 1798638533,
-   "t": "12-30 21:48",
-   "src": "CNBC",
-   "tt": "Trump's Cuba strikes raise stakes for Rubio in 2028",
-   "u": "https://www.cnbc.com/2026/12/30/trump-cuba-rubio-vance-2028-republican-megadonors.html",
-   "th": "地缘冲突/军事打击",
-   "zh": "特朗普对古巴的打击增加了鲁比奥在2028年竞选的风险"
-  },
-  {
-   "ts": 1798637611,
-   "t": "12-30 21:33",
-   "src": "CNBC",
-   "tt": "Oracle lines up to $15.7 billion from Broadcom for OpenAI chips, report says",
-   "u": "https://www.cnbc.com/2026/12/30/oracle-broadcom-financing-openai-chips.html",
-   "th": "人工智能",
-   "zh": "据报道，甲骨文将从博通获得高达157亿美元的OpenAI芯片订单"
-  },
-  {
-   "ts": 1798637109,
-   "t": "12-30 21:25",
-   "src": "CNBC",
-   "tt": "Bombshell court ruling takes down one of crypto’s hottest trades",
-   "u": "https://www.cnbc.com/2026/12/30/bombshell-court-ruling-takes-down-one-of-cryptos-hottest-trades.html",
-   "th": "加密/稳定币",
-   "zh": "法院的爆炸性裁决叫停了加密货币领域最热门的交易之一"
-  },
-  {
-   "ts": 1798631000,
-   "t": "12-30 19:43",
-   "src": "CNBC",
-   "tt": "Wall Street looks for clues on next rate hike",
-   "u": "https://www.cnbc.com/2026/12/30/briefing-room-fed-reserve-minutes-rates.html",
-   "th": "美联储/利率",
-   "zh": "华尔街正在寻找下一次加息的线索"
-  },
-  {
-   "ts": 1798626669,
-   "t": "12-30 18:31",
-   "src": "CNBC",
-   "tt": "Claude Desktop privacy backlash tests Anthropic’s safety pitch",
-   "u": "https://www.cnbc.com/2026/12/30/anthropic-claude-privacy-backlash.html",
-   "th": "",
-   "zh": "Claude Desktop的隐私问题反弹考验着Anthropic的安全宣传"
-  },
-  {
-   "ts": 1798625620,
-   "t": "12-30 18:13",
-   "src": "CNBC",
-   "tt": "From diamonds to wine, luxury investments are in a downturn — but 'emotional dividends' are paying out",
-   "u": "https://www.cnbc.com/2026/12/30/luxury-collectibles-investment-emotional-yield.html",
-   "th": "",
-   "zh": "从钻石到葡萄酒，奢侈品投资正处于低迷期——但“情感红利”正在兑现"
-  },
-  {
-   "ts": 1798617023,
-   "t": "12-30 15:50",
-   "src": "CNBC",
-   "tt": "Asian bank cyberattacks led to $20 million in unauthorized transfers. Customers could face longer waits",
-   "u": "https://www.cnbc.com/2026/12/30/asia-bank-cyberattacks-transfer-delays.html",
-   "th": "",
-   "zh": "亚洲银行遭遇网络攻击，导致 2000 万美元的未经授权转账。客户可能需要等待更长时间"
-  },
-  {
-   "ts": 1798613075,
-   "t": "12-30 14:44",
-   "src": "CNBC",
-   "tt": "The boldest bitcoin predictions for 2027 are in — from $25,000 to $150,000",
-   "u": "https://www.cnbc.com/2026/12/30/bitcoin-price-predictions-2027.html",
-   "th": "加密/稳定币",
-   "zh": "2027年最大胆的比特币价格预测出炉——从2.5万美元到15万美元不等"
-  },
-  {
-   "ts": 1798606287,
-   "t": "12-30 12:51",
-   "src": "CNBC",
-   "tt": "China's stock market is headed for its worst year since 2022. Here’s what to expect in 2027",
-   "u": "https://www.cnbc.com/2026/12/30/china-stock-slump-ai-2027.html",
-   "th": "",
-   "zh": "中国股市正走向 2022 年以来的最差年份。以下是 2027 年的预期情况"
-  },
-  {
-   "ts": 1798583098,
-   "t": "12-30 06:24",
-   "src": "CNBC",
-   "tt": "Anthropic ends Claude data collection test from desktops after privacy backlash",
-   "u": "https://www.cnbc.com/2026/12/29/anthropic-claude-desktop-fraud-test-privacy-backlash.html",
-   "th": "",
-   "zh": "在隐私问题引发强烈反弹后，Anthropic终止了从台式电脑上收集Claude数据的测试"
-  },
-  {
-   "ts": 1798581223,
-   "t": "12-30 05:53",
-   "src": "CNBC",
-   "tt": "House Democrats call Musk, Amodei, Altman, Zuckerberg to testify in February",
-   "u": "https://www.cnbc.com/2026/12/29/house-democrats-ai-hearing-musk-altman-zuckerberg.html",
-   "th": "",
-   "zh": "众议院民主党人召集马斯克、阿莫代、奥特曼、扎克伯格于2月出庭作证"
+   "zh": "胡塞武装称，在沙特阿美炼油厂油轮遇袭后，他们袭击了沙特的四个地点"
   }
  ],
- "total": 112,
- "clusters": 16,
- "unmatched": 10,
  "counts": {
-  "S": 4,
+  "S": 5,
   "A": 5,
-  "B": 7
+  "B": 6
  },
  "items": [
   {
    "grp": "FED",
    "lvl": "S",
    "t": "07:00",
-   "t2": "10:28",
-   "n": 3,
+   "t2": "08:22",
+   "n": 4,
    "theme": "美联储/通胀",
    "head": "韩国12月CPI同比增长2.9%，预估为2.7%。",
-   "txt": "韩国12月CPI同比增长2.9%，预估为2.7%。 韩国央行预计核心通胀率将在一段时间内保持高位。 Fundstrat预计美联储政策转松 标普500明年上看8900点 财联社12月31日电，Fundstrat联合创始人兼研究主管Tom Lee在近期致客户报告中表示，他预计2027年市场的重要主题之一，将是美联储脱离“鹰派极值”立场，甚至可能转为鸽派，并将标普500指数的年底目标设在8900点，较原文发稿时水平高约20%。",
+   "txt": "韩国12月CPI同比增长2.9%，预估为2.7%。 韩国央行预计核心通胀率将在一段时间内保持高位。 Fundstrat预计美联储政策转松 标普500明年上看8900点 财联社12月31日电，Fundstrat联合创始人兼研究主管Tom Lee在近期致客户报告中表示，他预计2027年市场的重要主题之一，将是美联储脱离“鹰派极值”立场，甚至可能转为鸽派，并将标普500指数的年底目标设在8900点，较原文发稿时水平高约20%。 【外盘·Bloomberg】战争和加息加剧，金价将迎来 2013 年以来最糟糕的一年",
    "ind": [
     "黄金",
     "成长股"
    ],
    "arrow": "双向",
-   "verify": "黄金概念 +2.37%/+31.8亿",
    "stk": [
     [
      "600547",
      "山东黄金",
-     0.67
+     0.92
     ],
     [
      "600489",
      "中金黄金",
-     1.8
+     1.95
     ],
     [
      "601899",
      "紫金矿业",
-     6.96
+     7.09
     ],
     [
      "000603",
      "盛达资源",
-     2.01
+     1.93
     ],
     [
      "600988",
      "赤峰黄金",
-     0.88
+     1.45
     ],
     [
      "002155",
@@ -293,12 +293,86 @@
      1.67
     ]
    ],
-   "fgn": 0,
+   "fgn": 1,
+   "verify": "黄金概念 +2.63%/+35.6亿",
    "pos": [
     "宏观（无风险利率）"
    ],
    "link": [
     "通胀韧性→降息预期下调→金价受压、成长估值分母↑"
+   ],
+   "pushed": false
+  },
+  {
+   "grp": "GEO",
+   "lvl": "S",
+   "t": "08:32",
+   "t2": "11:26",
+   "n": 7,
+   "theme": "古巴/镍钴供应＋地缘冲突/军事打击",
+   "head": "古巴副外长：目前古美没有进行谈判 财联社12月31日电，古巴副外长德科西奥12月30日表示，目前古巴和美国之间没有进行谈判，也没有结构化的对话进程。德科西奥在社交媒体上表示，古美双方有过沟通，这种沟通一直存在，也很自然，",
+   "txt": "古巴副外长：目前古美没有进行谈判 财联社12月31日电，古巴副外长德科西奥12月30日表示，目前古巴和美国之间没有进行谈判，也没有结构化的对话进程。德科西奥在社交媒体上表示，古美双方有过沟通，这种沟通一直存在，也很自然，因为古巴愿意通过对话解决分歧。美军28日凌晨对古巴发动空袭。古巴国家主席迪亚斯-卡内尔同日表示，美国声称古巴对其国家安全构成威胁的说法纯属捏造。美国总统特朗普29日称，美国国务卿鲁比奥正与古巴代表谈判，进展“非常顺利”。 （新华社） 特朗普称已就军事打击古巴致函美国会 财联社12月31日电，据美国方面当地时间12月30日消息，美国总统特朗普已就对古巴发动军事打击致函国会，称这些打击“有限、审慎且经过策划”。 （央视新闻） 俄乌第二轮临时停火开始生效 财联社12月31日电，记者获悉，当地时间12月31日凌晨，俄罗斯国防部发布公告称，自莫斯科时间2026年12月31日0时1分至2027年1月2日0时1分，俄军在特别军事行动的整条交火线上实施为期48小时的停火。俄国防部强调，如果乌军违反停火规定，或企图对俄罗斯境内的居民点和设施实施打击，俄军将作出相应回应。此前，俄乌曾宣布于岁末年初停火三次，此次停火是相关安排中的第二轮。 （CCTV国际时讯） 古巴国家主席批评阿根廷和哥伦比亚政府支持美对古动武 财联社12月31日电，古巴国家主席迪亚斯-卡内尔在接受采访时，批评阿根廷和哥",
+   "ind": [
+    "镍",
+    "钴",
+    "有色金属",
+    "军工",
+    "油气",
+    "黄金",
+    "航运"
+   ],
+   "arrow": "双向",
+   "stk": [
+    [
+     "603799",
+     "华友钴业",
+     3.5
+    ],
+    [
+     "300618",
+     "寒锐钴业",
+     2.59
+    ],
+    [
+     "002340",
+     "格林美",
+     1.71
+    ],
+    [
+     "603993",
+     "洛阳钼业",
+     10.03
+    ],
+    [
+     "600711",
+     "盛屯矿业",
+     8.47
+    ],
+    [
+     "000060",
+     "中金岭南",
+     3.3
+    ],
+    [
+     "600490",
+     "鹏欣资源",
+     3.87
+    ],
+    [
+     "600760",
+     "中航沈飞",
+     1.17
+    ]
+   ],
+   "fgn": 3,
+   "verify": "有色金属 +3.67%/+35.7亿；涨停 军工电子×3；军工 +2.23%/+32.9亿；黄金概念 +2.63%/+35.6亿；航运概念 +0.45%/-1.7亿",
+   "pos": [
+    "上游资源（古巴镍钴，全球储量约 5%，Moa 镍矿）",
+    "事件驱动（不落产业链，属风险溢价）"
+   ],
+   "link": [
+    "供应扰动→镍价↑→三元前驱体/不锈钢成本↑；钴价联动",
+    "风险溢价↑→军工/黄金↑、原油与运价↑；对制造业成本与风险偏好是逆风"
    ],
    "pushed": false
   },
@@ -317,27 +391,26 @@
     "券商"
    ],
    "arrow": "利多",
-   "verify": "银行 -1.87%/-14.2亿；房地产 -0.02%/-2.4亿；参股券商 +0.87%/+2.0亿",
    "stk": [
     [
      "600036",
      "招商银行",
-     -1.08
+     -1.35
     ],
     [
      "002142",
      "宁波银行",
-     -1.51
+     -1.81
     ],
     [
      "600919",
      "江苏银行",
-     -2.53
+     -2.6
     ],
     [
      "601838",
      "成都银行",
-     -1.46
+     -1.87
     ],
     [
      "300059",
@@ -357,10 +430,11 @@
     [
      "002244",
      "滨江集团",
-     -0.85
+     -0.61
     ]
    ],
    "fgn": 0,
+   "verify": "银行 -2.04%/-15.0亿；房地产 +0.04%/-2.3亿；参股券商 +0.90%/+2.2亿",
    "pos": [
     "资金面（非产业链）"
    ],
@@ -373,8 +447,8 @@
    "grp": "R3",
    "lvl": "S",
    "t": "10:51",
-   "t2": "10:56",
-   "n": 3,
+   "t2": "10:52",
+   "n": 6,
    "theme": "关税",
    "head": "国务院关税税则委员会发布公告调整对原产于加拿大的部分进口商品加征关税措施 财联社12月31日电，据财政部官网，为落实中加两国领导人深圳会晤达成的重要共识，根据《中华人民共和国关税法》、《中华人民共和国海关法》、《中华人民",
    "txt": "国务院关税税则委员会发布公告调整对原产于加拿大的部分进口商品加征关税措施 财联社12月31日电，据财政部官网，为落实中加两国领导人深圳会晤达成的重要共识，根据《中华人民共和国关税法》、《中华人民共和国海关法》、《中华人民共和国对外贸易法》等法律法规和国际法基本原则，国务院关税税则委员会发布公告，自2027年1月1日至2028年12月31日，调整《国务院关税税则委员会关于对原产于加拿大的部分进口商品加征关税的公告》（税委会公告2025年第3号）规定的加征关税措施，继续不加征对原产于加拿大的油渣饼、豌豆加征的100%关税以及对原产于加拿大的龙虾、蟹加征的25%关税，不加征对原产于加拿大的海参、象拔蚌等软体动物、部分小虾及对虾、部分猪肉、部分鱼加征的25%关税。 本次中加调整双边加征关税措施，有利于进一步深化中加经贸合作，更好实现互利共赢。 商务部新闻发言人就调整对加拿大反歧视措施答记者问 财联社12月31日电，商务部新闻发言人就调整对加拿大反歧视措施答记者问。问：我们注意到，近日加拿大延长和扩大了对华部分钢铝产品加征关税豁免措施，随后商务部也发布了调整对加拿大反歧视措施的公告。能否介绍相关情况？ 答：依据《中华人民共和国对外贸易法》相关规定，商务部于2024年9月26日就加拿大对华相关限制性措施发起反歧视调查，并于2025年3月8日发布裁定公告，宣布对加采取加征关税的反歧视措施。202",
@@ -384,27 +458,26 @@
     "家电"
    ],
    "arrow": "双向",
-   "verify": "无对应板块数据（可能今日未发酵）",
    "stk": [
     [
      "600448",
      "华纺股份",
-     0.55
+     0.0
     ],
     [
      "000726",
      "鲁  泰Ａ",
-     0.33
+     0.16
     ],
     [
      "603558",
      "健盛集团",
-     0.62
+     0.71
     ],
     [
      "002083",
      "孚日股份",
-     -0.5
+     -0.38
     ],
     [
      "002705",
@@ -414,20 +487,21 @@
     [
      "002444",
      "巨星科技",
-     0.81
+     0.78
     ],
     [
      "603338",
      "浙江鼎力",
-     -0.42
+     -0.33
     ],
     [
      "603129",
      "春风动力",
-     0.15
+     0.38
     ]
    ],
-   "fgn": 0,
+   "fgn": 1,
+   "verify": "无对应板块数据（可能今日未发酵）",
    "pos": [
     "下游出口（成本/订单转移）"
    ],
@@ -449,7 +523,6 @@
     "光伏"
    ],
    "arrow": "双向",
-   "verify": "光伏概念 +1.27%/+13.8亿",
    "stk": [
     [
      "601012",
@@ -464,22 +537,22 @@
     [
      "300274",
      "阳光电源",
-     1.21
+     1.27
     ],
     [
      "002459",
      "晶澳科技",
-     2.54
+     2.75
     ],
     [
      "002129",
      "TCL中环",
-     2.8
+     3.09
     ],
     [
      "603806",
      "福斯特",
-     0.46
+     0.37
     ],
     [
      "601865",
@@ -489,10 +562,11 @@
     [
      "600732",
      "爱旭股份",
-     2.54
+     2.44
     ]
    ],
    "fgn": 0,
+   "verify": "光伏概念 +1.34%/+14.2亿",
    "pos": [
     "上游 硅料/玻璃 → 中游 硅片/电池 → 下游 组件/电站"
    ],
@@ -505,27 +579,26 @@
    "grp": "R25",
    "lvl": "A",
    "t": "07:39",
-   "t2": "11:00",
-   "n": 4,
+   "t2": "08:47",
+   "n": 6,
    "theme": "网络安全",
    "head": "Anthropic首席执行官称在本周网络攻击中没有失守 财联社12月31日电，Anthropic首席执行官达里奥·阿莫代伊发帖称，“我们在本周的网络攻击中没有被攻破”，Anthropic的安全防护能力需要“在不久的将来大",
-   "txt": "Anthropic首席执行官称在本周网络攻击中没有失守 财联社12月31日电，Anthropic首席执行官达里奥·阿莫代伊发帖称，“我们在本周的网络攻击中没有被攻破”，Anthropic的安全防护能力需要“在不久的将来大大加强”。 网络安全概念涨势扩大 三六零等十余股涨停 财联社12月31日电，网络安全概念涨势扩大，天融信走出12天7板，三六零、国芯科技、紫光股份、南天信息等多股涨停，众诚科技、盛邦安全、奇安信均涨超14%。 深成指涨逾1% 上涨个股超4300只 财联社12月31日电，指数走强，深成指拉升涨逾1.01%，沪指涨0.15%，创业板指涨0.67%，网络安全、信创、影视传媒等板块指数涨幅居前，沪深京三市超4300股上涨。 创业板指、科创50双双涨逾1% 网络安全方向持续领涨 财联社12月31日电，指数走强，创业板指、科创50均涨逾1%，沪指涨0.36%，深成指涨1.37%，网络安全、信创、工业金属板块领涨，沪深京三市上涨个股超4700只。",
+   "txt": "Anthropic首席执行官称在本周网络攻击中没有失守 财联社12月31日电，Anthropic首席执行官达里奥·阿莫代伊发帖称，“我们在本周的网络攻击中没有被攻破”，Anthropic的安全防护能力需要“在不久的将来大大加强”。 网络安全概念涨势扩大 三六零等十余股涨停 财联社12月31日电，网络安全概念涨势扩大，天融信走出12天7板，三六零、国芯科技、紫光股份、南天信息等多股涨停，众诚科技、盛邦安全、奇安信均涨超14%。 深成指涨逾1% 上涨个股超4300只 财联社12月31日电，指数走强，深成指拉升涨逾1.01%，沪指涨0.15%，创业板指涨0.67%，网络安全、信创、影视传媒等板块指数涨幅居前，沪深京三市超4300股上涨。 创业板指、科创50双双涨逾1% 网络安全方向持续领涨 财联社12月31日电，指数走强，创业板指、科创50均涨逾1%，沪指涨0.36%，深成指涨1.37%，网络安全、信创、工业金属板块领涨，沪深京三市上涨个股超4700只。 【外盘·Reuters】独家报道：据知情人士透露，与谷歌 AI 漏洞几乎同时发生，Anthropic 也遭遇了不成功的黑客攻击 【外盘·Reuters】澳大利亚 Woolworths 因网络攻击损失 6.47 亿美元销售额，目前正在恢复中",
    "ind": [
     "网络安全",
     "数据安全"
    ],
    "arrow": "利多",
-   "verify": "网络安全 +5.53%/+85.1亿",
    "stk": [
     [
      "688489",
      "三未信安",
-     8.88
+     9.95
     ],
     [
      "002439",
      "启明星辰",
-     4.93
+     5.45
     ],
     [
      "688561",
@@ -535,12 +608,12 @@
     [
      "300454",
      "深信服",
-     9.78
+     9.98
     ],
     [
      "688023",
      "安恒信息",
-     11.9
+     12.03
     ],
     [
      "002212",
@@ -555,10 +628,11 @@
     [
      "300579",
      "数字认证",
-     10.3
+     10.46
     ]
    ],
-   "fgn": 0,
+   "fgn": 2,
+   "verify": "网络安全 +5.67%/+85.1亿",
    "pos": [
     "中游 设备/软件 → 下游 政企（合规驱动）"
    ],
@@ -580,50 +654,50 @@
     "稀土永磁"
    ],
    "arrow": "利多",
-   "verify": "稀土永磁 +1.00%/-2.7亿",
    "stk": [
     [
      "600111",
      "北方稀土",
-     0.94
+     0.67
     ],
     [
      "000831",
      "中国稀土",
-     0.07
+     0.0
     ],
     [
      "600392",
      "盛和资源",
-     -0.34
+     -0.75
     ],
     [
      "600259",
      "中稀有色",
-     -0.1
+     -0.22
     ],
     [
      "600549",
      "厦门钨业",
-     1.88
+     2.09
     ],
     [
      "300748",
      "金力永磁",
-     1.39
+     1.23
     ],
     [
      "000970",
      "中科三环",
-     0.52
+     0.31
     ],
     [
      "600366",
      "宁波韵升",
-     -0.1
+     -0.29
     ]
    ],
    "fgn": 0,
+   "verify": "稀土永磁 +1.04%/-2.4亿",
    "pos": [
     "上游 冶炼 → 中游 磁材 → 下游 电机/军工"
    ],
@@ -647,22 +721,21 @@
     "电源设备"
    ],
    "arrow": "利多",
-   "verify": "液冷概念 +2.18%/+40.2亿",
    "stk": [
     [
      "000977",
      "浪潮信息",
-     3.06
+     3.24
     ],
     [
      "603019",
      "中科曙光",
-     1.53
+     1.86
     ],
     [
      "601138",
      "工业富联",
-     0.68
+     0.74
     ],
     [
      "000938",
@@ -672,25 +745,26 @@
     [
      "688256",
      "寒武纪",
-     -1.66
+     -1.59
     ],
     [
      "688041",
      "海光信息",
-     -2.08
+     -1.68
     ],
     [
      "300442",
      "润泽科技",
-     2.46
+     2.62
     ],
     [
      "300383",
      "光环新网",
-     3.75
+     3.64
     ]
    ],
    "fgn": 0,
+   "verify": "液冷概念 +2.27%/+39.4亿",
    "pos": [
     "上游 电力/冷却 → 中游 服务器/芯片 → 下游 云厂"
    ],
@@ -712,50 +786,50 @@
     "存储"
    ],
    "arrow": "双向",
-   "verify": "存储器 +1.23%/+8.2亿",
    "stk": [
     [
      "603986",
      "兆易创新",
-     0.72
+     0.81
     ],
     [
      "300223",
      "君正股份",
-     0.86
+     0.99
     ],
     [
      "688008",
      "澜起科技",
-     0.76
+     1.03
     ],
     [
      "301308",
      "江波龙",
-     0.64
+     0.78
     ],
     [
      "688525",
      "佰维存储",
-     1.31
+     1.21
     ],
     [
      "001309",
      "德明利",
-     0.04
+     0.17
     ],
     [
      "300475",
      "香农芯创",
-     -1.01
+     -0.8
     ],
     [
      "688766",
      "普冉股份",
-     0.01
+     0.17
     ]
    ],
    "fgn": 0,
+   "verify": "存储器 +1.40%/+8.7亿",
    "pos": [
     "上游 晶圆/颗粒 → 中游 模组 → 下游 服务器/消费"
    ],
@@ -768,46 +842,45 @@
    "grp": "R37",
    "lvl": "A",
    "t": "10:47",
-   "t2": "10:51",
-   "n": 2,
+   "t2": "08:58",
+   "n": 3,
    "theme": "有色/工业金属",
    "head": "LME伦铜涨超5% 财联社12月31日电，LME伦铜涨幅扩大，现涨5.06%，最新报12612.5美元/吨。",
-   "txt": "LME伦铜涨超5% 财联社12月31日电，LME伦铜涨幅扩大，现涨5.06%，最新报12612.5美元/吨。 金属铜概念异动拉升 金诚信逼近涨停 财联社12月31日电，金属铜概念异动拉升，金诚信逼近涨停，西部矿业、江西铜业、铜陵有色、北方铜业跟涨。消息面上，上期所沪铜主力合约直线拉升大涨6%，报97060元/吨。LME伦铜涨幅扩大，现涨5.06%，最新报12612.5美元/吨。",
+   "txt": "LME伦铜涨超5% 财联社12月31日电，LME伦铜涨幅扩大，现涨5.06%，最新报12612.5美元/吨。 金属铜概念异动拉升 金诚信逼近涨停 财联社12月31日电，金属铜概念异动拉升，金诚信逼近涨停，西部矿业、江西铜业、铜陵有色、北方铜业跟涨。消息面上，上期所沪铜主力合约直线拉升大涨6%，报97060元/吨。LME伦铜涨幅扩大，现涨5.06%，最新报12612.5美元/吨。 【外盘·Bloomberg】铜价将迎来 2022 年以来的首次年度下跌，结束动荡的一年",
    "ind": [
     "有色金属"
    ],
    "arrow": "双向",
-   "verify": "有色金属 +3.53%/+32.0亿",
    "stk": [
     [
      "601899",
      "紫金矿业",
-     6.96
+     7.09
     ],
     [
      "603993",
      "洛阳钼业",
-     9.95
+     10.03
     ],
     [
      "600362",
      "江西铜业",
-     7.71
+     8.34
     ],
     [
      "000630",
      "铜陵有色",
-     6.81
+     7.51
     ],
     [
      "000807",
      "云铝股份",
-     1.85
+     1.95
     ],
     [
      "000933",
      "神火股份",
-     1.21
+     1.35
     ],
     [
      "002532",
@@ -817,10 +890,11 @@
     [
      "601600",
      "中国铝业",
-     2.12
+     2.25
     ]
    ],
-   "fgn": 0,
+   "fgn": 1,
+   "verify": "有色金属 +3.67%/+35.7亿",
    "pos": [
     "上游 资源"
    ],
@@ -842,50 +916,50 @@
     "机器人"
    ],
    "arrow": "利多",
-   "verify": "机器人执行器概念 +2.76%/+3.7亿",
    "stk": [
     [
      "002050",
      "三花智控",
-     2.81
+     3.11
     ],
     [
      "601689",
      "拓普集团",
-     5.14
+     5.11
     ],
     [
      "603728",
      "鸣志电器",
-     0.8
+     0.9
     ],
     [
      "688017",
      "绿的谐波",
-     5.39
+     5.4
     ],
     [
      "002472",
      "双环传动",
-     5.34
+     5.36
     ],
     [
      "003021",
      "兆威机电",
-     3.79
+     3.93
     ],
     [
      "603667",
      "五洲新春",
-     6.94
+     7.16
     ],
     [
      "601100",
      "恒立液压",
-     3.42
+     3.58
     ]
    ],
    "fgn": 0,
+   "verify": "机器人执行器概念 +2.86%/+3.8亿",
    "pos": [
     "上游 减速器/丝杠/电机 → 中游 本体 → 下游 场景"
    ],
@@ -907,22 +981,21 @@
     "消费电子"
    ],
    "arrow": "双向",
-   "verify": "涨停 消费电子×2；消费电子代工 +2.77%/+10.9亿",
    "stk": [
     [
      "002475",
      "立讯精密",
-     4.13
+     4.1
     ],
     [
      "002241",
      "歌尔股份",
-     2.36
+     2.22
     ],
     [
      "300433",
      "蓝思科技",
-     2.27
+     2.36
     ],
     [
      "002600",
@@ -932,7 +1005,7 @@
     [
      "002938",
      "鹏鼎控股",
-     1.0
+     1.49
     ],
     [
      "601231",
@@ -942,15 +1015,16 @@
     [
      "002273",
      "水晶光电",
-     2.23
+     2.13
     ],
     [
      "300115",
      "长盈精密",
-     15.57
+     15.49
     ]
    ],
    "fgn": 0,
+   "verify": "涨停 消费电子×2；消费电子代工 +2.79%/+10.7亿",
    "pos": [
     "下游 终端"
    ],
@@ -972,50 +1046,50 @@
     "半导体设备"
    ],
    "arrow": "利多",
-   "verify": "涨停 半导体×1；半导体设备概念 +0.76%/+3.6亿",
    "stk": [
     [
      "002371",
      "北方华创",
-     -0.72
+     0.06
     ],
     [
      "688012",
      "中微公司",
-     -0.72
+     -0.51
     ],
     [
      "688072",
      "拓荆科技",
-     -1.42
+     -0.73
     ],
     [
      "688037",
      "芯源微",
-     -1.66
+     -0.29
     ],
     [
      "688120",
      "华海清科",
-     2.07
+     2.28
     ],
     [
      "688082",
      "盛美上海",
-     0.24
+     0.39
     ],
     [
      "300567",
      "精测电子",
-     -2.59
+     -2.22
     ],
     [
      "300604",
      "长川科技",
-     -3.25
+     -2.55
     ]
    ],
    "fgn": 0,
+   "verify": "涨停 半导体×1；半导体设备概念 +0.93%/+3.9亿",
    "pos": [
     "上游 零部件 → 中游 整机 → 下游 晶圆厂"
    ],
@@ -1025,118 +1099,44 @@
    "pushed": false
   },
   {
-   "grp": "GEO",
-   "lvl": "B",
-   "t": "08:32",
-   "t2": "09:20",
-   "n": 3,
-   "theme": "古巴/镍钴供应＋地缘冲突/军事打击",
-   "head": "古巴副外长：目前古美没有进行谈判 财联社12月31日电，古巴副外长德科西奥12月30日表示，目前古巴和美国之间没有进行谈判，也没有结构化的对话进程。德科西奥在社交媒体上表示，古美双方有过沟通，这种沟通一直存在，也很自然，",
-   "txt": "古巴副外长：目前古美没有进行谈判 财联社12月31日电，古巴副外长德科西奥12月30日表示，目前古巴和美国之间没有进行谈判，也没有结构化的对话进程。德科西奥在社交媒体上表示，古美双方有过沟通，这种沟通一直存在，也很自然，因为古巴愿意通过对话解决分歧。美军28日凌晨对古巴发动空袭。古巴国家主席迪亚斯-卡内尔同日表示，美国声称古巴对其国家安全构成威胁的说法纯属捏造。美国总统特朗普29日称，美国国务卿鲁比奥正与古巴代表谈判，进展“非常顺利”。 （新华社） 俄乌第二轮临时停火开始生效 财联社12月31日电，记者获悉，当地时间12月31日凌晨，俄罗斯国防部发布公告称，自莫斯科时间2026年12月31日0时1分至2027年1月2日0时1分，俄军在特别军事行动的整条交火线上实施为期48小时的停火。俄国防部强调，如果乌军违反停火规定，或企图对俄罗斯境内的居民点和设施实施打击，俄军将作出相应回应。此前，俄乌曾宣布于岁末年初停火三次，此次停火是相关安排中的第二轮。 （CCTV国际时讯） 古巴国家主席批评阿根廷和哥伦比亚政府支持美对古动武 财联社12月31日电，古巴国家主席迪亚斯-卡内尔在接受采访时，批评阿根廷和哥伦比亚政府在联合国安理会紧急会议上支持美国对古巴采取军事行动。迪亚斯-卡内尔表示，出席安理会会议的多数国家代表谴责了美国对古巴的军事打击，而阿根廷和哥伦比亚政府却站在美国一边。他指责两国政府为",
-   "ind": [
-    "镍",
-    "钴",
-    "有色金属",
-    "军工",
-    "油气",
-    "黄金",
-    "航运"
-   ],
-   "arrow": "双向",
-   "verify": "有色金属 +3.53%/+32.0亿；涨停 军工电子×3；军工 +2.22%/+32.4亿；黄金概念 +2.37%/+31.8亿；航运概念 +0.44%/-1.8亿",
-   "stk": [
-    [
-     "603799",
-     "华友钴业",
-     3.37
-    ],
-    [
-     "300618",
-     "寒锐钴业",
-     2.45
-    ],
-    [
-     "002340",
-     "格林美",
-     1.71
-    ],
-    [
-     "603993",
-     "洛阳钼业",
-     9.95
-    ],
-    [
-     "600711",
-     "盛屯矿业",
-     8.6
-    ],
-    [
-     "000060",
-     "中金岭南",
-     3.3
-    ],
-    [
-     "600490",
-     "鹏欣资源",
-     3.66
-    ],
-    [
-     "600760",
-     "中航沈飞",
-     1.15
-    ]
-   ],
-   "fgn": 0,
-   "pos": [
-    "上游资源（古巴镍钴，全球储量约 5%，Moa 镍矿）",
-    "事件驱动（不落产业链，属风险溢价）"
-   ],
-   "link": [
-    "供应扰动→镍价↑→三元前驱体/不锈钢成本↑；钴价联动",
-    "风险溢价↑→军工/黄金↑、原油与运价↑；对制造业成本与风险偏好是逆风"
-   ],
-   "pushed": false
-  },
-  {
    "grp": "R16",
    "lvl": "B",
    "t": "09:00",
-   "t2": "09:25",
-   "n": 4,
+   "t2": "10:12",
+   "n": 5,
    "theme": "油气",
    "head": "国内商品期货早盘开盘 甲醇跌超3% 财联社12月31日电，国内商品期货早盘开盘，跌多涨少。甲醇跌超3%，沪银、原油跌超2%，沪锌、沪铝等跌超1%，纸浆、玻璃等小幅下跌；SS、焦煤等涨超1%，焦炭、沪铜等小幅上涨。",
-   "txt": "国内商品期货早盘开盘 甲醇跌超3% 财联社12月31日电，国内商品期货早盘开盘，跌多涨少。甲醇跌超3%，沪银、原油跌超2%，沪锌、沪铝等跌超1%，纸浆、玻璃等小幅下跌；SS、焦煤等涨超1%，焦炭、沪铜等小幅上涨。 布伦特原油期货涨幅扩大至1%，报85.98美元/桶。 国际油价快速走高 WTI原油期货涨超2% 财联社12月31日电，国际油价快速走高，WTI原油期货突破78美元/桶，日内涨2.17%。布伦特原油期货涨幅扩大至2%，报86.039美元/桶。 国际原油期货涨幅扩大至3% 财联社12月31日电，WTI原油期货日内涨3%，现报78.67美元/桶。布伦特原油期货日内涨3%，现报86.85美元/桶。",
+   "txt": "国内商品期货早盘开盘 甲醇跌超3% 财联社12月31日电，国内商品期货早盘开盘，跌多涨少。甲醇跌超3%，沪银、原油跌超2%，沪锌、沪铝等跌超1%，纸浆、玻璃等小幅下跌；SS、焦煤等涨超1%，焦炭、沪铜等小幅上涨。 布伦特原油期货涨幅扩大至1%，报85.98美元/桶。 国际油价快速走高 WTI原油期货涨超2% 财联社12月31日电，国际油价快速走高，WTI原油期货突破78美元/桶，日内涨2.17%。布伦特原油期货涨幅扩大至2%，报86.039美元/桶。 国际原油期货涨幅扩大至3% 财联社12月31日电，WTI原油期货日内涨3%，现报78.67美元/桶。布伦特原油期货日内涨3%，现报86.85美元/桶。 【外盘·Bloomberg】战争抑制需求，中国液化天然气进口量创八年新低",
    "ind": [
     "油气开采",
     "油服"
    ],
    "arrow": "双向",
-   "verify": "无对应板块数据（可能今日未发酵）",
    "stk": [
     [
      "601857",
      "中国石油",
-     -0.61
+     -0.69
     ],
     [
      "600028",
      "中国石化",
-     -0.83
+     -1.0
     ],
     [
      "600938",
      "中国海油",
-     0.19
+     0.29
     ],
     [
      "600256",
      "广汇能源",
-     0.25
+     0.37
     ],
     [
      "600803",
      "新奥股份",
-     -0.87
+     -1.09
     ],
     [
      "603619",
@@ -1146,15 +1146,16 @@
     [
      "600583",
      "海油工程",
-     0.26
+     -0.13
     ],
     [
      "600968",
      "海油发展",
-     -0.44
+     -0.22
     ]
    ],
-   "fgn": 0,
+   "fgn": 1,
+   "verify": "无对应板块数据（可能今日未发酵）",
    "pos": [
     "上游 开采 → 中游 油服/炼化 → 下游 化工"
    ],
@@ -1177,7 +1178,6 @@
     "物流"
    ],
    "arrow": "利多",
-   "verify": "无对应板块数据（可能今日未发酵）",
    "stk": [
     [
      "000905",
@@ -1197,12 +1197,12 @@
     [
      "002163",
      "海南发展",
-     0.76
+     1.15
     ],
     [
      "603069",
      "海汽集团",
-     1.11
+     1.21
     ],
     [
      "600515",
@@ -1212,15 +1212,16 @@
     [
      "002320",
      "海峡股份",
-     0.2
+     0.4
     ],
     [
      "000507",
      "珠海港",
-     0.45
+     0.68
     ]
    ],
    "fgn": 0,
+   "verify": "无对应板块数据（可能今日未发酵）",
    "pos": [
     "中游 流通"
    ],
@@ -1233,31 +1234,30 @@
    "grp": "R31",
    "lvl": "B",
    "t": "10:46",
-   "t2": "08:24",
-   "n": 5,
+   "t2": "10:53",
+   "n": 4,
    "theme": "贵金属",
    "head": "现货白银日内涨幅扩大至1%，报40.93美元/盎司。",
-   "txt": "现货白银日内涨幅扩大至1%，报40.93美元/盎司。 现货白银价格突破41美元/盎司 财联社12月31日电，现货黄金价格涨0.70%，报3551.15美元/盎司；现货白银价格涨1.63%，报41.15美元/盎司。 现货白银日内涨幅扩大至2%，报41.33美元/盎司。 现货黄金日内涨幅扩大至1%，报3562.16美元/盎司。 【外盘·CNBC】Inside India通讯：黄金价格创2013年以来最大跌幅，印度蓬勃发展的贷款业面临风险",
+   "txt": "现货白银日内涨幅扩大至1%，报40.93美元/盎司。 现货白银价格突破41美元/盎司 财联社12月31日电，现货黄金价格涨0.70%，报3551.15美元/盎司；现货白银价格涨1.63%，报41.15美元/盎司。 现货白银日内涨幅扩大至2%，报41.33美元/盎司。 现货黄金日内涨幅扩大至1%，报3562.16美元/盎司。",
    "ind": [
     "黄金"
    ],
    "arrow": "利多",
-   "verify": "黄金概念 +2.37%/+31.8亿",
    "stk": [
     [
      "600547",
      "山东黄金",
-     0.67
+     0.92
     ],
     [
      "600489",
      "中金黄金",
-     1.8
+     1.95
     ],
     [
      "600988",
      "赤峰黄金",
-     0.88
+     1.45
     ],
     [
      "002155",
@@ -1267,25 +1267,26 @@
     [
      "000975",
      "山金国际",
-     -2.55
+     -2.11
     ],
     [
      "000603",
      "盛达资源",
-     2.01
+     1.93
     ],
     [
      "000426",
      "兴业银锡",
-     2.79
+     3.04
     ],
     [
      "601212",
      "白银有色",
-     3.38
+     3.86
     ]
    ],
-   "fgn": 1,
+   "fgn": 0,
+   "verify": "黄金概念 +2.63%/+35.6亿",
    "pos": [
     "上游 资源/冶炼"
    ],
