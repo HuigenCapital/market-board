@@ -1,7 +1,16 @@
 {
  "date": "2026-12-31",
- "updated": "20:00",
+ "updated": "20:15",
  "foreign": [
+  {
+   "ts": 1798718401,
+   "t": "12-31 20:00",
+   "src": "CNBC",
+   "tt": "You may qualify for more student loan assistance at work in 2027. Here's how",
+   "u": "https://www.cnbc.com/2026/12/31/employer-student-loan-repayment-benefits-2027.html",
+   "th": "",
+   "zh": "您可能在 2027 年有资格获得更多的学生贷款援助。具体方式如下"
+  },
   {
    "ts": 1798716120,
    "t": "12-31 19:22",
@@ -226,20 +235,11 @@
    "u": "https://www.cnbc.com/2026/12/30/briefing-room-fed-reserve-minutes-rates.html",
    "th": "美联储/利率",
    "zh": "华尔街正在寻找下一次加息的线索"
-  },
-  {
-   "ts": 1798626669,
-   "t": "12-30 18:31",
-   "src": "CNBC",
-   "tt": "Claude Desktop privacy backlash tests Anthropic’s safety pitch",
-   "u": "https://www.cnbc.com/2026/12/30/anthropic-claude-privacy-backlash.html",
-   "th": "",
-   "zh": "Claude Desktop的隐私问题反弹考验着Anthropic的安全宣传"
   }
  ],
- "total": 416,
+ "total": 419,
  "clusters": 24,
- "unmatched": 62,
+ "unmatched": 64,
  "counts": {
   "S": 7,
   "A": 9,
