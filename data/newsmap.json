@@ -1,7 +1,16 @@
 {
  "date": "2026-12-31",
- "updated": "21:15",
+ "updated": "21:30",
  "foreign": [
+  {
+   "ts": 1798723685,
+   "t": "12-31 21:28",
+   "src": "CNBC",
+   "tt": "Nike: Just buy it — for less, says Mike Khouw",
+   "u": "https://www.cnbc.com/2026/12/31/nike-just-buy-it-for-less-says-mike-khouw.html",
+   "th": "",
+   "zh": "耐克：迈克·考说，就买吧——而且更便宜"
+  },
   {
    "ts": 1798722675,
    "t": "12-31 21:11",
@@ -226,18 +235,9 @@
    "u": "https://www.cnbc.com/2026/12/30/oracle-broadcom-financing-openai-chips.html",
    "th": "人工智能",
    "zh": "据报道，甲骨文将从博通获得高达157亿美元的OpenAI芯片订单"
-  },
-  {
-   "ts": 1798631000,
-   "t": "12-30 19:43",
-   "src": "CNBC",
-   "tt": "Wall Street looks for clues on next rate hike",
-   "u": "https://www.cnbc.com/2026/12/30/briefing-room-fed-reserve-minutes-rates.html",
-   "th": "美联储/利率",
-   "zh": "华尔街正在寻找下一次加息的线索"
   }
  ],
- "total": 440,
+ "total": 442,
  "clusters": 24,
  "unmatched": 67,
  "counts": {
