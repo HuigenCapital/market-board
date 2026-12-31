@@ -1,251 +1,701 @@
 {
  "date": "2026-12-31",
- "updated": "00:13",
- "total": 0,
- "clusters": 0,
- "unmatched": 0,
- "sig": "[[], 0, 0]",
+ "updated": "08:28",
+ "total": 24,
+ "clusters": 7,
+ "unmatched": 1,
+ "sig": "[[{\"arrow\": \"双向\", \"fgn\": 0, \"grp\": \"FED\", \"head\": \"韩国12月CPI同比增长2.9%，预估为2.7%。\", \"ind\": [\"黄金\", \"成长股\"], \"link\": [\"通胀韧性→降息预期下调→金价受压、成长估值分母↑\"], \"lvl\": \"S\", \"n\": 2, \"pos\": [\"宏观（无风险利率）\"], \"pushed\": false, \"stk\": [[\"600547\", \"山东黄金\", 0.34], [\"600489\", \"中金黄金\", 1.72], [\"601899\", \"紫金矿业\", 1.39], [\"000603\", \"盛达资源\", 0.57], [\"600988\", \"赤峰黄金\", -0.51], [\"002155\", \"湖南黄金\", 0.52]], \"t\": \"07:00\", \"t2\": \"08:02\", \"theme\": \"美联储/通胀\", \"txt\": \"韩国12月CPI同比增长2.9%，预估为2.7%。 韩国央行预计核心通胀率将在一段时间内保持高位。\", \"verify\": \"黄金概念 +0.09%/+5.0亿\"}, {\"arrow\": \"利多\", \"fgn\": 1, \"grp\": \"R21\", \"head\": \"中信建投：稀土管理罚则公布 战略价值继续强化 财联社12月31日电，中信建投研报称，近日工信部公布《〈稀土管理条例〉设定的相关行政处罚事项裁量权基准表》，第一次对六类违规行为的罚则细节公布了可计算的处罚标准，是稀土行业管\", \"ind\": [\"稀土永磁\"], \"link\": [\"配额/出口管制→价格与磁材毛利\"], \"lvl\": \"A\", \"n\": 2, \"pos\": [\"上游 冶炼 → 中游 磁材 → 下游 电机/军工\"], \"pushed\": false, \"stk\": [[\"600111\", \"北方稀土\", 2.09], [\"000831\", \"中国稀土\", 1.0], [\"600392\", \"盛和资源\", 5.64], [\"600259\", \"中稀有色\", 2.88], [\"600549\", \"厦门钨业\", 3.11], [\"300748\", \"金力永磁\", -2.26], [\"000970\", \"中科三环\", -1.72], [\"600366\", \"宁波韵升\", -2.17]], \"t\": \"07:56\", \"t2\": \"07:23\", \"theme\": \"稀土\", \"txt\": \"中信建投：稀土管理罚则公布 战略价值继续强化 财联社12月31日电，中信建投研报称，近日工信部公布《〈稀土管理条例〉设定的相关行政处罚事项裁量权基准表》，第一次对六类违规行为的罚则细节公布了可计算的处罚标准，是稀土行业管控限严的进一步细化。据百川数据，1-11月我国稀土出口呈现量减价增现象，出口量减少8.5%，出口金额增长40.8%，其中氧化铽、氧化钇出口分别同比减少72%、37%，氧化镝、氧化镥、氧化铕则因2025年基数过小原因，出口分别同比增长15%、27%、8564%。美国MATCH法案加剧大国博弈，稀土仍是焦点之一，关注稀土战略价值及投资机会。国内稀土产业整合继续，头部企业将受益于整合之后带来的协同效应。 【外盘·Bloomberg】矿业首席执行官表示，中美稀土争端存在“多米诺骨牌效应”\", \"verify\": \"稀土永磁 -0.27%/+11.5亿\"}, {\"arrow\": \"利多\", \"fgn\": 0, \"grp\": \"R25\", \"head\": \"Anthropic首席执行官称在本周网络攻击中没有失守 财联社12月31日电，Anthropic首席执行官达里奥·阿莫代伊发帖称，“我们在本周的网络攻击中没有被攻破”，Anthropic的安全防护能力需要“在不久的将来大\", \"ind\": [\"网络安全\", \"数据安全\"], \"link\": [\"攻击事件→排查→合规预算→密码机/安全设备订单\"], \"lvl\": \"B\", \"n\": 1, \"pos\": [\"中游 设备/软件 → 下游 政企（合规驱动）\"], \"pushed\": false, \"stk\": [[\"688489\", \"三未信安\", 7.98], [\"002439\", \"启明星辰\", 10.02], [\"688561\", \"奇安信-U\", 5.1], [\"300454\", \"深信服\", 0.27], [\"688023\", \"安恒信息\", -3.71], [\"002212\", \"天融信\", 1.76], [\"003029\", \"吉大正元\", 10.02], [\"300579\", \"数字认证\", 2.63]], \"t\": \"07:39\", \"t2\": \"07:39\", \"theme\": \"网络安全\", \"txt\": \"Anthropic首席执行官称在本周网络攻击中没有失守 财联社12月31日电，Anthropic首席执行官达里奥·阿莫代伊发帖称，“我们在本周的网络攻击中没有被攻破”，Anthropic的安全防护能力需要“在不久的将来大大加强”。\", \"verify\": \"网络安全 -1.23%/-4.9亿\"}, {\"arrow\": \"利多\", \"fgn\": 0, \"grp\": \"R24\", \"head\": \"受市场环境变化等多重因素影响 港股市场多只新股暂缓上市 财联社12月31日电，近期，港股市场再次出现多起新股在挂牌前夕暂缓上市的案例。12月28日，优艾智合机器人、精实测控同一天宣布，延迟全球发售与港股上市计划。据Liv\", \"ind\": [\"机器人\"], \"link\": [\"出货量→零部件国产化（谐波/行星滚柱丝杠）先受益\"], \"lvl\": \"B\", \"n\": 1, \"pos\": [\"上游 减速器/丝杠/电机 → 中游 本体 → 下游 场景\"], \"pushed\": false, \"stk\": [[\"002050\", \"三花智控\", -3.32], [\"601689\", \"拓普集团\", -3.37], [\"603728\", \"鸣志电器\", -4.19], [\"688017\", \"绿的谐波\", -6.53], [\"002472\", \"双环传动\", -2.17], [\"003021\", \"兆威机电\", -6.78], [\"603667\", \"五洲新春\", -5.62], [\"601100\", \"恒立液压\", -1.59]], \"t\": \"07:43\", \"t2\": \"07:43\", \"theme\": \"机器人/具身智能\", \"txt\": \"受市场环境变化等多重因素影响 港股市场多只新股暂缓上市 财联社12月31日电，近期，港股市场再次出现多起新股在挂牌前夕暂缓上市的案例。12月28日，优艾智合机器人、精实测控同一天宣布，延迟全球发售与港股上市计划。据LiveReport统计，2026年港股累计有9家公司在完成招股后延迟或终止上市。业内人士认为，这一现象并非单纯的企业“主动撤单”，而是新股破发概率上升、市场环境变化等多重因素共同作用的结果。与此同时，随着发行人更加谨慎地选择发行窗口，港股市场也有望从过去追求发行数量和融资规模，逐步转向更加重视企业质量与长期价值。 （证券时报）\", \"verify\": \"机器人执行器概念 -5.96%/-11.9亿\"}, {\"arrow\": \"双向\", \"fgn\": 0, \"grp\": \"R33\", \"head\": \"机构：2026年中国折叠屏手机销量预计达1044万台 同比下滑2% 《科创板日报》31日讯，据CINNO Research最新报告，2026年前三季度，中国折叠屏手机市场销量约704万台，同比下降18%；预计全年销量约1\", \"ind\": [\"消费电子\"], \"link\": [\"出货量→零组件（光学/结构件）\"], \"lvl\": \"B\", \"n\": 1, \"pos\": [\"下游 终端\"], \"pushed\": false, \"stk\": [[\"002475\", \"立讯精密\", 1.39], [\"002241\", \"歌尔股份\", -1.95], [\"300433\", \"蓝思科技\", -4.39], [\"002600\", \"领益智造\", -1.67], [\"002938\", \"鹏鼎控股\", -0.53], [\"601231\", \"环旭电子\", -1.45], [\"002273\", \"水晶光电\", -2.81], [\"300115\", \"长盈精密\", -4.11]], \"t\": \"08:17\", \"t2\": \"08:17\", \"theme\": \"消费电子\", \"txt\": \"机构：2026年中国折叠屏手机销量预计达1044万台 同比下滑2% 《科创板日报》31日讯，据CINNO Research最新报告，2026年前三季度，中国折叠屏手机市场销量约704万台，同比下降18%；预计全年销量约1044万台，同比下滑2%。随着苹果、华为年末新品集中上市，市场有望在四季度明显回暖。\", \"verify\": \"消费电子产业 -2.57%/-58.8亿\"}, {\"arrow\": \"利多\", \"fgn\": 0, \"grp\": \"R22\", \"head\": \"中信证券：MATCH法案进一步收紧供给 光刻机供应链国产化加速 财联社12月31日电，中信证券研报称，光刻机是半导体制造中价值量和技术壁垒最高的设备之一，当前全球高端光刻机市场仍由海外厂商主导。随着国内晶圆厂持续扩产、国\", \"ind\": [\"半导体设备\"], \"link\": [\"晶圆厂扩产/国产化率→设备订单→零部件（阀门/静电吸盘）传导\"], \"lvl\": \"B\", \"n\": 1, \"pos\": [\"上游 零部件 → 中游 整机 → 下游 晶圆厂\"], \"pushed\": false, \"stk\": [[\"002371\", \"北方华创\", 1.88], [\"688012\", \"中微公司\", 3.26], [\"688072\", \"拓荆科技\", 0.09], [\"688037\", \"芯源微\", -1.9], [\"688120\", \"华海清科\", 1.52], [\"688082\", \"盛美上海\", -1.36], [\"300567\", \"精测电子\", -2.27], [\"300604\", \"长川科技\", 1.12]], \"t\": \"08:20\", \"t2\": \"08:20\", \"theme\": \"半导体设备\", \"txt\": \"中信证券：MATCH法案进一步收紧供给 光刻机供应链国产化加速 财联社12月31日电，中信证券研报称，光刻机是半导体制造中价值量和技术壁垒最高的设备之一，当前全球高端光刻机市场仍由海外厂商主导。随着国内晶圆厂持续扩产、国产光刻机及核心零部件技术不断突破，叠加MATCH法案有望进一步收紧浸没式光刻机进口通道，中信证券认为国产光刻机产业链有望加速由技术研发迈向规模化商业应用，整机、核心零部件及配套设备厂商有望持续受益。\", \"verify\": \"半导体设备概念 -3.03%/-19.1亿\"}, {\"arrow\": \"利多\", \"fgn\": 1, \"grp\": \"R31\", \"head\": \"【外盘·CNBC】印度内部通讯：金价自 2013 年以来最严重的跌幅使印度蓬勃发展的贷款行业面临风险\", \"ind\": [\"黄金\"], \"link\": [\"实际利率↓→金价↑→矿企利润弹性\"], \"lvl\": \"B\", \"n\": 1, \"pos\": [\"上游 资源/冶炼\"], \"pushed\": false, \"stk\": [[\"600547\", \"山东黄金\", 0.34], [\"600489\", \"中金黄金\", 1.72], [\"600988\", \"赤峰黄金\", -0.51], [\"002155\", \"湖南黄金\", 0.52], [\"000975\", \"山金国际\", 0.72], [\"000603\", \"盛达资源\", 0.57], [\"000426\", \"兴业银锡\", 0.4], [\"601212\", \"白银有色\", -0.48]], \"t\": \"08:24\", \"t2\": \"08:24\", \"theme\": \"贵金属\", \"txt\": \"【外盘·CNBC】印度内部通讯：金价自 2013 年以来最严重的跌幅使印度蓬勃发展的贷款行业面临风险\", \"verify\": \"黄金概念 +0.09%/+5.0亿\"}], 1, 24]",
  "foreign": [
   {
-   "ts": 1798646716,
-   "t": "12-31 00:05",
+   "ts": 1798676653,
+   "t": "12-31 08:24",
    "src": "CNBC",
-   "tt": "Restaurant bankruptcies hit record high in 2026",
-   "u": "https://www.cnbc.com/2026/12/30/restaurant-bankruptcies-2026.html",
+   "tt": "Inside India newsletter: Gold’s worst drop since 2013 puts India’s booming loan industry at risk",
+   "u": "https://www.cnbc.com/2026/12/31/india-gold-loan-bain-blackstone.html",
    "th": "",
-   "zh": "2026年餐馆破产数量创历史新高"
+   "zh": "印度内部通讯：金价自 2013 年以来最严重的跌幅使印度蓬勃发展的贷款行业面临风险"
   },
   {
-   "ts": 1798646629,
-   "t": "12-31 00:03",
+   "ts": 1798675923,
+   "t": "12-31 08:12",
    "src": "Bloomberg",
-   "tt": "Record IPO Boom Masks Private Exit Crunch: Freidheim",
-   "u": "https://www.bloomberg.com/news/videos/2026-12-30/record-ipo-boom-masks-private-exit-crunch-freidheim-video",
+   "tt": "All the Reasons the Dollar Kept Its Crown in 2026",
+   "u": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOZlhJdm5EMFh3eDZyOTAzTHRMclpzM2lzcEFwNTZDMmFwaDlvWDFlWEFuVFd5U0gwVVIzRF9ZTURGaTZMLUtaLWdEemIwX2lDOFhINUpQemh6alBabnlSUWtFSkNaQU9BQ3M5bGZtaUxfbWRibEw2VjBrRlFEbzE0U2hjOThsdVRqaEtlc3kzcGNSS092dTM3OVFMSFl5LXBLNlFkcDhB?oc=5",
    "th": "",
-   "zh": "创纪录的IPO繁荣掩盖了私人退出紧缩：Freidheim"
+   "zh": "美元在 2026 年卫冕的所有原因"
   },
   {
-   "ts": 1798646238,
-   "t": "12-30 23:57",
-   "src": "Reuters",
-   "tt": "Russian drivers face the price of Ukraine drone strikes",
-   "u": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNQm03S2VzT3VvTVRPN3lYN0lfNTgzVnhDVFhMMEZuY1FWRmJPakplMWE4ejdUNkdaYU9yZ0Z6VHBZZEU2eFZxQWp0Qng3UlJDakcxWm1lZ2lxX2NLQUVYZGFUZUJRZWxjb1VFZ0dxQ3FlM3ltVVdXRTgwUDZwd0p5VFFEZVdDWkNVR2VGMnROZzJqNWMwbFZ1UXhzMm1nZnV2X1E?oc=5",
-   "th": "地缘冲突/军事打击",
-   "zh": "俄罗斯司机面临乌克兰无人机袭击的代价"
-  },
-  {
-   "ts": 1798646076,
-   "t": "12-30 23:54",
+   "ts": 1798675439,
+   "t": "12-31 08:03",
    "src": "Bloomberg",
-   "tt": "The ‘K’ Comes for Corporate America",
-   "u": "https://www.bloomberg.com/news/newsletters/2026-12-30/the-k-comes-for-corporate-america",
-   "th": "",
-   "zh": "“K”代表美国企业界"
-  },
-  {
-   "ts": 1798646069,
-   "t": "12-30 23:54",
-   "src": "Bloomberg",
-   "tt": "Trump Says Iran May Be Source of ‘Powerful’ Cuban Weapons",
-   "u": "https://www.bloomberg.com/news/videos/2026-12-30/trump-says-iran-may-be-source-of-powerful-cuban-weapon-video",
-   "th": "",
-   "zh": "特朗普称伊朗可能是“强大”古巴武器的来源"
-  },
-  {
-   "ts": 1798645999,
-   "t": "12-30 23:53",
-   "src": "Bloomberg",
-   "tt": "Mukunda: Cuba is Extraordinary Elevation of Global Risk",
-   "u": "https://www.bloomberg.com/news/videos/2026-12-30/mukunda-cuba-is-extraordinary-elevation-of-global-risk-video",
-   "th": "",
-   "zh": "穆昆达：古巴的全球风险异常升高"
-  },
-  {
-   "ts": 1798645855,
-   "t": "12-30 23:50",
-   "src": "Bloomberg",
-   "tt": "US Futures Steady After Two Days of Losses Spurred ‘Death Cross’",
-   "u": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNb0l1U0dsTjBQWjlqUVdRWWF4aHpXQ0FvNDNfMy1Za1lDeWhPczlNQU1yeENMYXZHR1ZxMURWcGkzU3JscmlTYW9LeXNQZUxtbWUtMVd1Z3ozNTdtUGpSRlFweVFVaU9yN05fb21waXFwWHpHNzBGMnM3T0lwX2h2Qk1mRnNXcTQ2bXB3SDJjRlZPX2JkZmI5SXo3bS1hc24xQjBLZ0lrZE5TY2pjN0JxVXJKWQ?oc=5",
-   "th": "",
-   "zh": "美国期货在连续两天下跌引发“死亡交叉”后企稳"
-  },
-  {
-   "ts": 1798645697,
-   "t": "12-30 23:48",
-   "src": "Reuters",
-   "tt": "Kyiv, Moscow swap POWs as Russia pounds Ukraine ahead of New Year truce",
-   "u": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOczFNUTVINC01S2hhb0xOQ0pCNmJtRV95RFkwWFBMZklnaW4wLVFrY1lrc0s3dEVUVGQtX0VxOTdfWmVhUmZWeTlUcXpTS0ZMbzBoQWQxbWxZSHhXMGZad3dVbmRFQjdJY0JkT0NMWnVVTDhzeUtQemJuVUpaUVNvNlFOS09HNE5VT0FKVktrcWh5N0VXOWY3cVdB?oc=5",
-   "th": "",
-   "zh": "俄罗斯在新年休战前攻击乌克兰，基辅和莫斯科交换战俘"
-  },
-  {
-   "ts": 1798644957,
-   "t": "12-30 23:35",
-   "src": "Reuters",
-   "tt": "Meta drops appeal against €25 million fine for Italy election data collection",
-   "u": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNSHE5Si0xWjM5SnJpNWpMT2YyX1lHVjZRbFhoVkI1X2JpeHAzVThmYWo2R3lRcnAzNU5nak9NMnhwYmZYZTI3UGNIZXIxT01OcVItYVcyOFp4bmZjREtsb2NpZ3B3MHdlSS1jV0ZpWjdlb1dwaUtyX3ExUW0zd0dfbFRhRDVCamk5ODVXcFE0cTJpSWlQWmhmN2NCY1d1S3JkaDBiWC1wa055dXI2dk5Xb3lhR016Y2NBWVBZ?oc=5",
-   "th": "",
-   "zh": "Meta 撤销对意大利选举数据收集 2500 万欧元罚款的上诉"
-  },
-  {
-   "ts": 1798644839,
-   "t": "12-30 23:33",
-   "src": "Reuters",
-   "tt": "Lindsay Clancy returns to court as prosecutors seek to bar livestreaming March retrial",
-   "u": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNZklHQWw5bTFjbGxoZ2k2bFlLeXNJRl9oR1BCSW5PSUlUdU1yWGs2QnE4dFV6clBlenFoTTN2a3BSbk9mX2VORWhWUEVRaU9Xb3BxZHZfaXY2ZEpVMWZrel82U0tzR3JnMmIzejgtOU1QQUljcEpacXZnZFRudm40YTZUNVhpbm9WcVlFa3E5M3NNQTRNVkpTVHRRV3oyaXI2VVhTb3ZCRTlWbFdXR1d3NWZGNjlmUzhvUnBoMTZoTTFmUm5UR3c4MWJn?oc=5",
-   "th": "",
-   "zh": "林赛·克兰西重返法庭，检察官寻求禁止直播三月重审"
-  },
-  {
-   "ts": 1798644484,
-   "t": "12-30 23:28",
-   "src": "Reuters",
-   "tt": "Gold nears one-month low as dollar firms ahead of Fed minutes",
-   "u": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNMkRPS2diRjlvVkpKdlBydDFvbkxaSDEta00xOFJqa2tMVHM0TC1vMFJHX3FsLTJ6RlF5RzZrLVNxNFlERGlRZVY5VWtraWFwSXlzS0RiRjVyenVXU1R0UmhTY1p6WGtTczdrTS1Ga0txQUNsUzNUZXBXUTdSWFhPYnNHM3BOZWRLM216RjJnVUJDbDZfSnZtRER5bllxanhodWllcg?oc=5",
-   "th": "美联储/利率",
-   "zh": "美联储会议纪要公布前，美元坚挺，金价逼近一个月低点"
-  },
-  {
-   "ts": 1798644471,
-   "t": "12-30 23:27",
-   "src": "Reuters",
-   "tt": "Pakistan central bank says financial firms may suspend online services due to cyber risks",
-   "u": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQME84dXg4Z0kweEhFSEFNUmpJbDJwY3I3Q1VYR2dSMjFWWDJNVHE4Sy1nNmJwSEhWSnFYbWxJeG9QWHNmc0FCSzZaVmZDUEt0cHY3Uzg1VGwwblBpMEF6ZEtocGJXMlJZOVR2NGZuZi00b1FQdVdVbEZWSXQ3bUpJWFNxT05PUXByX1llWWRxaXdKeC1CNDA0clY2VFhJeU45M0laNHBTSUl6QnUzdjltNjN5UVQtYUJaUklHZGdDMjVhNEhMV1JYUXNJdDZNM1dz?oc=5",
-   "th": "",
-   "zh": "巴基斯坦央行表示，由于网络风险，金融公司可能暂停在线服务"
-  },
-  {
-   "ts": 1798644449,
-   "t": "12-30 23:27",
-   "src": "Reuters",
-   "tt": "What we know about the hack that hit Google's AI models",
-   "u": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNWTdaVmd4RzI4R0ZPQkZrenJlenlXRllCVndsVmE3ZEVGMEU4MERQTzBJRkZLM280SENmbUctS2FBT1dlRDdqY0JpbmtmLWhDaFZjYjFlcWt3QU8wa2hYVktfdlAzcC1Cb3FpcE5YaHJXRUtLNzVLUUpJQ3FtbDJ0WGtMckJkejUwQVNUXzFkOXdtSlN1QndGV09pdw?oc=5",
+   "tt": "CoreWeave Readies for Another Dizzying Year in the AI Market",
+   "u": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPQTdZSVMxdUxiaDQzZGlldWIxZi1MdHhJc1hmTVVGbTN4QW10Q212T3RqWXFzTFJjN0JGajl2S1V4cE04MXZDNk5VYTZmNG9hUEZtRW5Yc0MyNkdzNVNzcFdEVFp4aTVibnBGenloUjVQcXUxRzZiZlhoNDZvYzg1TU1weFMwZ1FjTnZ4c3Jsc0N2enZQOThyZjJOT1VIQ2pYMWozbEV6dFU1N081YlZLdA?oc=5",
    "th": "人工智能",
-   "zh": "我们对谷歌人工智能模型的黑客攻击了解多少"
+   "zh": "CoreWeave 准备迎接人工智能市场又一个令人眼花缭乱的一年"
   },
   {
-   "ts": 1798643697,
-   "t": "12-30 23:14",
-   "src": "Bloomberg",
-   "tt": "Gucci Owner’s CEO Calls Top Clients ‘Crazies’ in Leaked Video",
-   "u": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQVlpKdVByWHlJSmVsSjNXeEZIeWdwaTI0T2dSb3lNQnRZZUc3UjFteW1qZjJzYTRndXc5dmNoYlhwdFNVbHhnMHlLVmNTamRWWUE1UV9PTTJ6VTAtc3hOOWNZcU5KUFhpSGJKWVpJYkpDTHN5bHlCZUcxTVR0cEFSaVhkNTgtcWNrMW82NVhCRUdtOGw3aDZEQUpuRWFWZURhYUhVb1ZDU1BPNklNUHNN?oc=5",
-   "th": "",
-   "zh": "Gucci 所有者首席执行官在泄露的视频中称顶级客户“疯子”"
-  },
-  {
-   "ts": 1798643630,
-   "t": "12-30 23:13",
+   "ts": 1798675380,
+   "t": "12-31 08:03",
    "src": "Reuters",
-   "tt": "Spain arrests man suspected of AI-powered cyberattack on traffic authority",
-   "u": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNSUNzMklHNWJyVVlWSDlTbFdhYXpCSUdsOEd2M0dzRzdWQ2Y5WkFLWGNYc3o2VENDQzdKVUI3R3BjYWtYeldFVk14c01OdU9UTWdHV05MRnVvSDV3WW1vLXM2ZTJ1bUk3d0xuUWExZGtLRFRWZE5OSjlLTi1FUkVicUx1ZXBVWkJUaWVLbHZac0w2bkxBR05ZdmkwUVZpNkUxcW5XTkpOVXJTdzRkd1o5M18zVzIxQQ?oc=5",
-   "th": "",
-   "zh": "西班牙逮捕涉嫌对交通管理局进行人工智能网络攻击的男子"
-  },
-  {
-   "ts": 1798643597,
-   "t": "12-30 23:13",
-   "src": "Bloomberg",
-   "tt": "Tesla Stock Faces Rare Yearly Drop as AI, Merger Hopes Atrophy",
-   "u": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOZldDaVQxemJnNnB0SllzU1ZFeTh1eWtfMGdIS2szUXBVVjEtZGFRaGFZc2ZmYmdRZTRudk4yYkF3YkU2aFJTNVNzelRxNFkteE1KcVE3Z2dZc1g0TkE2bEZWaENCWHFDN2VDcWVYZ19RUkZYbWlrTEdqQzVScW5VS1pRTi1pQUQzTWFUcmFoRklZTjJsX2c5UHhUSEFRMmwxdzJLQXB4VWtaWGZpanJWQ2tB?oc=5",
-   "th": "",
-   "zh": "由于人工智能、合并希望萎缩，特斯拉股价面临罕见的年度下跌"
-  },
-  {
-   "ts": 1798643053,
-   "t": "12-30 23:04",
-   "src": "Reuters",
-   "tt": "Banks tighten cyber defences amid wave of year-end attacks",
-   "u": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQamdPcTZrZUxwLVFrMmxFd2tHT21HaVBNTTd6WG9vWkJnN1VFU1ZWYmVIVUlIalhwUjFfTUpPMnFTVVN6cUdGYm9scFFPY3gtOUI2ZFFCQnNCMGZKWlkzYTh1Z0o0d3BTdkdhcUV3STVCV3dncDY0cnVXNHMtbXFfUXNYX25QZUtQWFNGdm9JUXB2V1FrejV6NTFfWDlLY3Q0NlcxX3BRbFFXdDdZLXRNRFpXOWVTdw?oc=5",
-   "th": "",
-   "zh": "银行在年终攻击浪潮中加强网络防御"
-  },
-  {
-   "ts": 1798643041,
-   "t": "12-30 23:04",
-   "src": "Bloomberg",
-   "tt": "Codelco’s Latest Output Drop Puts Reduced Copper Target in Doubt",
-   "u": "https://www.bloomberg.com/news/articles/2026-12-30/codelco-s-latest-output-drop-puts-reduced-copper-target-in-doubt",
-   "th": "",
-   "zh": "Codelco最新产量下降使铜减产目标受到质疑"
-  },
-  {
-   "ts": 1798642941,
-   "t": "12-30 23:02",
-   "src": "Reuters",
-   "tt": "Kering shares hit after Gucci owner's CEO calls clients 'crazies' to 'milk like cows'",
-   "u": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNVURXZkZ3RkJwUGtyaGR5cGpDVGQ0OTlLYmpVWG1kYXRkQjJ1eDltTFZsdlNHVTFPZnk4VHBsbk9tZGJPMG5vaDlfRHBrd2l3MWt1VktkRXlIdnctTmM5NEdQWnJ6T0s0cjUtZkVkdU8yRkJzbHJMai1rMEh3SUJ4U3o3NHVZTkMzT3pvUzVKdHJ2eXd6UTRvSlk0VDVBWHF5QXUzWkhwUzRZSkxMb3p2Zm1taldjWmx5WDhOZGxhNS1WSUJrRE5DZVV1UHZwcUxn?oc=5",
-   "th": "",
-   "zh": "古驰所有者首席执行官称客户“像奶牛一样挤奶”，开云集团股价大跌"
-  },
-  {
-   "ts": 1798642602,
-   "t": "12-30 22:56",
-   "src": "Reuters",
-   "tt": "Snap to pay up to $500 million, overhaul platform in US teen safety harm settlement",
-   "u": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPajIxeTRsMDd2QkdGWG9nc09mbjNscTZNQ01XenZJNU15V3ZLMnowTW1kRzBPRTlaMC1MQjc1bmhEaGc5ZUNiMldtalRZOU01c3N5RkVIRWR1YnVCb01TZ2xzenFCbTVVMUhMMThlVXdYUGNpbmFra0FXQmNkOUFSQ0M3WXNjeWw3cEVpNUN3RllldTNJSjg2TWdDQU1mTVBaMDFaN2p2TzZrRUQ5R0Z6amctN0pRY2s?oc=5",
-   "th": "",
-   "zh": "Snap 支付高达 5 亿美元，全面改革美国青少年安全伤害和解平台"
-  },
-  {
-   "ts": 1798641537,
-   "t": "12-30 22:38",
-   "src": "Reuters",
-   "tt": "Rescuers end search after suspected intentional blast kills 8 in German flats",
-   "u": "https://news.google.com/rss/articles/CBMingFBVV95cUxPSGh4MExMVGpCZDJQdUY1QWJUek5JRzFEaHl5elJqbmotSm00V0lBejJTcHpXeXhfa1R3aXg0TWRUQmhoUmlWeC1saHdkelpCaEFvbGF0QWNqOXY1cWJFZ1RIdHlCM2FPMFJZMHQ1UDJyUzRwN19DcTdaYWFnVndtbW95ZzRfaVFmSjVESDdxVWg3TzdnYXVLS0Q3eGFhUQ?oc=5",
-   "th": "",
-   "zh": "德国公寓疑似故意爆炸造成8人死亡 救援人员结束搜寻"
-  },
-  {
-   "ts": 1798641319,
-   "t": "12-30 22:35",
-   "src": "Reuters",
-   "tt": "SNAPSHOT S&P 500, Nasdaq open higher as AI stocks recover before Fed minutes",
+   "tt": "Stocks drop as AI uncertainty mounts",
    "u": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOTWZ0LUpLNE11bGl0Qm1kLUktMUhORGNkUERseUJkdTJHc0ZmZERaOHQzMThScE9ZeFZRbXdEWnQtU0l0a2N1NnlkU0w4aENmX0ZVN0FsZjNIaDJNNFlYTzAwUDlZUTYtY1puSHdZWWVUOE9Ic19Qb0VGZnByVTl1WEhmNHEzUTNWRF9QWklkU3VwRVVLenVuaVJ2M0hlS09fVjI5SGZGQXIzLVNrYTlURQ?oc=5",
-   "th": "美联储/利率",
-   "zh": "随着人工智能股票在美联储会议纪要前复苏，标准普尔 500 指数和纳斯达克指数开盘走高"
+   "th": "美股/纳指",
+   "zh": "随着人工智能不确定性的增加，股市下跌"
   },
   {
-   "ts": 1798641288,
-   "t": "12-30 22:34",
+   "ts": 1798675277,
+   "t": "12-31 08:01",
    "src": "Bloomberg",
-   "tt": "Stocks Drift Toward Year-End as Fed Minutes Loom: Markets Wrap",
-   "u": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOTEhrNWZPcVU2VkNFTW5kZzRHMkcxd084cjRPRUlxREFEdXRTdTVkam02d0E1eFVieDVRX0RGbDBTQkRUeGJBcDZFSUNNT0pqc1g3VTJ1YzNyNHVyRERlbTVYcTRfY1d1VFhLVjJjNW5iSUxEeFhlSXZISkJtU3BLSV9JYUZsZVpLcU44VFlIY1c2NlNI?oc=5",
-   "th": "美联储/利率",
-   "zh": "随着美联储会议纪要临近，股市走向年底：市场总结"
-  },
-  {
-   "ts": 1798641060,
-   "t": "12-30 22:31",
-   "src": "Reuters",
-   "tt": "Banksy, anonymous no more, carries on with his cheeky street art",
-   "u": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNVlFFMS0yNkFSdTZBMWk2VFh6d2NvbDd4Wk5zXzdxRzh3SVFUTkJkdm96TGJFUzZsN1d1YjN4eUxBbnplQXFoZlNRa0FkaWtnVjNNNS1RRHJIbTZzXzFyN2NKNE40VlROT1gyWHBXbXdiLWdTRm1xTjkzRDdWYkpHNUlPMzVjLU4yb0pRTnVsQUlEZzlXVjRyNlNvZUk3SHFEbEdORlI1QQ?oc=5",
+   "tt": "Singapore Fines CIMB $1.7 Million for Anti-Laundering Lapses",
+   "u": "https://www.bloomberg.com/news/articles/2026-12-31/singapore-fines-cimb-1-7-million-for-anti-laundering-lapses",
    "th": "",
-   "zh": "班克斯不再默默无闻，继续他厚颜无耻的街头艺术"
+   "zh": "新加坡因反洗钱失误对联昌国际罚款 170 万美元"
   },
   {
-   "ts": 1798641012,
-   "t": "12-30 22:30",
-   "src": "Reuters",
-   "tt": "Trump vows 'free Cuba' as he defends attack at summit of Latin American allies",
-   "u": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQNXk2VGtpWkRqOW9GbTItMDdfRXB5cmFsVVcxMWY3dGdLRHZBSHBVNVl5SDZ3RzhPX1pGcXBEWGk5RWJ4YXpKcnk5a1ZSMW9wT1VYNmp4SEpjWjJSdjdmX25Xd21TN3NxTHpPS3cwb19lM1k4VHl2NXQzdG5EbWVMU1JZd2szUFJKdWtTeE1vb1VNZTJvR3JfTkIxazgwbE85Q0xINnMzaEF0ZHN6OUJYVWlZMktYV0gxMWc?oc=5",
-   "th": "",
-   "zh": "特朗普誓言“解放古巴”，为拉丁美洲盟友峰会上的袭击辩护"
-  },
-  {
-   "ts": 1798640791,
-   "t": "12-30 22:26",
+   "ts": 1798675260,
+   "t": "12-31 08:01",
    "src": "Bloomberg",
-   "tt": "Meta AI Chief Apologizes for ‘Totally Dumb’ Remarks to Founders",
-   "u": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQOXdnWlNFcHU0V0xyYThMSlhOWGNGRHB4ZVJ6REJ0MnNMRmJOMUU0Y0x0N3Vpd0E5bU1LNlhYWFJaQmpvTWswX3Fwa1BTdFBDbVRQSXFjNEV2WERIaFRlZmxzRUduX1UwTW54WlAzVE5BNUFLUW5XU1RGOFFQcVRVQWFBQ1k1WUdwYTF6S1ZacS1hNi1hVThvSHNES2ZHYnJpdWYxdlVfblBQVEhEM0ROcmZn?oc=5",
+   "tt": "UK Urged to Ease Fiscal Rules and Back AI With $19 Billion Build",
+   "u": "https://www.bloomberg.com/news/articles/2026-12-31/uk-urged-to-ease-fiscal-rules-and-back-ai-with-15-billion-build",
    "th": "人工智能",
-   "zh": "Meta AI 首席执行官为创始人的“完全愚蠢”言论道歉"
+   "zh": "英国敦促放宽财政规则并斥资 190 亿美元支持人工智能"
+  },
+  {
+   "ts": 1798675200,
+   "t": "12-31 08:00",
+   "src": "Bloomberg",
+   "tt": "Chinese Stocks Cap Bruising Year as AI Boom Fades, Spending Lags",
+   "u": "https://www.bloomberg.com/news/articles/2026-12-31/chinese-stocks-cap-bruising-year-as-ai-boom-fades-spending-lags",
+   "th": "美股/纳指",
+   "zh": "随着人工智能热潮消退、支出滞后，中国股市迎来了惨痛的一年"
+  },
+  {
+   "ts": 1798673915,
+   "t": "12-31 07:38",
+   "src": "Bloomberg",
+   "tt": "China Set to Start With Measured Retaliation Over US Chip Curbs",
+   "u": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNeWVVdElkV1JNRU4tdnVzWGtFaTFQanAtV1JFX3Nnd0VYU0NDeG03elk3OHp3azZqcTlkQll6NXRDVG90XzlROE5IRThFNmk2UEVnZ05lcDNZZGRsZ1dhVkViMWg2OEp0ajhjN25KSVhLLWprZWszaE1zdE1LY0M4RzB3UmhLV09RQmlwcExzTDN0RDFNQzA5RmlTUFFWdXo3YmpTeVd2WnhxVERFeEdMSVJSUUI?oc=5",
+   "th": "出口管制/实体清单",
+   "zh": "中国将对美国芯片限制采取有力度的报复"
+  },
+  {
+   "ts": 1798673013,
+   "t": "12-31 07:23",
+   "src": "Bloomberg",
+   "tt": "US-China Rare Earth Feud Risks ‘Domino Effect,’ Mining CEO Says",
+   "u": "https://www.bloomberg.com/news/articles/2026-12-30/us-china-rare-earth-feud-risks-domino-effect-mining-ceo-says",
+   "th": "",
+   "zh": "矿业首席执行官表示，中美稀土争端存在“多米诺骨牌效应”"
+  },
+  {
+   "ts": 1798672394,
+   "t": "12-31 07:13",
+   "src": "CNBC",
+   "tt": "This tiny Asian country is set to be the first to fly tourists in air taxis",
+   "u": "https://www.cnbc.com/2026/12/31/sri-lanka-tourism-air-taxis-ehang-china.html",
+   "th": "",
+   "zh": "这个亚洲小国将成为第一个为游客提供空中出租车的国家"
+  },
+  {
+   "ts": 1798671719,
+   "t": "12-31 07:01",
+   "src": "Bloomberg",
+   "tt": "Oil Market Braces for 2027 Surplus After a Year Beset by Crises",
+   "u": "https://www.bloomberg.com/news/articles/2026-12-30/oil-market-braces-for-2027-surplus-after-a-year-beset-by-crises",
+   "th": "",
+   "zh": "石油市场在经历了一年的危机之后，准备迎接 2027 年的盈余"
+  },
+  {
+   "ts": 1798671600,
+   "t": "12-31 07:00",
+   "src": "Bloomberg",
+   "tt": "Merz Hails German Economic Revival After Bruising Election Year",
+   "u": "https://www.bloomberg.com/news/articles/2026-12-30/merz-hails-german-economic-revival-after-bruising-election-year",
+   "th": "",
+   "zh": "梅尔茨欢呼德国经济在选举年的惨痛之后复苏"
+  },
+  {
+   "ts": 1798671183,
+   "t": "12-31 06:53",
+   "src": "Bloomberg",
+   "tt": "Asian Stocks Set to Drop After Hawkish Fed Minutes: Markets Wrap",
+   "u": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOTVpucy1uMWxGRkFKOWg5QlRoN1hteWhaakMwTFZlYjN0b2J4YUcwQVppSlp0Z2pSVFBKejdXX1lYc1VfNERyUWZ4cW12YWMxU1dIeDduRnNaTVdOQndsRVlGNk01NzF4a1F6NFk0LWdUT3dLOFpPMUlxY1QzVUMybFNMMUpPU09JSVk2dk11UHV6aWVE?oc=5",
+   "th": "美联储/利率",
+   "zh": "美联储鹰派会议纪要后亚洲股市将下跌：市场结束"
+  },
+  {
+   "ts": 1798670835,
+   "t": "12-31 06:47",
+   "src": "Reuters",
+   "tt": "After weeks of speculation, NSA identifies vulnerable cryptographic algorithms",
+   "u": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNSTBJX2ZXMGRDYXhKYzdJbGZqUHYxdDlpb083cVZNVWlSRzlObWltOVRjam5wVW1NYmZiWTRlZFRUUnRkQ1E0S3dCalJOa3c2M0R0VnhsSlJ5YWloeTFBSnNFd2JsSnFrUUNGczJuNjhkN01fSDNfN0JMU1hpZGQwbmZPYWoxOEVfWWF4dGlKYWFZQjlSekRrT3J0LWdaaTBqSklEWHBKdDB4WEJ0WW9pNWZ6VlVKU3IzQ3pFQUJSMUxIelQ2R1E?oc=5",
+   "th": "加密/稳定币",
+   "zh": "经过数周的猜测，美国国家安全局确定了易受攻击的加密算法"
+  },
+  {
+   "ts": 1798670264,
+   "t": "12-31 06:37",
+   "src": "Reuters",
+   "tt": "New Mexico Epstein report exposes missed chances to investigate abuse",
+   "u": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQMnVibmVBVmVBZnNXSGtHUGpKaEM1N24tWm5PejZFRm1mMzM2TUlMZ0hXaDZ4TV9OUjZFX0NsRDdlYnI4TVd1dmpydU8wb0V4eG5oWHVrdG9kQUpud2N5NlJOTEZKei1TaHpUT1d0WlFGUXVXMURfd1k4RXNuX0c4c3kxOFdnS3dRVTdPSWtVTFRkd0ozS3NoQWprVm9YanJkNzFqWXQydkpnUWxWRWNiNVVrZGR5OTY0R0tV?oc=5",
+   "th": "",
+   "zh": "新墨西哥州爱泼斯坦报告揭露了错失调查虐待行为的机会"
+  },
+  {
+   "ts": 1798669800,
+   "t": "12-31 06:30",
+   "src": "Bloomberg",
+   "tt": "LLoyds Bank’s Nunn Joins Formula 1 Star Norris on UK Honors List",
+   "u": "https://www.bloomberg.com/news/articles/2026-12-30/lloyds-bank-s-nunn-joins-formula-1-star-norris-on-uk-honors-list",
+   "th": "",
+   "zh": "劳埃德银行的纳恩与一级方程式明星诺里斯一起跻身英国荣誉名单"
+  },
+  {
+   "ts": 1798669393,
+   "t": "12-31 06:23",
+   "src": "Reuters",
+   "tt": "Trump aides meet on Iran next steps, possibly Cuba, sources say",
+   "u": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQODVLRnVrelk0YmV5SlM3b2ZVLUEyWUI4VDc2NGpDekduazdnbC1xV1J3UHdYLTRSdk5zd192TjlqVEgzN3ZPSTVjc25WRDFpQnZhTExyOFhCTGQ0ZjhvOFZaSWE3T19hV1RwR3RScmNVUXRSVTZfZTZfSHU3VHAzM3J0SXlYLUpJXzN4d3h2VW9iYktrWDBKa0pLYW5vVXpUOGszTWV3?oc=5",
+   "th": "",
+   "zh": "消息人士称，特朗普助手会面讨论伊朗下一步行动，可能是古巴"
+  },
+  {
+   "ts": 1798669299,
+   "t": "12-31 06:21",
+   "src": "CNBC",
+   "tt": "Snap agrees to pay up to $500 million in settlement with state AGs over child social media use",
+   "u": "https://www.cnbc.com/2026/12/30/snap-to-pay-up-to-500-million-in-settlement-child-social-media-use.html",
+   "th": "",
+   "zh": "Snap 同意就儿童社交媒体使用问题与州 AG 支付高达 5 亿美元的和解金"
+  },
+  {
+   "ts": 1798668988,
+   "t": "12-31 06:16",
+   "src": "Bloomberg",
+   "tt": "Asian Stocks Dip in Thin Trading, Dollar Steadies: Markets Wrap",
+   "u": "https://www.bloomberg.com/news/articles/2026-12-30/stock-market-today-dow-s-p-live-updates",
+   "th": "美股/纳指",
+   "zh": "亚洲股市交投清淡，美元稳定：市场收尾"
+  },
+  {
+   "ts": 1798668672,
+   "t": "12-31 06:11",
+   "src": "Bloomberg",
+   "tt": "Becerra Replaces Chopra as Chief California Business Regulator",
+   "u": "https://www.bloomberg.com/news/articles/2026-12-30/becerra-ousts-chopra-as-chief-california-business-regulator",
+   "th": "",
+   "zh": "贝塞拉接替乔普拉担任加州首席商业监管机构"
+  },
+  {
+   "ts": 1798668588,
+   "t": "12-31 06:09",
+   "src": "Reuters",
+   "tt": "Ukrainian drone attack kills 18 in Russia's border Kursk region, governor says",
+   "u": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNalJaRGM2bTVBSTJDdTZxYWd6TTVBMWkwaDJnVkp3RXhZQ3dZR1FGbU5BRmw1Y19IdGM3c0NKOXhjZFFVNS0wV1JDX1I0NEhqaXVER29CR0JheWt3UVVWUm1KUUduZ1ZZZzRiTElMNEhpZE9Xeld1RDNlNXdxOE94WENpaXk1akhHRjhRX1d0ZUlieThSaThYV09LcF9IRXFRcXcyaGVhUzAwWjNsVkVBXw?oc=5",
+   "th": "",
+   "zh": "俄罗斯边境库尔斯克州州长称乌克兰无人机袭击造成18人死亡"
+  },
+  {
+   "ts": 1798668525,
+   "t": "12-31 06:08",
+   "src": "Reuters",
+   "tt": "EXCLUSIVE: Cyberattack on IT provider affects dozens of Italian financial firms, sources say",
+   "u": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPbWRHd0hjWlFKMHJtMVVlVl9QSUZtd29iX3BDSFZDYk9DWWt3TXNFZ1JKODA2NmdhQ0hxb21ITWhWYlktcW1LdjM5T19PQ2V5SmI5aGJ0Y2FOUlV5c2pOOW8yYVRxV0lEc2hDakJ2QnA0VVpuV1FyMjMzTU1welAtdXJGTWNwTWNuWGZwc2RSbEY1MmY0MkY1cnBJcDhfd3UtWHlZUUhYRkU0Znd0S3NjcVhmMjF6Vm8?oc=5",
+   "th": "",
+   "zh": "独家：消息人士称，针对 IT 提供商的网络攻击影响了数十家意大利金融公司"
+  },
+  {
+   "ts": 1798668296,
+   "t": "12-31 06:04",
+   "src": "Reuters",
+   "tt": "World shares stay down after hawkish Fed minutes, oil drops",
+   "u": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOX2ZFRTRnSWEybC1qbFg4bnlIa25fTmFJQTNLa2dobUlSRjBZay1JOTNJYVpCM2dMNE1QME9QLUxtNnNITzhoV2JScVZOV0RuMURhTk5UUVZoZjJ2NWJ3Z3d4TWJ5QjRFQkZzcHdUMWtwQzdhaTFzUm1Xby1ENVJUcG52OA?oc=5",
+   "th": "美联储/利率",
+   "zh": "美联储鹰派会议纪要后世界股市保持下跌，油价下跌"
+  },
+  {
+   "ts": 1798668152,
+   "t": "12-31 06:02",
+   "src": "Bloomberg",
+   "tt": "Democrats Look to Fulfill Promises in 120th Congress",
+   "u": "https://www.bloomberg.com/news/videos/2026-12-30/democrats-look-to-fulfill-promises-in-120th-congress-video",
+   "th": "",
+   "zh": "民主党希望在第 120 届国会履行承诺"
+  },
+  {
+   "ts": 1798668065,
+   "t": "12-31 06:01",
+   "src": "Bloomberg",
+   "tt": "Optimizing Women's Portfolios for \"Wealth Care\": Masters in Business with Sylvia Kwan",
+   "u": "https://www.bloomberg.com/news/videos/2026-12-30/masters-in-business-with-sylvia-kwan-video",
+   "th": "",
+   "zh": "优化女性投资组合以实现“财富关怀”：商业硕士（与 Sylvia Kwan 合作）"
+  },
+  {
+   "ts": 1798668022,
+   "t": "12-31 06:00",
+   "src": "Bloomberg",
+   "tt": "How a Cerberus Company Won a $10 Billion US Army Helicopter Contract",
+   "u": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOY29zVXphQkJYMXgzZVpNaHR0QkRtWkgtUll5T2VjeEd5YllkRF82SFJ6SWNvVW1wMkllUy1iemRjQjJLUmJXcWZCN2VGcWxLQ0NEWnkxWjBUblB0bnJUcExsZnVSR29iSmdMaHVOWWJTNDhicThrbm1oRWs5d1BsYmVJSDBrOXRWbVg3eE1DZVV6emVoQWNOclBqQ3NNbzNEcGJQRDREZS1GM0VFeVVCS3lpRQ?oc=5",
+   "th": "",
+   "zh": "Cerberus 公司如何赢得价值 100 亿美元的美国陆军直升机合同"
   }
  ],
  "counts": {
-  "S": 0,
-  "A": 0,
-  "B": 0
+  "S": 1,
+  "A": 1,
+  "B": 5
  },
- "items": [],
- "unmatched_list": []
+ "items": [
+  {
+   "grp": "FED",
+   "lvl": "S",
+   "t": "07:00",
+   "t2": "08:02",
+   "n": 2,
+   "theme": "美联储/通胀",
+   "head": "韩国12月CPI同比增长2.9%，预估为2.7%。",
+   "txt": "韩国12月CPI同比增长2.9%，预估为2.7%。 韩国央行预计核心通胀率将在一段时间内保持高位。",
+   "ind": [
+    "黄金",
+    "成长股"
+   ],
+   "arrow": "双向",
+   "stk": [
+    [
+     "600547",
+     "山东黄金",
+     0.34
+    ],
+    [
+     "600489",
+     "中金黄金",
+     1.72
+    ],
+    [
+     "601899",
+     "紫金矿业",
+     1.39
+    ],
+    [
+     "000603",
+     "盛达资源",
+     0.57
+    ],
+    [
+     "600988",
+     "赤峰黄金",
+     -0.51
+    ],
+    [
+     "002155",
+     "湖南黄金",
+     0.52
+    ]
+   ],
+   "fgn": 0,
+   "verify": "黄金概念 +0.09%/+5.0亿",
+   "pos": [
+    "宏观（无风险利率）"
+   ],
+   "link": [
+    "通胀韧性→降息预期下调→金价受压、成长估值分母↑"
+   ],
+   "pushed": false
+  },
+  {
+   "grp": "R21",
+   "lvl": "A",
+   "t": "07:56",
+   "t2": "07:23",
+   "n": 2,
+   "theme": "稀土",
+   "head": "中信建投：稀土管理罚则公布 战略价值继续强化 财联社12月31日电，中信建投研报称，近日工信部公布《〈稀土管理条例〉设定的相关行政处罚事项裁量权基准表》，第一次对六类违规行为的罚则细节公布了可计算的处罚标准，是稀土行业管",
+   "txt": "中信建投：稀土管理罚则公布 战略价值继续强化 财联社12月31日电，中信建投研报称，近日工信部公布《〈稀土管理条例〉设定的相关行政处罚事项裁量权基准表》，第一次对六类违规行为的罚则细节公布了可计算的处罚标准，是稀土行业管控限严的进一步细化。据百川数据，1-11月我国稀土出口呈现量减价增现象，出口量减少8.5%，出口金额增长40.8%，其中氧化铽、氧化钇出口分别同比减少72%、37%，氧化镝、氧化镥、氧化铕则因2025年基数过小原因，出口分别同比增长15%、27%、8564%。美国MATCH法案加剧大国博弈，稀土仍是焦点之一，关注稀土战略价值及投资机会。国内稀土产业整合继续，头部企业将受益于整合之后带来的协同效应。 【外盘·Bloomberg】矿业首席执行官表示，中美稀土争端存在“多米诺骨牌效应”",
+   "ind": [
+    "稀土永磁"
+   ],
+   "arrow": "利多",
+   "stk": [
+    [
+     "600111",
+     "北方稀土",
+     2.09
+    ],
+    [
+     "000831",
+     "中国稀土",
+     1.0
+    ],
+    [
+     "600392",
+     "盛和资源",
+     5.64
+    ],
+    [
+     "600259",
+     "中稀有色",
+     2.88
+    ],
+    [
+     "600549",
+     "厦门钨业",
+     3.11
+    ],
+    [
+     "300748",
+     "金力永磁",
+     -2.26
+    ],
+    [
+     "000970",
+     "中科三环",
+     -1.72
+    ],
+    [
+     "600366",
+     "宁波韵升",
+     -2.17
+    ]
+   ],
+   "fgn": 1,
+   "verify": "稀土永磁 -0.27%/+11.5亿",
+   "pos": [
+    "上游 冶炼 → 中游 磁材 → 下游 电机/军工"
+   ],
+   "link": [
+    "配额/出口管制→价格与磁材毛利"
+   ],
+   "pushed": false
+  },
+  {
+   "grp": "R25",
+   "lvl": "B",
+   "t": "07:39",
+   "t2": "07:39",
+   "n": 1,
+   "theme": "网络安全",
+   "head": "Anthropic首席执行官称在本周网络攻击中没有失守 财联社12月31日电，Anthropic首席执行官达里奥·阿莫代伊发帖称，“我们在本周的网络攻击中没有被攻破”，Anthropic的安全防护能力需要“在不久的将来大",
+   "txt": "Anthropic首席执行官称在本周网络攻击中没有失守 财联社12月31日电，Anthropic首席执行官达里奥·阿莫代伊发帖称，“我们在本周的网络攻击中没有被攻破”，Anthropic的安全防护能力需要“在不久的将来大大加强”。",
+   "ind": [
+    "网络安全",
+    "数据安全"
+   ],
+   "arrow": "利多",
+   "stk": [
+    [
+     "688489",
+     "三未信安",
+     7.98
+    ],
+    [
+     "002439",
+     "启明星辰",
+     10.02
+    ],
+    [
+     "688561",
+     "奇安信-U",
+     5.1
+    ],
+    [
+     "300454",
+     "深信服",
+     0.27
+    ],
+    [
+     "688023",
+     "安恒信息",
+     -3.71
+    ],
+    [
+     "002212",
+     "天融信",
+     1.76
+    ],
+    [
+     "003029",
+     "吉大正元",
+     10.02
+    ],
+    [
+     "300579",
+     "数字认证",
+     2.63
+    ]
+   ],
+   "fgn": 0,
+   "verify": "网络安全 -1.23%/-4.9亿",
+   "pos": [
+    "中游 设备/软件 → 下游 政企（合规驱动）"
+   ],
+   "link": [
+    "攻击事件→排查→合规预算→密码机/安全设备订单"
+   ],
+   "pushed": false
+  },
+  {
+   "grp": "R24",
+   "lvl": "B",
+   "t": "07:43",
+   "t2": "07:43",
+   "n": 1,
+   "theme": "机器人/具身智能",
+   "head": "受市场环境变化等多重因素影响 港股市场多只新股暂缓上市 财联社12月31日电，近期，港股市场再次出现多起新股在挂牌前夕暂缓上市的案例。12月28日，优艾智合机器人、精实测控同一天宣布，延迟全球发售与港股上市计划。据Liv",
+   "txt": "受市场环境变化等多重因素影响 港股市场多只新股暂缓上市 财联社12月31日电，近期，港股市场再次出现多起新股在挂牌前夕暂缓上市的案例。12月28日，优艾智合机器人、精实测控同一天宣布，延迟全球发售与港股上市计划。据LiveReport统计，2026年港股累计有9家公司在完成招股后延迟或终止上市。业内人士认为，这一现象并非单纯的企业“主动撤单”，而是新股破发概率上升、市场环境变化等多重因素共同作用的结果。与此同时，随着发行人更加谨慎地选择发行窗口，港股市场也有望从过去追求发行数量和融资规模，逐步转向更加重视企业质量与长期价值。 （证券时报）",
+   "ind": [
+    "机器人"
+   ],
+   "arrow": "利多",
+   "stk": [
+    [
+     "002050",
+     "三花智控",
+     -3.32
+    ],
+    [
+     "601689",
+     "拓普集团",
+     -3.37
+    ],
+    [
+     "603728",
+     "鸣志电器",
+     -4.19
+    ],
+    [
+     "688017",
+     "绿的谐波",
+     -6.53
+    ],
+    [
+     "002472",
+     "双环传动",
+     -2.17
+    ],
+    [
+     "003021",
+     "兆威机电",
+     -6.78
+    ],
+    [
+     "603667",
+     "五洲新春",
+     -5.62
+    ],
+    [
+     "601100",
+     "恒立液压",
+     -1.59
+    ]
+   ],
+   "fgn": 0,
+   "verify": "机器人执行器概念 -5.96%/-11.9亿",
+   "pos": [
+    "上游 减速器/丝杠/电机 → 中游 本体 → 下游 场景"
+   ],
+   "link": [
+    "出货量→零部件国产化（谐波/行星滚柱丝杠）先受益"
+   ],
+   "pushed": false
+  },
+  {
+   "grp": "R33",
+   "lvl": "B",
+   "t": "08:17",
+   "t2": "08:17",
+   "n": 1,
+   "theme": "消费电子",
+   "head": "机构：2026年中国折叠屏手机销量预计达1044万台 同比下滑2% 《科创板日报》31日讯，据CINNO Research最新报告，2026年前三季度，中国折叠屏手机市场销量约704万台，同比下降18%；预计全年销量约1",
+   "txt": "机构：2026年中国折叠屏手机销量预计达1044万台 同比下滑2% 《科创板日报》31日讯，据CINNO Research最新报告，2026年前三季度，中国折叠屏手机市场销量约704万台，同比下降18%；预计全年销量约1044万台，同比下滑2%。随着苹果、华为年末新品集中上市，市场有望在四季度明显回暖。",
+   "ind": [
+    "消费电子"
+   ],
+   "arrow": "双向",
+   "stk": [
+    [
+     "002475",
+     "立讯精密",
+     1.39
+    ],
+    [
+     "002241",
+     "歌尔股份",
+     -1.95
+    ],
+    [
+     "300433",
+     "蓝思科技",
+     -4.39
+    ],
+    [
+     "002600",
+     "领益智造",
+     -1.67
+    ],
+    [
+     "002938",
+     "鹏鼎控股",
+     -0.53
+    ],
+    [
+     "601231",
+     "环旭电子",
+     -1.45
+    ],
+    [
+     "002273",
+     "水晶光电",
+     -2.81
+    ],
+    [
+     "300115",
+     "长盈精密",
+     -4.11
+    ]
+   ],
+   "fgn": 0,
+   "verify": "消费电子产业 -2.57%/-58.8亿",
+   "pos": [
+    "下游 终端"
+   ],
+   "link": [
+    "出货量→零组件（光学/结构件）"
+   ],
+   "pushed": false
+  },
+  {
+   "grp": "R22",
+   "lvl": "B",
+   "t": "08:20",
+   "t2": "08:20",
+   "n": 1,
+   "theme": "半导体设备",
+   "head": "中信证券：MATCH法案进一步收紧供给 光刻机供应链国产化加速 财联社12月31日电，中信证券研报称，光刻机是半导体制造中价值量和技术壁垒最高的设备之一，当前全球高端光刻机市场仍由海外厂商主导。随着国内晶圆厂持续扩产、国",
+   "txt": "中信证券：MATCH法案进一步收紧供给 光刻机供应链国产化加速 财联社12月31日电，中信证券研报称，光刻机是半导体制造中价值量和技术壁垒最高的设备之一，当前全球高端光刻机市场仍由海外厂商主导。随着国内晶圆厂持续扩产、国产光刻机及核心零部件技术不断突破，叠加MATCH法案有望进一步收紧浸没式光刻机进口通道，中信证券认为国产光刻机产业链有望加速由技术研发迈向规模化商业应用，整机、核心零部件及配套设备厂商有望持续受益。",
+   "ind": [
+    "半导体设备"
+   ],
+   "arrow": "利多",
+   "stk": [
+    [
+     "002371",
+     "北方华创",
+     1.88
+    ],
+    [
+     "688012",
+     "中微公司",
+     3.26
+    ],
+    [
+     "688072",
+     "拓荆科技",
+     0.09
+    ],
+    [
+     "688037",
+     "芯源微",
+     -1.9
+    ],
+    [
+     "688120",
+     "华海清科",
+     1.52
+    ],
+    [
+     "688082",
+     "盛美上海",
+     -1.36
+    ],
+    [
+     "300567",
+     "精测电子",
+     -2.27
+    ],
+    [
+     "300604",
+     "长川科技",
+     1.12
+    ]
+   ],
+   "fgn": 0,
+   "verify": "半导体设备概念 -3.03%/-19.1亿",
+   "pos": [
+    "上游 零部件 → 中游 整机 → 下游 晶圆厂"
+   ],
+   "link": [
+    "晶圆厂扩产/国产化率→设备订单→零部件（阀门/静电吸盘）传导"
+   ],
+   "pushed": false
+  },
+  {
+   "grp": "R31",
+   "lvl": "B",
+   "t": "08:24",
+   "t2": "08:24",
+   "n": 1,
+   "theme": "贵金属",
+   "head": "【外盘·CNBC】印度内部通讯：金价自 2013 年以来最严重的跌幅使印度蓬勃发展的贷款行业面临风险",
+   "txt": "【外盘·CNBC】印度内部通讯：金价自 2013 年以来最严重的跌幅使印度蓬勃发展的贷款行业面临风险",
+   "ind": [
+    "黄金"
+   ],
+   "arrow": "利多",
+   "stk": [
+    [
+     "600547",
+     "山东黄金",
+     0.34
+    ],
+    [
+     "600489",
+     "中金黄金",
+     1.72
+    ],
+    [
+     "600988",
+     "赤峰黄金",
+     -0.51
+    ],
+    [
+     "002155",
+     "湖南黄金",
+     0.52
+    ],
+    [
+     "000975",
+     "山金国际",
+     0.72
+    ],
+    [
+     "000603",
+     "盛达资源",
+     0.57
+    ],
+    [
+     "000426",
+     "兴业银锡",
+     0.4
+    ],
+    [
+     "601212",
+     "白银有色",
+     -0.48
+    ]
+   ],
+   "fgn": 1,
+   "verify": "黄金概念 +0.09%/+5.0亿",
+   "pos": [
+    "上游 资源/冶炼"
+   ],
+   "link": [
+    "实际利率↓→金价↑→矿企利润弹性"
+   ],
+   "pushed": false
+  }
+ ],
+ "unmatched_list": [
+  "07:53｜河南：实施数智文化建设三年行动计划 财联社12月31日电，近日，河南省政府印发《河南省文化和旅游发展“十五五”规划》，其中提到，推动文旅资源数字化。实施文化数字化战略，培育发展数字"
+ ]
 }
