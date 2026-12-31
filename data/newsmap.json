@@ -1,7 +1,16 @@
 {
  "date": "2026-12-31",
- "updated": "20:15",
+ "updated": "20:30",
  "foreign": [
+  {
+   "ts": 1798720044,
+   "t": "12-31 20:27",
+   "src": "CNBC",
+   "tt": "Bombshell court ruling takes down one of crypto’s hottest trades",
+   "u": "https://www.cnbc.com/2026/12/30/bombshell-court-ruling-takes-down-one-of-cryptos-hottest-trades.html",
+   "th": "加密/稳定币",
+   "zh": "法院的爆炸性裁决叫停了加密货币领域最热门的交易之一"
+  },
   {
    "ts": 1798718401,
    "t": "12-31 20:00",
@@ -219,15 +228,6 @@
    "zh": "据报道，甲骨文将从博通获得高达157亿美元的OpenAI芯片订单"
   },
   {
-   "ts": 1798637109,
-   "t": "12-30 21:25",
-   "src": "CNBC",
-   "tt": "Bombshell court ruling takes down one of crypto’s hottest trades",
-   "u": "https://www.cnbc.com/2026/12/30/bombshell-court-ruling-takes-down-one-of-cryptos-hottest-trades.html",
-   "th": "加密/稳定币",
-   "zh": "法院的爆炸性裁决叫停了加密货币领域最热门的交易之一"
-  },
-  {
    "ts": 1798631000,
    "t": "12-30 19:43",
    "src": "CNBC",
@@ -237,7 +237,7 @@
    "zh": "华尔街正在寻找下一次加息的线索"
   }
  ],
- "total": 419,
+ "total": 424,
  "clusters": 24,
  "unmatched": 64,
  "counts": {
