@@ -1,250 +1,240 @@
 {
  "date": "2027-01-01",
- "updated": "14:31",
- "total": 79,
- "clusters": 11,
- "unmatched": 17,
- "sig": "[[{\"arrow\": \"双向\", \"fgn\": 2, \"grp\": \"GEO\", \"head\": \"刚果（金）政府与反政府联盟同意人道主义停火 财联社1月1日电，刚果（金）政府12月31日发布声明说，刚政府与反政府政治军事联盟“国家重建阵线”同意实施为期一个月的人道主义停火。声明说，停火将于刚果（金）东部时间31日22\", \"ind\": [\"军工\", \"油气\", \"黄金\", \"航运\", \"镍\", \"钴\", \"有色金属\"], \"link\": [\"风险溢价↑→军工/黄金↑、原油与运价↑；对制造业成本与风险偏好是逆风\", \"供应扰动→镍价↑→三元前驱体/不锈钢成本↑；钴价联动\"], \"lvl\": \"S\", \"n\": 12, \"pos\": [\"事件驱动（不落产业链，属风险溢价）\", \"上游资源（古巴镍钴，全球储量约 5%，Moa 镍矿）\"], \"pushed\": false, \"stk\": [[\"600760\", \"中航沈飞\", 2.3], [\"000768\", \"中航西飞\", 1.2], [\"600893\", \"航发动力\", 2.11], [\"600038\", \"中直股份\", 2.14], [\"600150\", \"中国船舶\", 1.44], [\"000519\", \"中兵红箭\", 2.84], [\"600435\", \"北方导航\", 2.03], [\"600967\", \"内蒙一机\", 2.89]], \"t\": \"07:30\", \"t2\": \"11:12\", \"theme\": \"地缘冲突/军事打击＋古巴/镍钴供应\", \"txt\": \"刚果（金）政府与反政府联盟同意人道主义停火 财联社1月1日电，刚果（金）政府12月31日发布声明说，刚政府与反政府政治军事联盟“国家重建阵线”同意实施为期一个月的人道主义停火。声明说，停火将于刚果（金）东部时间31日22时生效，为期一个月，经双方同意可延长。停火期间，双方将为受冲突影响地区的人道主义援助提供便利，保障人员及物资自由通行。 胡塞武装媒体：沙特空袭也门塞利夫港致4人死亡 财联社1月1日电，也门胡塞武装控制的马西拉电视台12月31日报道称，沙特阿拉伯当天两次空袭也门西部荷台达省塞利夫港，造成至少4人死亡、11人受伤。报道称，沙特当天还空袭拉赫季省南部一处临时住所，造成包括妇女和儿童在内8人死亡。胡塞武装军事发言人叶海亚·萨雷亚同日称，沙特在过去24小时内对包括也门首都萨那在内的多个目标发动206次空袭。2014年，胡塞武装夺取萨那，也门政府被迫迁至南部城市亚丁。2015年，沙特主导的多国联军介入也门冲突，支持也门政府打击胡塞武装。近期，沙特与胡塞武装互袭力度增强。 伊朗多地跨年夜传出爆炸声 美军否认对伊朗发动袭击 财联社1月1日电，据媒体援引美国中央司令部（CENTCOM）消息人士报道，针对伊朗南部多地于跨年夜传出爆炸声的消息，美军方面已明确否认对伊朗发动了任何军事袭击。此前，伊朗南部阿巴斯港、格什姆岛及中部伊斯法罕等地接连传出爆炸声，伊朗国家电视台随后亦否认阿巴斯港机场\", \"verify\": \"涨停 军工电子×3；军工 +2.66%/+51.5亿；黄金概念 +2.69%/+52.9亿；航运概念 +0.64%/-2.5亿；有色金属 +4.26%/+51.4亿\"}, {\"arrow\": \"双向\", \"fgn\": 1, \"grp\": \"R3\", \"head\": \"美国白宫宣布对加拿大乘用车加征关税 财联社1月1日电，美国白宫12月31日发布由总统特朗普签署的公告，宣布对加拿大乘用车加征关税，税率将从目前的25%提高至35%，并对汽车核心零部件征收35%的关税。根据公告，对于符合美\", \"ind\": [\"出口链\", \"纺织服装\", \"家电\"], \"link\": [\"加征→出口毛利压缩；我国自主调整税目多为进口暂定税率→利好进口原料用户，需看清单\"], \"lvl\": \"S\", \"n\": 3, \"pos\": [\"下游出口（成本/订单转移）\"], \"pushed\": false, \"stk\": [[\"600448\", \"华纺股份\", 1.66], [\"000726\", \"鲁  泰Ａ\", 0.33], [\"603558\", \"健盛集团\", 1.68], [\"002083\", \"孚日股份\", -0.5], [\"002705\", \"新宝股份\", 1.27], [\"002444\", \"巨星科技\", 1.44], [\"603338\", \"浙江鼎力\", 0.07], [\"603129\", \"春风动力\", 1.29]], \"t\": \"08:11\", \"t2\": \"11:02\", \"theme\": \"关税\", \"txt\": \"美国白宫宣布对加拿大乘用车加征关税 财联社1月1日电，美国白宫12月31日发布由总统特朗普签署的公告，宣布对加拿大乘用车加征关税，税率将从目前的25%提高至35%，并对汽车核心零部件征收35%的关税。根据公告，对于符合美墨加协定优惠待遇条件的加拿大乘用车及核心零部件，仅就其非美国成分的价值征收上述关税。新关税将在美国商务部发布相关通知后一周内生效。特朗普曾于2026年8月在社交媒体上发文说，将从2027年1月1日起，把对加拿大汽车、汽车零部件和钢铁等产品的进口关税提高至50%。 加拿大总理回应美加征汽车关税：毫无正当理由 当地时间2026年12月31日，针对美国宣布将加拿大产乘用车及核心汽车零部件附加关税提高至35%，加拿大总理马克·卡尼表态称，美方这些关税措施完全缺乏正当理由，且直接违反了美国在《加拿大-美国-墨西哥协定》项下的义务。卡尼表示，加拿大方面正在认真评估美国这些新的关税举措。卡尼称，如果这些关税付诸实施，加方“将毫不犹豫地采取相应行动，以保护加拿大工人和企业”。美方当天在2025年3月启动的“232条款”汽车及零部件关税框架下签署公告，称将加拿大产乘用车及核心汽车零部件附加关税提高至35%（符合美墨加协定优惠条件的仅就非美国产值部分计征）。 【外盘·Reuters】美国对加拿大汽车加征关税，贸易战加剧\", \"verify\": \"无对应板块数据（可能今日未发酵）\"}, {\"arrow\": \"利多\", \"fgn\": 0, \"grp\": \"R28\", \"head\": \"上海航交所：本周海岬型船市场运价回暖后转跌 干散货租金指数小幅下行 财联社1月1日电，据上海航交所，本周，受双旦假期因素影响，国际干散货运输市场活跃度下降，三大船型租金、运价不同程度回落，远东干散货租金指数继续下探。分船\", \"ind\": [\"航运\"], \"link\": [\"欧线运价↑→集运利润弹性；绕行→吨公里需求↑\"], \"lvl\": \"A\", \"n\": 1, \"pos\": [\"中游 运输（运力供给）\"], \"pushed\": false, \"stk\": [[\"601919\", \"中远海控\", -0.73], [\"601872\", \"招商轮船\", 2.28], [\"600026\", \"中远海能\", 1.47], [\"601022\", \"宁波远洋\", 0.66], [\"603209\", \"兴通股份\", 0.41], [\"001205\", \"盛航股份\", -2.08], [\"603565\", \"中谷物流\", -1.45], [\"601975\", \"招商南油\", 0.55]], \"t\": \"10:04\", \"t2\": \"10:04\", \"theme\": \"航运/运价\", \"txt\": \"上海航交所：本周海岬型船市场运价回暖后转跌 干散货租金指数小幅下行 财联社1月1日电，据上海航交所，本周，受双旦假期因素影响，国际干散货运输市场活跃度下降，三大船型租金、运价不同程度回落，远东干散货租金指数继续下探。分船型来看，海岬型船太平洋市场在周中货量增加，市场运价短暂反弹，后半周货盘支撑减少，运价回落；远程矿航线较冷清，运价稳中微跌。巴拿马型船市场，太平洋煤炭货盘对市场略有支撑，但受假期及印尼煤炭政策影响，整体活跃度有限，日租金仍小跌。超灵便型船市场，煤炭货盘持续偏少，市场可用运力增加，件杂货出口货盘支撑有限，日租金跌幅相对较大。12月30日，上海航运交易所发布的远东干散货租金指数为2644.88点，较上期下跌1.9%。\", \"verify\": \"航运概念 +0.64%/-2.5亿\"}, {\"arrow\": \"双向\", \"fgn\": 1, \"grp\": \"FED\", \"head\": \"据媒体报道，富士通将从2027财年起在5年内向量子领域投资3000亿日元。\", \"ind\": [\"出口链\", \"黄金\", \"成长股\"], \"link\": [\"日元加息→套息平仓→全球风险资产去杠杆\", \"通胀韧性→降息预期下调→金价受压、成长估值分母↑\"], \"lvl\": \"B\", \"n\": 2, \"pos\": [\"宏观（汇率/套息）\", \"宏观（无风险利率）\"], \"pushed\": false, \"stk\": [[\"600690\", \"海尔智家\", 0.0], [\"000333\", \"美的集团\", -1.14], [\"002444\", \"巨星科技\", 1.44], [\"603129\", \"春风动力\", 1.29], [\"601058\", \"赛轮轮胎\", -0.16], [\"002984\", \"森麒麟\", 0.36], [\"600547\", \"山东黄金\", 1.34], [\"600489\", \"中金黄金\", 2.62]], \"t\": \"07:54\", \"t2\": \"11:11\", \"theme\": \"日本央行/日元＋美联储/通胀\", \"txt\": \"据媒体报道，富士通将从2027财年起在5年内向量子领域投资3000亿日元。 【外盘·Bloomberg】印度储备银行行长认为加息对印度经济增长的打击有限\", \"verify\": \"黄金概念 +2.69%/+52.9亿\"}, {\"arrow\": \"利多\", \"fgn\": 0, \"grp\": \"R15\", \"head\": \"英国家庭能源价格上限上调26% 约2000万户家庭受影响 财联社1月1日电，英国能源监管机构设定的新一季度家庭能源价格上限正式生效，较上一季度上调26%，预计约2000万户家庭将受到影响。根据英国天然气和电力市场办公室此\", \"ind\": [\"电力\", \"电网设备\"], \"link\": [\"负荷/交易电量↑→容量电价与电网投资→设备（变压器/开关）订单\"], \"lvl\": \"B\", \"n\": 1, \"pos\": [\"上游 煤/风/光 → 中游 电网调度 → 下游 工商业\"], \"pushed\": false, \"stk\": [[\"600406\", \"国电南瑞\", 0.6], [\"000400\", \"许继电气\", 0.23], [\"600312\", \"平高电气\", 0.16], [\"002028\", \"思源电气\", 2.22], [\"600089\", \"特变电工\", 2.67], [\"600550\", \"保变电气\", 2.28], [\"601179\", \"中国西电\", 1.32], [\"601567\", \"三星电气\", 0.9]], \"t\": \"08:39\", \"t2\": \"08:39\", \"theme\": \"电力/电网\", \"txt\": \"英国家庭能源价格上限上调26% 约2000万户家庭受影响 财联社1月1日电，英国能源监管机构设定的新一季度家庭能源价格上限正式生效，较上一季度上调26%，预计约2000万户家庭将受到影响。根据英国天然气和电力市场办公室此前发布的公告，2027年1月1日至3月31日，英国家庭用电和用气年化费用上限将从此前的1723英镑升至2166英镑，上调443英镑。英国能源监管机构表示，中东地区持续冲突导致国际天然气价格上涨，是此次能源价格上限大幅上调的主要原因。英国天然气和电力市场办公室每三个月调整一次能源价格上限。此次调整正值英国冬季能源消费高峰，为缓解能源价格上涨带来的压力，英国政府此前宣布，将从2027年1月起向受影响家庭提供补助。\", \"verify\": \"电力物联网 +3.04%/+5.1亿；涨停 电网设备×1\"}, {\"arrow\": \"利多\", \"fgn\": 0, \"grp\": \"R42\", \"head\": \"横琴口岸单日出入境车流首破1.5万辆次 财联社1月1日电，据珠海边检总站横琴边检站消息，2026年12月31日，横琴口岸单日出入境车流突破1.5万辆次，创下口岸启用以来单日车流的历史新高。据了解，2026年以来，横琴口岸\", \"ind\": [\"港口\", \"物流\"], \"link\": [\"通关便利→口岸/物流效率，弹性有限、多为情绪\"], \"lvl\": \"B\", \"n\": 2, \"pos\": [\"中游 流通\"], \"pushed\": false, \"stk\": [[\"000905\", \"厦门港务\", 2.37], [\"600755\", \"厦门国贸\", 0.0], [\"600057\", \"厦门象屿\", -0.17], [\"002163\", \"海南发展\", 0.76], [\"603069\", \"海汽集团\", 0.71], [\"600515\", \"海南机场\", 1.44], [\"002320\", \"海峡股份\", 0.6], [\"000507\", \"珠海港\", 0.23]], \"t\": \"08:58\", \"t2\": \"11:01\", \"theme\": \"区域/自贸\", \"txt\": \"横琴口岸单日出入境车流首破1.5万辆次 财联社1月1日电，据珠海边检总站横琴边检站消息，2026年12月31日，横琴口岸单日出入境车流突破1.5万辆次，创下口岸启用以来单日车流的历史新高。据了解，2026年以来，横琴口岸车流持续高位运行。横琴边检站数据显示，2026年全年，横琴边检站共查验出入境车辆超468万辆次，同比增长34.0%，出入境车流总量位居全国口岸第三。 上海口岸2026年全年出入境人员数量超4395.7万人次 财联社1月1日电，记者从上海边检机关获悉，2026年全年，上海边检机关累计查验出入境人员超4395.7万人次，同比增长2.4%；查验出入境（港）交通运输工具29.8万架（艘）次。从国际航线持续拓展、外籍人员往来日益频繁，到国际航运蓬勃发展、邮轮旅游新业态加快培育，上海口岸人员和货物跨境流动更加活跃，国际开放枢纽功能持续增强。2026年，上海浦东、虹桥两大国际机场口岸累计出入境人员达4144.9万人次，占全国空港口岸出入境人员总量的近三成，连续24年位居全国空港口岸首位。随着国际航线不断加密，上海国际航空枢纽通达能力进一步提升，航线网络已覆盖全球50多个国家的300余个航点。 （央视新闻）\", \"verify\": \"无对应板块数据（可能今日未发酵）\"}, {\"arrow\": \"利多\", \"fgn\": 0, \"grp\": \"R24\", \"head\": \"特斯拉首次公开展示第三代人形机器人Optimus实际运行画面 财联社1月1日电，美国当地时间12月31日（周四），特斯拉正式发布第三代人形机器人 Optimus Gen 3（V3）的首支官方演示视频，此次亮相较公司原计划\", \"ind\": [\"机器人\"], \"link\": [\"出货量→零部件国产化（谐波/行星滚柱丝杠）先受益\"], \"lvl\": \"B\", \"n\": 2, \"pos\": [\"上游 减速器/丝杠/电机 → 中游 本体 → 下游 场景\"], \"pushed\": false, \"stk\": [[\"002050\", \"三花智控\", 5.43], [\"601689\", \"拓普集团\", 6.51], [\"603728\", \"鸣志电器\", 1.62], [\"688017\", \"绿的谐波\", 6.32], [\"002472\", \"双环传动\", 6.96], [\"003021\", \"兆威机电\", 4.3], [\"603667\", \"五洲新春\", 8.44], [\"601100\", \"恒立液压\", 3.58]], \"t\": \"09:19\", \"t2\": \"10:59\", \"theme\": \"机器人/具身智能\", \"txt\": \"特斯拉首次公开展示第三代人形机器人Optimus实际运行画面 财联社1月1日电，美国当地时间12月31日（周四），特斯拉正式发布第三代人形机器人 Optimus Gen 3（V3）的首支官方演示视频，此次亮相较公司原计划的2026年第一季度推迟了约九个月。特斯拉强调，演示中所有动作均由机器人依靠机载摄像头与本地AI算力自主完成，全程无人工远程操控。视频展示了两台机器人户外1对1足球对抗、攀爬泥泞斜坡、双机协同搬运三人座沙发，以及在“Optimus Academy”训练场进行货架分拣和掉落物自主纠错拾取等复杂动作。外观方面，第三代产品采用香槟金与银色胸部背壳，四肢与灵巧手均由黑色材料全包裹，隐藏了此前外露的机械线束。目前，特斯拉加州弗里蒙特工厂已于2026年10月启动早期生产，但该版本暂未开放销售及公布售价，马斯克预计将于2027年底开始向外部企业客户交付。 知情人士：唐华寅已离职理想汽车 将投身运动健康领域创业 财联社1月1日电，记者从多方确认，原理想汽车整车电动产品负责人唐华寅确已离职。有知情人士告诉记者，唐华寅此次创业并非具身智能方向，而是做运动健康穿戴产品，目前还在早期阶段。 （蓝鲸新闻 李卓玲）\", \"verify\": \"机器人执行器概念 +3.91%/+6.7亿\"}, {\"arrow\": \"利多\", \"fgn\": 0, \"grp\": \"R23\", \"head\": \"华为乾崑智驾云端智算规模占全国2% 财联社1月1日电，记者获悉，华为乾崑智驾2026年研发投入接近200亿元，其中云端训练算力投入80亿元，云端智算规模达60 EFLOPS，约占全国智算总规模的2%。\", \"ind\": [\"算力硬件\", \"液冷\", \"电源设备\"], \"link\": [\"云厂 capex→服务器/电力设备；电力是新的瓶颈环节\"], \"lvl\": \"B\", \"n\": 2, \"pos\": [\"上游 电力/冷却 → 中游 服务器/芯片 → 下游 云厂\"], \"pushed\": false, \"stk\": [[\"000977\", \"浪潮信息\", 4.11], [\"603019\", \"中科曙光\", 2.76], [\"601138\", \"工业富联\", 1.11], [\"000938\", \"紫光股份\", 10.02], [\"688256\", \"寒武纪\", -0.24], [\"688041\", \"海光信息\", 0.87], [\"300442\", \"润泽科技\", 3.99], [\"300383\", \"光环新网\", 5.34]], \"t\": \"09:38\", \"t2\": \"13:52\", \"theme\": \"算力/数据中心\", \"txt\": \"华为乾崑智驾云端智算规模占全国2% 财联社1月1日电，记者获悉，华为乾崑智驾2026年研发投入接近200亿元，其中云端训练算力投入80亿元，云端智算规模达60 EFLOPS，约占全国智算总规模的2%。 美国再次批准太空数据中心项目 财联社1月1日电，美国联邦通信委员会2026年12月31日宣布，批准美国初创企业星云公司在低地球轨道建设由8.8万颗卫星组成的太空数据中心。此前，该委员会已批准美国太空探索技术公司建设太空数据中心。据美国媒体报道，美国联邦通信委员会要求星云公司在2033年12月30日前发射该项目的首颗卫星，并在2040年12月30日前完成全部卫星部署。星云公司已于2025年11月成功发射测试性的“星云-1”卫星，该卫星搭载了英伟达公司的H100芯片，旨在测试高性能人工智能计算在太空环境中运行的可行性。星云公司网站信息显示，更新型号的“星云-2”和“星云-3”卫星分别计划于2027年和2028年发射，规划中的太空数据中心可能由8.8万颗“星云-3”卫星组成。\", \"verify\": \"液冷概念 +2.75%/+59.9亿\"}, {\"arrow\": \"双向\", \"fgn\": 1, \"grp\": \"R16\", \"head\": \"【外盘·Reuters】中东忧虑推动油价突破 90 美元，印度股市下跌\", \"ind\": [\"油气开采\", \"油服\"], \"link\": [\"油价↑→上游利润/油服资本开支↑，化工成本端↑\"], \"lvl\": \"B\", \"n\": 1, \"pos\": [\"上游 开采 → 中游 油服/炼化 → 下游 化工\"], \"pushed\": false, \"stk\": [[\"601857\", \"中国石油\", -0.54], [\"600028\", \"中国石化\", -0.33], [\"600938\", \"中国海油\", 0.99], [\"600256\", \"广汇能源\", 1.25], [\"600803\", \"新奥股份\", -0.78], [\"603619\", \"中曼石油\", 3.66], [\"600583\", \"海油工程\", 0.26], [\"600968\", \"海油发展\", 0.22]], \"t\": \"12:24\", \"t2\": \"12:24\", \"theme\": \"油气\", \"txt\": \"【外盘·Reuters】中东忧虑推动油价突破 90 美元，印度股市下跌\", \"verify\": \"无对应板块数据（可能今日未发酵）\"}, {\"arrow\": \"利多\", \"fgn\": 0, \"grp\": \"R26\", \"head\": \"依柯胰岛素医保续约支付范围扩展为2型糖尿病患者 价格降幅近40% 财联社1月1日电，新版国家医保目录正式实施。其中，诺和诺德基础胰岛素周制剂依柯胰岛素注射液（商品名：诺和期）医保续约，支付范围扩展为2型糖尿病患者，价格降\", \"ind\": [\"创新药\", \"CXO\"], \"link\": [\"授权出海（BD）→首付款确认→CXO 订单跟随\"], \"lvl\": \"B\", \"n\": 1, \"pos\": [\"上游 原料/CDMO → 中游 药企 → 下游 医保/商保\"], \"pushed\": false, \"stk\": [[\"600276\", \"恒瑞医药\", 1.26], [\"002422\", \"科伦药业\", 1.15], [\"688266\", \"泽璟制药-U\", 2.79], [\"688443\", \"智翔金泰-U\", 6.8], [\"688137\", \"近岸蛋白\", 5.47], [\"688331\", \"荣昌生物\", 3.15], [\"603259\", \"药明康德\", 3.03]], \"t\": \"14:02\", \"t2\": \"14:02\", \"theme\": \"创新药\", \"txt\": \"依柯胰岛素医保续约支付范围扩展为2型糖尿病患者 价格降幅近40% 财联社1月1日电，新版国家医保目录正式实施。其中，诺和诺德基础胰岛素周制剂依柯胰岛素注射液（商品名：诺和期）医保续约，支付范围扩展为2型糖尿病患者，价格降幅近40%。 （界面新闻记者 陈杨）\", \"verify\": \"无对应板块数据（可能今日未发酵）\"}, {\"arrow\": \"利多\", \"fgn\": 0, \"grp\": \"R13\", \"head\": \"我国完成万米级浮空风电试验验证 财联社1月1日电，今天，万米级浮空风电验证试验在西藏顺利完成，将我国可利用高空风能的高度边界拓展至海拔万米量级，阶段性验证了高空风力发电的工程可行性。浮空风电系统，是通过充氦浮空平台将发电\", \"ind\": [\"风电\"], \"link\": [\"招标量→整机交付→零部件（主轴/法兰）弹性\"], \"lvl\": \"B\", \"n\": 1, \"pos\": [\"上游 玻纤/叶片/铸锻件 → 中游 整机 → 下游 运营\"], \"pushed\": false, \"stk\": [[\"002202\", \"金风科技\", 3.26], [\"601615\", \"明阳智能\", 2.42], [\"300772\", \"运达股份\", 1.03], [\"002487\", \"大金重工\", 1.65], [\"603606\", \"东方电缆\", 0.44], [\"002531\", \"天顺风能\", 1.72], [\"603218\", \"日月股份\", 1.22], [\"300443\", \"金雷股份\", 1.54]], \"t\": \"14:03\", \"t2\": \"14:03\", \"theme\": \"风电\", \"txt\": \"我国完成万米级浮空风电试验验证 财联社1月1日电，今天，万米级浮空风电验证试验在西藏顺利完成，将我国可利用高空风能的高度边界拓展至海拔万米量级，阶段性验证了高空风力发电的工程可行性。浮空风电系统，是通过充氦浮空平台将发电模块送至高空，利用涵道风轮发电机组捕获稳定强风进行发电，并通过电缆将电能传输至地面。此次云川10000项目试验，最大驻空海拔10017米，刷新系留浮空器稳定驻空高度纪录。试验全面检验了平台运行稳定性与系统可靠性，还同步采集了4000米至10000米高度层的风场参数与气象数据，为后续技术迭代积累了一手实测资料。 （央视新闻）\", \"verify\": \"涨停 风电设备×2；风电概念 +1.74%/+14.8亿\"}], 17, 79]",
+ "updated": "14:33",
  "foreign": [
   {
-   "ts": 1798784267,
-   "t": "01-01 14:17",
-   "src": "Bloomberg",
-   "tt": "Wars, AI, White House Race: The Issues Likely to Drive Politics in 2027",
-   "u": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPLVlSWERPYnRtV194VnNDeGFaallVUXV6QXl5R0RYRmtKeGxybXFfLV9jeV9mUGRKQkRGZG95Skx4OUNCallOVUpjaWVpUFlNWlowcHIxc0QyVFlQWF9HSm9qOGNlaGpvM2d4bm9pQzJIUVZMaU1Ed3cyT0pQNHpmaldwZHhTS3hWV0doZDBnZ3pJOFRUOGowaEFoR3JfaW5pTUptNW1GZ3BRb1NjN3JxMzF1RFVxUlhZZDNlOFN3dw?oc=5",
-   "th": "",
-   "zh": "战争、人工智能、白宫竞选：2027 年可能推动政治的问题"
-  },
-  {
-   "ts": 1798784156,
-   "t": "01-01 14:15",
-   "src": "Bloomberg",
-   "tt": "The Unforeseen Risks That Could Shake Wall Street in 2027",
-   "u": "https://www.bloomberg.com/news/videos/2027-01-01/the-unforeseen-risks-that-could-shake-wall-street-in-2027",
-   "th": "美股/纳指",
-   "zh": "2027 年可能撼动华尔街的不可预见风险"
-  },
-  {
-   "ts": 1798784100,
-   "t": "01-01 14:15",
-   "src": "Bloomberg",
-   "tt": "Wall Street’s 2027 Risks to Watch Span AI Chaos to Debt Crisis",
-   "u": "https://www.bloomberg.com/news/articles/2027-01-01/wall-street-2027-risks-span-ai-oil-debt-bonds-trump",
-   "th": "美股/纳指",
-   "zh": "华尔街 2027 年值得关注的风险从人工智能混乱到债务危机"
-  },
-  {
-   "ts": 1798783249,
-   "t": "01-01 14:00",
-   "src": "Bloomberg",
-   "tt": "Tina Brown’s Take on the Year Ahead",
-   "u": "https://www.bloomberg.com/news/videos/2027-01-01/tina-brown-s-take-on-the-year-ahead",
-   "th": "",
-   "zh": "蒂娜·布朗对未来一年的看法"
-  },
-  {
-   "ts": 1798781115,
-   "t": "01-01 13:25",
-   "src": "Bloomberg",
-   "tt": "The AI Story Is Getting Weird",
-   "u": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNUUtlcmFGd1pjMHBiVzhTOExoS05lVmpKTV9oZkVweW1iNUVwZXNBdldWVkRGeXlBdm5sU0dESlUxeWpsVGRGelNVQ09RWmNmX255SGVVZnBKVjFNUFhsVll1LVRYNEIxY0JFaTdKaFRjOU9ZRHNzdThEQUlzaXdaT3FTSmdGOXJTQ1Bn?oc=5",
-   "th": "人工智能",
-   "zh": "人工智能的故事变得奇怪"
-  },
-  {
-   "ts": 1798780049,
-   "t": "01-01 13:07",
-   "src": "Reuters",
-   "tt": "China vows countermeasures over US law banning Chinese cars",
-   "u": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNR3JBQXFQTm9Cd1JvemdobEpzV05vQnZqdzZhN2J3T0I1Wkw3VTBSQmQ2UHNvY01VcVJOVU5VTFhiUmRiTnRKLVBNcEtsTWs5OTlXU2pnelN4RGZCbHhzQXpINFZBYUtab2htbERVd3h5YVI2Yk9HdkhvakZZUkkxcmxVdVM2andEa3NVeWJ6NEtXTHRVVy1pVDNidGdVMkNqaUlsYUU1Vl9VUUk?oc=5",
-   "th": "",
-   "zh": "中国誓言对美国禁止中国汽车的法律采取反制措施"
-  },
-  {
-   "ts": 1798779709,
-   "t": "01-01 13:01",
-   "src": "Reuters",
-   "tt": "World welcomes 2027 with fireworks and hopes for peace",
-   "u": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOc0RpUWRZQnFYUTN5ckNGdElDWGREaFFYUy1KZnJiS1JCTlBpSlJoR2Z0MUpaU2FiQnloMjFYZ0FZY2ZZbkVPQ1RfQmJOdmU0NU1SWjRibXR1a3pJYXNLYVdNcHdrZXk2amMwWWJTVXFWUmZGVS1FczRKWG1wSGowNkhXRkY3NzI5UldxVThwM0s5cVV5ajFfeA?oc=5",
-   "th": "",
-   "zh": "世界以烟火迎接2027年，寄予和平的希望"
-  },
-  {
-   "ts": 1798779569,
-   "t": "01-01 12:59",
-   "src": "Reuters",
-   "tt": "Three Trump-backed projects win panel's approval as allies rush to reshape Washington",
-   "u": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPcFFqM0RSVkJtN1lzaE96UE91QVBwd1BScWUyRE9XR09NNkhsUlpnZElzWmFBa3NwcHpUUzMzd0hUZDRiSmx6RHVidEkzMXpqSmk0NVVTQkdHUHp6empVeTVFeHZnTi1UX3BST1FtTnpxaV9aR05uSEZ2VGFFWVpjSmNEU3dXRldqUHk3R2dJNlJuUkE1MzRIUkI4R0lWNUV4LXc?oc=5",
-   "th": "",
-   "zh": "随着盟友急于重塑华盛顿，特朗普支持的三个项目获得了专家组的批准"
-  },
-  {
-   "ts": 1798778114,
-   "t": "01-01 12:35",
-   "src": "Bloomberg",
-   "tt": "Chinese Court Declares Evergrande’s Main Onshore Unit Bankrupt",
-   "u": "https://www.bloomberg.com/news/articles/2027-01-01/chinese-court-declares-evergrande-s-main-onshore-unit-bankrupt",
-   "th": "",
-   "zh": "中国法院宣布恒大主要境内子公司破产"
-  },
-  {
-   "ts": 1798777445,
-   "t": "01-01 12:24",
-   "src": "Reuters",
-   "tt": "Indian shares slip as Middle East worries push oil above $90",
-   "u": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQRERGX1U2UE5qZkpJWW0yQVRLTU93STBCcm9tcy0xQy1uMGhEa0JwT01yUVpfTWk4UlBISHNFWm1SakNiTTVjWTAybkNwcTVISHlVVGNRU1NCQVJORzhUU2dNXzB0SnRUNzFOa1hrcDhoOGY5V0RlMjdoMUx1ZjMxX3pEUndaZFIzczVidFh2Q3JlTmdsYy1CVEZZeFh0WWtwTmtWcnkxeWVUUQ?oc=5",
-   "th": "",
-   "zh": "中东忧虑推动油价突破 90 美元，印度股市下跌"
-  },
-  {
-   "ts": 1798773284,
-   "t": "01-01 11:14",
-   "src": "Reuters",
-   "tt": "Anthropic to audit data practices, vendor ties after privacy incidents",
-   "u": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPaDBkVGJhR2kyXzlsWGZ2RFJKVmw0ek9nUjRMX0hpTkRfMm40LU9TT2RIVjFBVlVERUxWenFFb2tHX3JyX0hteXpXSnRHTGN3TDF0TWY0Tmt4ZGllT3k0b2J0elphQzVhWGlQLXRodVdQcTAtTjB2ZVRqbHZrSk9GZ3JhUzFPU2doaUJic0RNRWljelN4M0ZvSV9IU1pwSmtyNGpwQTh5SkhoSFlCQWdMWg?oc=5",
-   "th": "",
-   "zh": "隐私事件后人为审计数据实践、供应商关系"
-  },
-  {
-   "ts": 1798773119,
-   "t": "01-01 11:11",
-   "src": "Bloomberg",
-   "tt": "RBI Chief Sees Limited Hit to India’s Growth From Rate Hike",
-   "u": "https://www.bloomberg.com/news/articles/2027-01-01/rbi-chief-sees-limited-hit-to-india-s-growth-from-rate-hike",
-   "th": "美联储/利率",
-   "zh": "印度储备银行行长认为加息对印度经济增长的打击有限"
-  },
-  {
-   "ts": 1798772702,
-   "t": "01-01 11:05",
-   "src": "Reuters",
-   "tt": "Taiwan president says 'Taiwan is Taiwan, China is China' after Trump remark",
-   "u": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQTDZCcE5xVUNPV21kOU5SQTRNYi1iejhrTGhXbm9uVEt5VWEtV0ktVTNvV1hzbGg4d0pxR0hSTFNTbVZJOGgtWHpuLTJHU2pWUHNUR3RCYkt5eEVEekY4N0lLTlBHNjlRWTd4WmRyZkhTQWRzMHVjTV9nMk9tRTVDcUpTRk5qMFNsTGpXNHRXQUJRaHFjVkk1cUtucTFJV1gzZ2dmd01BaEk4cVFzSEFWRkw2RE5BaTk5YU5uRQ?oc=5",
-   "th": "",
-   "zh": "特朗普言论后，台湾总统称“台湾是台湾，中国是中国”"
-  },
-  {
-   "ts": 1798772548,
-   "t": "01-01 11:02",
-   "src": "Reuters",
-   "tt": "US raises tariff on Canadian autos, intensifying trade war",
-   "u": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNQlRfZzQ5Ul9ILUZDZWNlMWt1T3RkVEdzbWVWbmZINWctUGpwa05TR2ljR3A3TklhbjUyTWlRRTZnTGtqLU1GbkRFU2VNejlCTGZmb1huRGViTEZtR3p5bHpNYmdQMVhyLVhZWE52SzZodmhvRUszQnpEVHphaUlGVkNnZi1zRXBFVkk0NFBheGdPSGtQdFo4?oc=5",
+   "ts": 1798759328,
+   "t": "01-01 07:22",
+   "src": "CNBC",
+   "tt": "Trump hikes Canada auto tariffs to 35%",
+   "u": "https://www.cnbc.com/2026/12/31/trump-canada-auto-tariffs.html",
    "th": "出口管制/实体清单",
-   "zh": "美国对加拿大汽车加征关税，贸易战加剧"
+   "zh": "特朗普将加拿大汽车关税上调至35%"
   },
   {
-   "ts": 1798772389,
-   "t": "01-01 10:59",
-   "src": "Reuters",
-   "tt": "Trump says 'nothing imminent' on Iran strikes as Tehran seeks regional talks",
-   "u": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQaU9LTlZxU2dmdEZLRnZBTWJ2RlgwZ1R4YllhUzV5NjRVN0tiTVZucGc5NXhtNVpkRjhOay1TOGt2S0d2MmVrdnR4ZHBtU3Iwa1F4MFN4TGY0dEdVWVdSV0I0Snh6UWxFR3c0Z1c3QzQ2R3BuYVMyWjYwN05BQlRjaE1DWE93SzQwUE42NnFFWE41ZlFtNzhUTTR3X3lJbkN6ZGx5NG9zUm4?oc=5",
+   "ts": 1798757901,
+   "t": "01-01 06:58",
+   "src": "CNBC",
+   "tt": "Trump taps EPA boss Lee Zeldin for acting UN ambassador",
+   "u": "https://www.cnbc.com/2026/12/31/trump-lee-zeldin-un-ambassador.html",
+   "th": "",
+   "zh": "特朗普任命环保署署长李·泽尔丁担任代理联合国大使"
+  },
+  {
+   "ts": 1798751893,
+   "t": "01-01 05:18",
+   "src": "CNBC",
+   "tt": "FAA strikes deal for potential stake in AI firm Air Space Intelligence",
+   "u": "https://www.cnbc.com/2026/12/31/faa-air-space-intelligence-deal-equity-stake.html",
    "th": "地缘冲突/军事打击",
-   "zh": "特朗普表示德黑兰寻求地区谈判之际对伊朗袭击“没有迫在眉睫的事情”"
+   "zh": "美国联邦航空管理局（FAA）就收购人工智能公司Air Space Intelligence的潜在股份达成协议"
   },
   {
-   "ts": 1798771999,
-   "t": "01-01 10:53",
-   "src": "Bloomberg",
-   "tt": "Anwar Says Zahid Out of Cabinet as Other UMNO Ministers Return",
-   "u": "https://www.bloomberg.com/news/articles/2027-01-01/anwar-ibrahim-umno-zahid-hamidi-out-of-cabinet-other-ministers",
+   "ts": 1798751398,
+   "t": "01-01 05:09",
+   "src": "CNBC",
+   "tt": "10-year Treasury yield jumps to 5.2% to end 2026 as oil rallies on Iran report",
+   "u": "https://www.cnbc.com/2026/12/31/treasury-yields-iran-war.html",
    "th": "",
-   "zh": "安瓦尔称扎希德退出内阁，其他巫统部长回归"
+   "zh": "受伊朗报告提振油价影响，10年期国债收益率飙升至5.2%，直至2026年底"
   },
   {
-   "ts": 1798771995,
-   "t": "01-01 10:53",
-   "src": "Reuters",
-   "tt": "New Trump consumer watchdog chief rescinds plan to cut agency staff, email says",
-   "u": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOVTBlUW9UUEh5a0RqYkxXejloTnFGQTIxSmc4dHJFUkZ3enBiX282RTVHU3o0dHhZUVp0TC1qTjNocm5qb1N0RkRPdUllX25VRWpjS0RDRmRCcmIwd1JjeVNhNkJGQ0tpb0c4WVVETEdTaHA2aFJLTDZjdUtuclM3anY5TUZ3UnNDVjI3a0pzM2dXRTl5SHRQRWJCN0dQV0lUSmprMXJxdFpac3hmLWJ5RkVPenI5THp5bVpBag?oc=5",
-   "th": "",
-   "zh": "电子邮件称，特朗普新任消费者监管机构负责人撤销了削减机构人员的计划"
-  },
-  {
-   "ts": 1798771508,
-   "t": "01-01 10:45",
-   "src": "Reuters",
-   "tt": "Russia, Ukraine mark the New Year after trading accusations of breaking their truce",
-   "u": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNUHQ5YnQ0MUxpdTU2azRjMk1XcjJhT0NSN0M1S1JYQjZsdUxQUHFXT2cyQlFRNF9maGN6Zlg2TnJBVFRNRXVVU0NiR0VBQS1pRjd6ZUZhWG9xekFNRkloYXNVUGhrcnlsSllMckpLTjhhaE84MzhPRzF0U29tOHNRM0xwRFE2TC1lOU5VdnZRYUNZYjFHeFRzUW5pSXNaT0tVQ2pKRTRJVnhZNmxLa29JZndfTTl2cGNXdWl3?oc=5",
-   "th": "",
-   "zh": "俄罗斯和乌克兰在相互指责破坏休战后庆祝新年"
-  },
-  {
-   "ts": 1798770109,
-   "t": "01-01 10:21",
-   "src": "Bloomberg",
-   "tt": "Trump Says Nothing Imminent on Iran Amid Worries of New Strikes",
-   "u": "https://www.bloomberg.com/news/articles/2027-01-01/trump-says-nothing-imminent-iran-worries-new-strikes-middle-east",
+   "ts": 1798747676,
+   "t": "01-01 04:07",
+   "src": "CNBC",
+   "tt": "Oil prices post biggest annual gain in 5 years as Trump weighs renewed Iran strikes",
+   "u": "https://www.cnbc.com/2026/12/31/oil-price-trump-iran-war-2026.html",
    "th": "地缘冲突/军事打击",
-   "zh": "由于担心新的袭击，特朗普没有表示即将对伊朗采取任何行动"
+   "zh": "随着特朗普考虑再次对伊朗发动袭击，油价录得5年来最大年度涨幅"
   },
   {
-   "ts": 1798769886,
-   "t": "01-01 10:18",
-   "src": "Reuters",
-   "tt": "Blackout lifts just in time for Kyiv New Year party",
-   "u": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNajIzd3VQbUN4cmt6alJrTEphM2o1VUxUYVRxeExLaHFZWGw0TDZJR2trNkFMMjhDRzdoeVNrZC0yWGJYbDdCbURkQTZRMjlZdG4xaWtFeUt0Z3hPdGJvSThnalFfR1I3UFdERWZVOUx1b3E5aS1GZTN3MW1WSThDNl9ZM1E5ZkJjakdOM2w4Nk85WE1V?oc=5",
-   "th": "",
-   "zh": "停电正好赶上基辅新年派对"
+   "ts": 1798745347,
+   "t": "01-01 03:29",
+   "src": "CNBC",
+   "tt": "Our top and bottom 3 stocks this year — and what the laggards need to get back on track",
+   "u": "https://www.cnbc.com/investingclub/2026/12/31/our-top-and-bottom-3-stocks-this-year-and-what-the-laggards-need-to-get-back-on-track.html",
+   "th": "美股/纳指",
+   "zh": "我们今年的前三名和后三名股票——以及落后者需要做些什么才能重回正轨"
   },
   {
-   "ts": 1798769863,
-   "t": "01-01 10:17",
-   "src": "Reuters",
-   "tt": "China court declares Evergrande's main property unit bankrupt",
-   "u": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQaUxoZHVSUE9yb1g1M0F6dm5vdmZ1RW55cXRWZ0xMenBCUm53cTFNZE9ONDN3SFg5bDdJbVY1YTVPLUkwWmxnT3BPWGg4XzY0OHp6amxlSEZXamZGbXI2Z1lVYjdZUlhoOWgyWkxYMVRVVjBqdnZleG53S1lMYXAzTHRCUVB0TDlIeUxxczNjcUJOSDExa2hYNDdKNWVhZTBKb3k0MXMtcU5pcVJCR1RramJHMA?oc=5",
-   "th": "",
-   "zh": "中国法院宣布恒大主要财产部门破产"
+   "ts": 1798744891,
+   "t": "01-01 03:21",
+   "src": "CNBC",
+   "tt": "Copper prices jump the most since July 2025 after Trump’s 15% tariff",
+   "u": "https://www.cnbc.com/2026/12/31/copper-prices-trump-tariff.html",
+   "th": "出口管制/实体清单",
+   "zh": "特朗普宣布征收15%关税后，铜价创2025年7月以来最大涨幅"
   },
   {
-   "ts": 1798769760,
-   "t": "01-01 10:16",
-   "src": "Reuters",
-   "tt": "Trump urges federal probes using Cold War-era law that outlawed Communist Party",
-   "u": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQMEhaWXRYdHVSUVJCSUZmb3RkSXZTR0xlakdaaVZ6dWN6ODd6SVBiV2VKTUxLdUhGUWNpZkFJTldBSnVLUFQzXzUtN18tSV95bEVqWjZtYnJNTlI1cldWclJqLXJlVWZ1Q2hXeVRWUWs0LWRkTkliNnVUYURvekRWWEpYNXhQb3AtQ196eDY1bVhDbmExeDNuWi1kb3A3RHNOSWlYYWN3YktUc1JCREREY2k1RTdKbDhLczFj?oc=5",
+   "ts": 1798739133,
+   "t": "01-01 01:45",
+   "src": "CNBC",
+   "tt": "Houthis deploy mines at oil chokepoint in southern Red Sea, Saudi military says",
+   "u": "https://www.cnbc.com/2026/12/31/houthi-mine-red-sea-saudi-arabia-iran-war.html",
    "th": "",
-   "zh": "特朗普敦促联邦调查使用冷战时期禁止共产党的法律"
+   "zh": "沙特军方称，胡塞武装在红海南部石油咽喉地带布设地雷"
   },
   {
-   "ts": 1798769609,
-   "t": "01-01 10:13",
-   "src": "Bloomberg",
-   "tt": "- Bloomberg.com",
-   "u": "https://news.google.com/rss/articles/CBMiQ0FVX3lxTFBleTVuZ1R4LU5vSmxDY3Mxd3JKV0lPbDc4c0lMOU1TNkdFdHZLTlJJSmtVdU9KaDFiRXgwQzBZNWRlWG8?oc=5",
+   "ts": 1798738664,
+   "t": "01-01 01:37",
+   "src": "CNBC",
+   "tt": "Hassett says cyber risks have dropped even as NSA urges faster security upgrades",
+   "u": "https://www.cnbc.com/2026/12/31/-us-ai-post-quantum-cryptography-upgrade-guidance.html",
    "th": "",
-   "zh": "- 彭博社"
+   "zh": "Hassett表示，即使美国国家安全局敦促更快地进行安全升级，网络风险也已下降。"
   },
   {
-   "ts": 1798767184,
-   "t": "01-01 09:33",
-   "src": "Bloomberg",
-   "tt": "Taiwan’s Lai Urges Firmer China Deterrence Citing Hong Kong",
-   "u": "https://www.bloomberg.com/news/articles/2027-01-01/taiwan-lai-ching-te-stronger-china-deterrence-citing-hong-kong",
+   "ts": 1798736601,
+   "t": "01-01 01:03",
+   "src": "CNBC",
+   "tt": "China rehearsed keeping U.S. forces out of a Taiwan conflict, Pentagon says",
+   "u": "https://www.cnbc.com/2026/12/31/china-taiwan-military-us-pentagon-report.html",
    "th": "",
-   "zh": "台湾赖昌星以香港为由敦促中国加强威慑"
+   "zh": "五角大楼称，中国演练了将美军排除在台湾冲突之外的行动"
   },
   {
-   "ts": 1798766620,
-   "t": "01-01 09:23",
-   "src": "Bloomberg",
-   "tt": "Ricardo Martinelli, Ex-President of Panama, Convicted in Odebrecht Graft Case",
-   "u": "https://www.bloomberg.com/news/articles/2027-01-01/ricardo-martinelli-ex-president-of-panama-convicted-odebrecht-graft-case",
+   "ts": 1798736525,
+   "t": "01-01 01:02",
+   "src": "CNBC",
+   "tt": "Energy investing outlook for 2027: Four themes to watch",
+   "u": "https://www.cnbc.com/2026/12/31/energy-investing-outlook-for-2027-four-themes-to-watch.html",
    "th": "",
-   "zh": "巴拿马前总统里卡多·马丁内利因奥德布雷希特贪污案被判有罪"
+   "zh": "2027年能源投资展望：值得关注的四大主题"
   },
   {
-   "ts": 1798766149,
-   "t": "01-01 09:15",
-   "src": "Bloomberg",
-   "tt": "Joe McMenemon, Impexium Corp: Profile and Biography",
-   "u": "https://news.google.com/rss/articles/CBMickFVX3lxTE1yS1FhSzdjV2JoWVZqMzRQZ2xXSjBDcUZHOWFPVy1uVnFoXzM3Y1kwODVTRnEwbWtzMTl5VXpDcnFOTGt4cHJWQ0FBZTcyNWpPQ21zZW1rSkNSMWFWMGJCa2U2a2FNNEx6Z0ZpU3ZJMDhPdw?oc=5",
+   "ts": 1798734058,
+   "t": "01-01 00:20",
+   "src": "CNBC",
+   "tt": "New Medicaid work requirements are about to go into effect. Many states are not ready",
+   "u": "https://www.cnbc.com/2026/12/31/medicaid-work-requirements-eligibility.html",
    "th": "",
-   "zh": "Joe McMenemon，Impexium Corp：简介和传记"
+   "zh": "新的Medicaid工作要求即将生效。许多州尚未做好准备"
+  },
+  {
+   "ts": 1798730637,
+   "t": "12-31 23:23",
+   "src": "CNBC",
+   "tt": "Your boss can put $5,400 toward your student loans in 2027. Here's what to know",
+   "u": "https://www.cnbc.com/2026/12/31/employer-student-loan-repayment-benefits-2027.html",
+   "th": "",
+   "zh": "2027年，您的老板可以为您的学生贷款提供5,400美元。以下是您需要了解的信息"
+  },
+  {
+   "ts": 1798723685,
+   "t": "12-31 21:28",
+   "src": "CNBC",
+   "tt": "Nike: Just buy it — for less, says Mike Khouw",
+   "u": "https://www.cnbc.com/2026/12/31/nike-just-buy-it-for-less-says-mike-khouw.html",
+   "th": "",
+   "zh": "耐克：迈克·考说，就买吧——而且更便宜"
+  },
+  {
+   "ts": 1798720044,
+   "t": "12-31 20:27",
+   "src": "CNBC",
+   "tt": "Bombshell court ruling takes down one of crypto’s hottest trades",
+   "u": "https://www.cnbc.com/2026/12/30/bombshell-court-ruling-takes-down-one-of-cryptos-hottest-trades.html",
+   "th": "加密/稳定币",
+   "zh": "法院的爆炸性裁决叫停了加密货币领域最热门的交易之一"
+  },
+  {
+   "ts": 1798716120,
+   "t": "12-31 19:22",
+   "src": "CNBC",
+   "tt": "Wall Street's last test of 2026",
+   "u": "https://www.cnbc.com/2026/12/31/fed-reserve-minutes-jobless-claims-copper-tariff.html",
+   "th": "美股/纳指",
+   "zh": "华尔街在 2026 年的最后一次考验"
+  },
+  {
+   "ts": 1798696801,
+   "t": "12-31 14:00",
+   "src": "CNBC",
+   "tt": "Booming pharma stocks face a testing year of cheaper GLP-1s, cancer trials, and patent cliffs",
+   "u": "https://www.cnbc.com/2026/12/31/pharma-2027-obesity-drugs-cancer.html",
+   "th": "美股/纳指",
+   "zh": "蓬勃发展的医药股将面临一个充满考验的年份，包括更便宜的GLP-1药物、癌症临床试验和专利悬崖"
+  },
+  {
+   "ts": 1798687580,
+   "t": "12-31 11:26",
+   "src": "CNBC",
+   "tt": "Crypto hack losses more than tripled to a record high in 2026 with overall theft at $10 billion",
+   "u": "https://www.cnbc.com/2026/12/31/crypto-hack-losses-2026.html",
+   "th": "加密/稳定币",
+   "zh": "2026年，加密货币黑客攻击损失增加两倍多，创历史新高，总被盗金额达100亿美元"
+  },
+  {
+   "ts": 1798684973,
+   "t": "12-31 10:42",
+   "src": "CNBC",
+   "tt": "China's factory activity contracts for a third straight month",
+   "u": "https://www.cnbc.com/2026/12/31/chinas-factory-activity-contracts-for-a-third-straight-month.html",
+   "th": "",
+   "zh": "中国工厂活动连续第三个月萎缩"
+  },
+  {
+   "ts": 1798676653,
+   "t": "12-31 08:24",
+   "src": "CNBC",
+   "tt": "Inside India newsletter: Gold’s worst drop since 2013 puts India’s booming loan industry at risk",
+   "u": "https://www.cnbc.com/2026/12/31/india-gold-loan-bain-blackstone.html",
+   "th": "",
+   "zh": "Inside India通讯：黄金价格创2013年以来最大跌幅，印度蓬勃发展的贷款业面临风险"
+  },
+  {
+   "ts": 1798672394,
+   "t": "12-31 07:13",
+   "src": "CNBC",
+   "tt": "This tiny Asian country is set to be the first to fly tourists in air taxis",
+   "u": "https://www.cnbc.com/2026/12/31/sri-lanka-tourism-air-taxis-ehang-china.html",
+   "th": "",
+   "zh": "这个小小的亚洲国家将成为首个让游客乘坐空中出租车的国家"
+  },
+  {
+   "ts": 1798669299,
+   "t": "12-31 06:21",
+   "src": "CNBC",
+   "tt": "Snap agrees to pay up to $500 million in settlement with state AGs over child social media use",
+   "u": "https://www.cnbc.com/2026/12/30/snap-to-pay-up-to-500-million-in-settlement-child-social-media-use.html",
+   "th": "",
+   "zh": "Snap同意向各州总检察长支付高达5亿美元的和解金，以解决儿童使用社交媒体的问题"
+  },
+  {
+   "ts": 1798665467,
+   "t": "12-31 05:17",
+   "src": "CNBC",
+   "tt": "Short-term Treasury yields inch lower as investors assess Fed minutes",
+   "u": "https://www.cnbc.com/2026/12/30/us-treasurys-bonds-yields.html",
+   "th": "美联储/利率",
+   "zh": "随着投资者评估美联储会议纪要，短期国债收益率小幅走低"
+  },
+  {
+   "ts": 1798660069,
+   "t": "12-31 03:47",
+   "src": "CNBC",
+   "tt": "Prediction market traders are split on rate outlook for 2027",
+   "u": "https://www.cnbc.com/2026/12/30/prediction-market-traders-are-split-on-rate-outlook-for-2027.html",
+   "th": "",
+   "zh": "预测市场交易员对 2027 年利率展望存在分歧"
+  },
+  {
+   "ts": 1798659821,
+   "t": "12-31 03:43",
+   "src": "CNBC",
+   "tt": "Fed officials see more rate hikes ahead, with some open to bigger moves, minutes show",
+   "u": "https://www.cnbc.com/2026/12/30/fed-officials-see-more-rate-hikes-ahead-with-some-open-to-bigger-moves-minutes-show.html",
+   "th": "美联储/利率",
+   "zh": "会议纪要显示，美联储官员认为未来将有更多次加息，一些官员倾向于更大幅度的加息。"
   }
  ],
+ "total": 79,
+ "clusters": 10,
+ "unmatched": 16,
  "counts": {
   "S": 2,
   "A": 1,
-  "B": 8
+  "B": 7
  },
  "items": [
   {
@@ -252,7 +242,7 @@
    "lvl": "S",
    "t": "07:30",
    "t2": "11:12",
-   "n": 12,
+   "n": 10,
    "theme": "地缘冲突/军事打击＋古巴/镍钴供应",
    "head": "刚果（金）政府与反政府联盟同意人道主义停火 财联社1月1日电，刚果（金）政府12月31日发布声明说，刚政府与反政府政治军事联盟“国家重建阵线”同意实施为期一个月的人道主义停火。声明说，停火将于刚果（金）东部时间31日22",
    "txt": "刚果（金）政府与反政府联盟同意人道主义停火 财联社1月1日电，刚果（金）政府12月31日发布声明说，刚政府与反政府政治军事联盟“国家重建阵线”同意实施为期一个月的人道主义停火。声明说，停火将于刚果（金）东部时间31日22时生效，为期一个月，经双方同意可延长。停火期间，双方将为受冲突影响地区的人道主义援助提供便利，保障人员及物资自由通行。 胡塞武装媒体：沙特空袭也门塞利夫港致4人死亡 财联社1月1日电，也门胡塞武装控制的马西拉电视台12月31日报道称，沙特阿拉伯当天两次空袭也门西部荷台达省塞利夫港，造成至少4人死亡、11人受伤。报道称，沙特当天还空袭拉赫季省南部一处临时住所，造成包括妇女和儿童在内8人死亡。胡塞武装军事发言人叶海亚·萨雷亚同日称，沙特在过去24小时内对包括也门首都萨那在内的多个目标发动206次空袭。2014年，胡塞武装夺取萨那，也门政府被迫迁至南部城市亚丁。2015年，沙特主导的多国联军介入也门冲突，支持也门政府打击胡塞武装。近期，沙特与胡塞武装互袭力度增强。 伊朗多地跨年夜传出爆炸声 美军否认对伊朗发动袭击 财联社1月1日电，据媒体援引美国中央司令部（CENTCOM）消息人士报道，针对伊朗南部多地于跨年夜传出爆炸声的消息，美军方面已明确否认对伊朗发动了任何军事袭击。此前，伊朗南部阿巴斯港、格什姆岛及中部伊斯法罕等地接连传出爆炸声，伊朗国家电视台随后亦否认阿巴斯港机场",
@@ -266,6 +256,7 @@
     "有色金属"
    ],
    "arrow": "双向",
+   "verify": "涨停 军工电子×3；军工 +2.66%/+51.5亿；黄金概念 +2.69%/+52.9亿；航运概念 +0.64%/-2.5亿；有色金属 +4.26%/+51.4亿",
    "stk": [
     [
      "600760",
@@ -308,8 +299,7 @@
      2.89
     ]
    ],
-   "fgn": 2,
-   "verify": "涨停 军工电子×3；军工 +2.66%/+51.5亿；黄金概念 +2.69%/+52.9亿；航运概念 +0.64%/-2.5亿；有色金属 +4.26%/+51.4亿",
+   "fgn": 0,
    "pos": [
     "事件驱动（不落产业链，属风险溢价）",
     "上游资源（古巴镍钴，全球储量约 5%，Moa 镍矿）"
@@ -324,17 +314,18 @@
    "grp": "R3",
    "lvl": "S",
    "t": "08:11",
-   "t2": "11:02",
+   "t2": "07:22",
    "n": 3,
    "theme": "关税",
    "head": "美国白宫宣布对加拿大乘用车加征关税 财联社1月1日电，美国白宫12月31日发布由总统特朗普签署的公告，宣布对加拿大乘用车加征关税，税率将从目前的25%提高至35%，并对汽车核心零部件征收35%的关税。根据公告，对于符合美",
-   "txt": "美国白宫宣布对加拿大乘用车加征关税 财联社1月1日电，美国白宫12月31日发布由总统特朗普签署的公告，宣布对加拿大乘用车加征关税，税率将从目前的25%提高至35%，并对汽车核心零部件征收35%的关税。根据公告，对于符合美墨加协定优惠待遇条件的加拿大乘用车及核心零部件，仅就其非美国成分的价值征收上述关税。新关税将在美国商务部发布相关通知后一周内生效。特朗普曾于2026年8月在社交媒体上发文说，将从2027年1月1日起，把对加拿大汽车、汽车零部件和钢铁等产品的进口关税提高至50%。 加拿大总理回应美加征汽车关税：毫无正当理由 当地时间2026年12月31日，针对美国宣布将加拿大产乘用车及核心汽车零部件附加关税提高至35%，加拿大总理马克·卡尼表态称，美方这些关税措施完全缺乏正当理由，且直接违反了美国在《加拿大-美国-墨西哥协定》项下的义务。卡尼表示，加拿大方面正在认真评估美国这些新的关税举措。卡尼称，如果这些关税付诸实施，加方“将毫不犹豫地采取相应行动，以保护加拿大工人和企业”。美方当天在2025年3月启动的“232条款”汽车及零部件关税框架下签署公告，称将加拿大产乘用车及核心汽车零部件附加关税提高至35%（符合美墨加协定优惠条件的仅就非美国产值部分计征）。 【外盘·Reuters】美国对加拿大汽车加征关税，贸易战加剧",
+   "txt": "美国白宫宣布对加拿大乘用车加征关税 财联社1月1日电，美国白宫12月31日发布由总统特朗普签署的公告，宣布对加拿大乘用车加征关税，税率将从目前的25%提高至35%，并对汽车核心零部件征收35%的关税。根据公告，对于符合美墨加协定优惠待遇条件的加拿大乘用车及核心零部件，仅就其非美国成分的价值征收上述关税。新关税将在美国商务部发布相关通知后一周内生效。特朗普曾于2026年8月在社交媒体上发文说，将从2027年1月1日起，把对加拿大汽车、汽车零部件和钢铁等产品的进口关税提高至50%。 加拿大总理回应美加征汽车关税：毫无正当理由 当地时间2026年12月31日，针对美国宣布将加拿大产乘用车及核心汽车零部件附加关税提高至35%，加拿大总理马克·卡尼表态称，美方这些关税措施完全缺乏正当理由，且直接违反了美国在《加拿大-美国-墨西哥协定》项下的义务。卡尼表示，加拿大方面正在认真评估美国这些新的关税举措。卡尼称，如果这些关税付诸实施，加方“将毫不犹豫地采取相应行动，以保护加拿大工人和企业”。美方当天在2025年3月启动的“232条款”汽车及零部件关税框架下签署公告，称将加拿大产乘用车及核心汽车零部件附加关税提高至35%（符合美墨加协定优惠条件的仅就非美国产值部分计征）。 【外盘·CNBC】特朗普将加拿大汽车关税上调至35%",
    "ind": [
     "出口链",
     "纺织服装",
     "家电"
    ],
    "arrow": "双向",
+   "verify": "无对应板块数据（可能今日未发酵）",
    "stk": [
     [
      "600448",
@@ -378,7 +369,6 @@
     ]
    ],
    "fgn": 1,
-   "verify": "无对应板块数据（可能今日未发酵）",
    "pos": [
     "下游出口（成本/订单转移）"
    ],
@@ -400,6 +390,7 @@
     "航运"
    ],
    "arrow": "利多",
+   "verify": "航运概念 +0.64%/-2.5亿",
    "stk": [
     [
      "601919",
@@ -443,7 +434,6 @@
     ]
    ],
    "fgn": 0,
-   "verify": "航运概念 +0.64%/-2.5亿",
    "pos": [
     "中游 运输（运力供给）"
    ],
@@ -456,17 +446,16 @@
    "grp": "FED",
    "lvl": "B",
    "t": "07:54",
-   "t2": "11:11",
-   "n": 2,
-   "theme": "日本央行/日元＋美联储/通胀",
+   "t2": "07:54",
+   "n": 1,
+   "theme": "日本央行/日元",
    "head": "据媒体报道，富士通将从2027财年起在5年内向量子领域投资3000亿日元。",
-   "txt": "据媒体报道，富士通将从2027财年起在5年内向量子领域投资3000亿日元。 【外盘·Bloomberg】印度储备银行行长认为加息对印度经济增长的打击有限",
+   "txt": "据媒体报道，富士通将从2027财年起在5年内向量子领域投资3000亿日元。",
    "ind": [
-    "出口链",
-    "黄金",
-    "成长股"
+    "出口链"
    ],
    "arrow": "双向",
+   "verify": "无对应板块数据（可能今日未发酵）",
    "stk": [
     [
      "600690",
@@ -497,27 +486,14 @@
      "002984",
      "森麒麟",
      0.36
-    ],
-    [
-     "600547",
-     "山东黄金",
-     1.34
-    ],
-    [
-     "600489",
-     "中金黄金",
-     2.62
     ]
    ],
-   "fgn": 1,
-   "verify": "黄金概念 +2.69%/+52.9亿",
+   "fgn": 0,
    "pos": [
-    "宏观（汇率/套息）",
-    "宏观（无风险利率）"
+    "宏观（汇率/套息）"
    ],
    "link": [
-    "日元加息→套息平仓→全球风险资产去杠杆",
-    "通胀韧性→降息预期下调→金价受压、成长估值分母↑"
+    "日元加息→套息平仓→全球风险资产去杠杆"
    ],
    "pushed": false
   },
@@ -535,6 +511,7 @@
     "电网设备"
    ],
    "arrow": "利多",
+   "verify": "电力物联网 +3.04%/+5.1亿；涨停 电网设备×1",
    "stk": [
     [
      "600406",
@@ -578,7 +555,6 @@
     ]
    ],
    "fgn": 0,
-   "verify": "电力物联网 +3.04%/+5.1亿；涨停 电网设备×1",
    "pos": [
     "上游 煤/风/光 → 中游 电网调度 → 下游 工商业"
    ],
@@ -601,6 +577,7 @@
     "物流"
    ],
    "arrow": "利多",
+   "verify": "无对应板块数据（可能今日未发酵）",
    "stk": [
     [
      "000905",
@@ -644,7 +621,6 @@
     ]
    ],
    "fgn": 0,
-   "verify": "无对应板块数据（可能今日未发酵）",
    "pos": [
     "中游 流通"
    ],
@@ -666,6 +642,7 @@
     "机器人"
    ],
    "arrow": "利多",
+   "verify": "机器人执行器概念 +3.91%/+6.7亿",
    "stk": [
     [
      "002050",
@@ -709,7 +686,6 @@
     ]
    ],
    "fgn": 0,
-   "verify": "机器人执行器概念 +3.91%/+6.7亿",
    "pos": [
     "上游 减速器/丝杠/电机 → 中游 本体 → 下游 场景"
    ],
@@ -733,6 +709,7 @@
     "电源设备"
    ],
    "arrow": "利多",
+   "verify": "液冷概念 +2.75%/+59.9亿",
    "stk": [
     [
      "000977",
@@ -776,78 +753,11 @@
     ]
    ],
    "fgn": 0,
-   "verify": "液冷概念 +2.75%/+59.9亿",
    "pos": [
     "上游 电力/冷却 → 中游 服务器/芯片 → 下游 云厂"
    ],
    "link": [
     "云厂 capex→服务器/电力设备；电力是新的瓶颈环节"
-   ],
-   "pushed": false
-  },
-  {
-   "grp": "R16",
-   "lvl": "B",
-   "t": "12:24",
-   "t2": "12:24",
-   "n": 1,
-   "theme": "油气",
-   "head": "【外盘·Reuters】中东忧虑推动油价突破 90 美元，印度股市下跌",
-   "txt": "【外盘·Reuters】中东忧虑推动油价突破 90 美元，印度股市下跌",
-   "ind": [
-    "油气开采",
-    "油服"
-   ],
-   "arrow": "双向",
-   "stk": [
-    [
-     "601857",
-     "中国石油",
-     -0.54
-    ],
-    [
-     "600028",
-     "中国石化",
-     -0.33
-    ],
-    [
-     "600938",
-     "中国海油",
-     0.99
-    ],
-    [
-     "600256",
-     "广汇能源",
-     1.25
-    ],
-    [
-     "600803",
-     "新奥股份",
-     -0.78
-    ],
-    [
-     "603619",
-     "中曼石油",
-     3.66
-    ],
-    [
-     "600583",
-     "海油工程",
-     0.26
-    ],
-    [
-     "600968",
-     "海油发展",
-     0.22
-    ]
-   ],
-   "fgn": 1,
-   "verify": "无对应板块数据（可能今日未发酵）",
-   "pos": [
-    "上游 开采 → 中游 油服/炼化 → 下游 化工"
-   ],
-   "link": [
-    "油价↑→上游利润/油服资本开支↑，化工成本端↑"
    ],
    "pushed": false
   },
@@ -865,6 +775,7 @@
     "CXO"
    ],
    "arrow": "利多",
+   "verify": "无对应板块数据（可能今日未发酵）",
    "stk": [
     [
      "600276",
@@ -903,7 +814,6 @@
     ]
    ],
    "fgn": 0,
-   "verify": "无对应板块数据（可能今日未发酵）",
    "pos": [
     "上游 原料/CDMO → 中游 药企 → 下游 医保/商保"
    ],
@@ -925,6 +835,7 @@
     "风电"
    ],
    "arrow": "利多",
+   "verify": "涨停 风电设备×2；风电概念 +1.74%/+14.8亿",
    "stk": [
     [
      "002202",
@@ -968,7 +879,6 @@
     ]
    ],
    "fgn": 0,
-   "verify": "涨停 风电设备×2；风电概念 +1.74%/+14.8亿",
    "pos": [
     "上游 玻纤/叶片/铸锻件 → 中游 整机 → 下游 运营"
    ],
@@ -994,7 +904,6 @@
   "11:55｜贵州：大力实施“数据赋能人工智能”行动 财联社1月1日电，贵州省人民政府办公厅近日印发《贵州省巩固拓展经济稳中向好的若干政策举措》，其中提出，支持企业加快“智改数转”。支持实施一批",
   "11:56｜贵州：加快“六张网”项目规划建设 财联社1月1日电，贵州省人民政府办公厅近日印发《贵州省巩固拓展经济稳中向好的若干政策举措》，其中提出，加快“六张网”项目规划建设。安排省级专项资金",
   "12:15｜铁路12306优化候补购票功能 新增夜间兑现、预填转候补等 财联社1月1日电，近期，铁路12306系统优化了候补购票功能，新增“接受夜间兑现和通知”自主选项和“关联候补订单”“预填",
-  "12:34｜浙江三门核电“华龙一号”机组建设全面铺开 财联社1月1日电，今天，中核集团浙江三门核电6号机组顺利浇筑核岛第一罐混凝土，标志着三门核电三期工程建设全面铺开。三门核电三期工程6号机组",
-  "09:05｜【外盘·Reuters】人工智能蓬勃发展，韩国出口创半个多世纪以来最佳表现"
+  "12:34｜浙江三门核电“华龙一号”机组建设全面铺开 财联社1月1日电，今天，中核集团浙江三门核电6号机组顺利浇筑核岛第一罐混凝土，标志着三门核电三期工程建设全面铺开。三门核电三期工程6号机组"
  ]
 }
