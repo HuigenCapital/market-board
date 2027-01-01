@@ -1,128 +1,7 @@
 {
  "date": "2027-01-01",
  "updated": "09:43",
- "total": 30,
- "clusters": 7,
- "unmatched": 6,
- "sig": "[[{\"arrow\": \"双向\", \"fgn\": 2, \"grp\": \"R3\", \"head\": \"特朗普将加拿大汽车关税上调至35% 财联社1月1日电，美国总统特朗普于当地时间2026年12月31日签署总统公告，正式调整对加拿大汽车及零部件的关税，具体内容包括：将原产于加拿大的乘用车及核心汽车零部件的进口关税从25%\", \"ind\": [\"出口链\", \"纺织服装\", \"家电\"], \"link\": [\"加征→出口毛利压缩；我国自主调整税目多为进口暂定税率→利好进口原料用户，需看清单\"], \"lvl\": \"S\", \"n\": 4, \"pos\": [\"下游出口（成本/订单转移）\"], \"pushed\": false, \"stk\": [[\"600448\", \"华纺股份\", 1.66], [\"000726\", \"鲁  泰Ａ\", 0.33], [\"603558\", \"健盛集团\", 1.68], [\"002083\", \"孚日股份\", -0.5], [\"002705\", \"新宝股份\", 1.27], [\"002444\", \"巨星科技\", 1.44], [\"603338\", \"浙江鼎力\", 0.07], [\"603129\", \"春风动力\", 1.29]], \"t\": \"08:11\", \"t2\": \"07:22\", \"theme\": \"关税\", \"txt\": \"特朗普将加拿大汽车关税上调至35% 财联社1月1日电，美国总统特朗普于当地时间2026年12月31日签署总统公告，正式调整对加拿大汽车及零部件的关税，具体内容包括：将原产于加拿大的乘用车及核心汽车零部件的进口关税从25%提高至‌35%‌。此税率低于此前威胁的50%，但仍显著高于《美墨加协定》（USMCA）原有的零关税待遇。对于符合USMCA条件的车辆，35%的关税仅适用于‌非美国制造‌的价值部分。进口商可申报扣除在美国本土生产的零部件、子组件以及符合条件的美国钢铁、铝、铜和半导体价值。承诺扩大美国本土产能并获得批准的企业，可享受更优惠的关税待遇，综合税率可降至‌10%‌，或对非美国含量部分征收20%的关税。新关税将在美国商务部于《联邦公报》发布通知后的一周内生效，最迟不超过通知发布后一周。‌‌ （第一财经） 加拿大总理回应美加征汽车关税：毫无正当理由 当地时间2026年12月31日，针对美国宣布将加拿大产乘用车及核心汽车零部件附加关税提高至35%，加拿大总理马克·卡尼表态称，美方这些关税措施完全缺乏正当理由，且直接违反了美国在《加拿大-美国-墨西哥协定》项下的义务。卡尼表示，加拿大方面正在认真评估美国这些新的关税举措。卡尼称，如果这些关税付诸实施，加方“将毫不犹豫地采取相应行动，以保护加拿大工人和企业”。美方当天在2025年3月启动的“232条款”汽车及零部件关税框架下签署公告，称\", \"verify\": \"无对应板块数据（可能今日未发酵）\"}, {\"arrow\": \"双向\", \"fgn\": 2, \"grp\": \"GEO\", \"head\": \"刚果（金）政府与反政府联盟同意人道主义停火 财联社1月1日电，刚果（金）政府12月31日发布声明说，刚政府与反政府政治军事联盟“国家重建阵线”同意实施为期一个月的人道主义停火。声明说，停火将于刚果（金）东部时间31日22\", \"ind\": [\"军工\", \"油气\", \"黄金\", \"航运\", \"镍\", \"钴\", \"有色金属\"], \"link\": [\"风险溢价↑→军工/黄金↑、原油与运价↑；对制造业成本与风险偏好是逆风\", \"供应扰动→镍价↑→三元前驱体/不锈钢成本↑；钴价联动\"], \"lvl\": \"B\", \"n\": 7, \"pos\": [\"事件驱动（不落产业链，属风险溢价）\", \"上游资源（古巴镍钴，全球储量约 5%，Moa 镍矿）\"], \"pushed\": false, \"stk\": [[\"600760\", \"中航沈飞\", 2.3], [\"000768\", \"中航西飞\", 1.2], [\"600893\", \"航发动力\", 2.11], [\"600038\", \"中直股份\", 2.14], [\"600150\", \"中国船舶\", 1.44], [\"000519\", \"中兵红箭\", 2.84], [\"600435\", \"北方导航\", 2.03], [\"600967\", \"内蒙一机\", 2.89]], \"t\": \"07:30\", \"t2\": \"09:36\", \"theme\": \"地缘冲突/军事打击＋古巴/镍钴供应\", \"txt\": \"刚果（金）政府与反政府联盟同意人道主义停火 财联社1月1日电，刚果（金）政府12月31日发布声明说，刚政府与反政府政治军事联盟“国家重建阵线”同意实施为期一个月的人道主义停火。声明说，停火将于刚果（金）东部时间31日22时生效，为期一个月，经双方同意可延长。停火期间，双方将为受冲突影响地区的人道主义援助提供便利，保障人员及物资自由通行。 胡塞武装媒体：沙特空袭也门塞利夫港致4人死亡 财联社1月1日电，也门胡塞武装控制的马西拉电视台12月31日报道称，沙特阿拉伯当天两次空袭也门西部荷台达省塞利夫港，造成至少4人死亡、11人受伤。报道称，沙特当天还空袭拉赫季省南部一处临时住所，造成包括妇女和儿童在内8人死亡。胡塞武装军事发言人叶海亚·萨雷亚同日称，沙特在过去24小时内对包括也门首都萨那在内的多个目标发动206次空袭。2014年，胡塞武装夺取萨那，也门政府被迫迁至南部城市亚丁。2015年，沙特主导的多国联军介入也门冲突，支持也门政府打击胡塞武装。近期，沙特与胡塞武装互袭力度增强。 伊朗多地跨年夜传出爆炸声 美军否认对伊朗发动袭击 财联社1月1日电，据媒体援引美国中央司令部（CENTCOM）消息人士报道，针对伊朗南部多地于跨年夜传出爆炸声的消息，美军方面已明确否认对伊朗发动了任何军事袭击。此前，伊朗南部阿巴斯港、格什姆岛及中部伊斯法罕等地接连传出爆炸声，伊朗国家电视台随后亦否认阿巴斯港机场\", \"verify\": \"涨停 军工电子×3；军工 +2.66%/+51.5亿；黄金概念 +2.69%/+52.9亿；航运概念 +0.64%/-2.5亿；有色金属 +4.26%/+51.4亿\"}, {\"arrow\": \"双向\", \"fgn\": 0, \"grp\": \"FED\", \"head\": \"据媒体报道，富士通将从2027财年起在5年内向量子领域投资3000亿日元。\", \"ind\": [\"出口链\"], \"link\": [\"日元加息→套息平仓→全球风险资产去杠杆\"], \"lvl\": \"B\", \"n\": 1, \"pos\": [\"宏观（汇率/套息）\"], \"pushed\": false, \"stk\": [[\"600690\", \"海尔智家\", 0.0], [\"000333\", \"美的集团\", -1.14], [\"002444\", \"巨星科技\", 1.44], [\"603129\", \"春风动力\", 1.29], [\"601058\", \"赛轮轮胎\", -0.16], [\"002984\", \"森麒麟\", 0.36]], \"t\": \"07:54\", \"t2\": \"07:54\", \"theme\": \"日本央行/日元\", \"txt\": \"据媒体报道，富士通将从2027财年起在5年内向量子领域投资3000亿日元。\", \"verify\": \"无对应板块数据（可能今日未发酵）\"}, {\"arrow\": \"利多\", \"fgn\": 0, \"grp\": \"R15\", \"head\": \"英国家庭能源价格上限上调26% 约2000万户家庭受影响 财联社1月1日电，英国能源监管机构设定的新一季度家庭能源价格上限正式生效，较上一季度上调26%，预计约2000万户家庭将受到影响。根据英国天然气和电力市场办公室此\", \"ind\": [\"电力\", \"电网设备\"], \"link\": [\"负荷/交易电量↑→容量电价与电网投资→设备（变压器/开关）订单\"], \"lvl\": \"B\", \"n\": 1, \"pos\": [\"上游 煤/风/光 → 中游 电网调度 → 下游 工商业\"], \"pushed\": false, \"stk\": [[\"600406\", \"国电南瑞\", 0.6], [\"000400\", \"许继电气\", 0.23], [\"600312\", \"平高电气\", 0.16], [\"002028\", \"思源电气\", 2.22], [\"600089\", \"特变电工\", 2.67], [\"600550\", \"保变电气\", 2.28], [\"601179\", \"中国西电\", 1.32], [\"601567\", \"三星电气\", 0.9]], \"t\": \"08:39\", \"t2\": \"08:39\", \"theme\": \"电力/电网\", \"txt\": \"英国家庭能源价格上限上调26% 约2000万户家庭受影响 财联社1月1日电，英国能源监管机构设定的新一季度家庭能源价格上限正式生效，较上一季度上调26%，预计约2000万户家庭将受到影响。根据英国天然气和电力市场办公室此前发布的公告，2027年1月1日至3月31日，英国家庭用电和用气年化费用上限将从此前的1723英镑升至2166英镑，上调443英镑。英国能源监管机构表示，中东地区持续冲突导致国际天然气价格上涨，是此次能源价格上限大幅上调的主要原因。英国天然气和电力市场办公室每三个月调整一次能源价格上限。此次调整正值英国冬季能源消费高峰，为缓解能源价格上涨带来的压力，英国政府此前宣布，将从2027年1月起向受影响家庭提供补助。\", \"verify\": \"电力物联网 +3.04%/+5.1亿；涨停 电网设备×1\"}, {\"arrow\": \"利多\", \"fgn\": 0, \"grp\": \"R42\", \"head\": \"横琴口岸单日出入境车流首破1.5万辆次 财联社1月1日电，据珠海边检总站横琴边检站消息，2026年12月31日，横琴口岸单日出入境车流突破1.5万辆次，创下口岸启用以来单日车流的历史新高。据了解，2026年以来，横琴口岸\", \"ind\": [\"港口\", \"物流\"], \"link\": [\"通关便利→口岸/物流效率，弹性有限、多为情绪\"], \"lvl\": \"B\", \"n\": 1, \"pos\": [\"中游 流通\"], \"pushed\": false, \"stk\": [[\"000905\", \"厦门港务\", 2.37], [\"600755\", \"厦门国贸\", 0.0], [\"600057\", \"厦门象屿\", -0.17], [\"002163\", \"海南发展\", 0.76], [\"603069\", \"海汽集团\", 0.71], [\"600515\", \"海南机场\", 1.44], [\"002320\", \"海峡股份\", 0.6], [\"000507\", \"珠海港\", 0.23]], \"t\": \"08:58\", \"t2\": \"08:58\", \"theme\": \"区域/自贸\", \"txt\": \"横琴口岸单日出入境车流首破1.5万辆次 财联社1月1日电，据珠海边检总站横琴边检站消息，2026年12月31日，横琴口岸单日出入境车流突破1.5万辆次，创下口岸启用以来单日车流的历史新高。据了解，2026年以来，横琴口岸车流持续高位运行。横琴边检站数据显示，2026年全年，横琴边检站共查验出入境车辆超468万辆次，同比增长34.0%，出入境车流总量位居全国口岸第三。\", \"verify\": \"无对应板块数据（可能今日未发酵）\"}, {\"arrow\": \"利多\", \"fgn\": 0, \"grp\": \"R24\", \"head\": \"特斯拉首次公开展示第三代人形机器人Optimus实际运行画面 财联社1月1日电，美国当地时间12月31日（周四），特斯拉正式发布第三代人形机器人 Optimus Gen 3（V3）的首支官方演示视频，此次亮相较公司原计划\", \"ind\": [\"机器人\"], \"link\": [\"出货量→零部件国产化（谐波/行星滚柱丝杠）先受益\"], \"lvl\": \"B\", \"n\": 1, \"pos\": [\"上游 减速器/丝杠/电机 → 中游 本体 → 下游 场景\"], \"pushed\": false, \"stk\": [[\"002050\", \"三花智控\", 5.43], [\"601689\", \"拓普集团\", 6.51], [\"603728\", \"鸣志电器\", 1.62], [\"688017\", \"绿的谐波\", 6.32], [\"002472\", \"双环传动\", 6.96], [\"003021\", \"兆威机电\", 4.3], [\"603667\", \"五洲新春\", 8.44], [\"601100\", \"恒立液压\", 3.58]], \"t\": \"09:19\", \"t2\": \"09:19\", \"theme\": \"机器人/具身智能\", \"txt\": \"特斯拉首次公开展示第三代人形机器人Optimus实际运行画面 财联社1月1日电，美国当地时间12月31日（周四），特斯拉正式发布第三代人形机器人 Optimus Gen 3（V3）的首支官方演示视频，此次亮相较公司原计划的2026年第一季度推迟了约九个月。特斯拉强调，演示中所有动作均由机器人依靠机载摄像头与本地AI算力自主完成，全程无人工远程操控。视频展示了两台机器人户外1对1足球对抗、攀爬泥泞斜坡、双机协同搬运三人座沙发，以及在“Optimus Academy”训练场进行货架分拣和掉落物自主纠错拾取等复杂动作。外观方面，第三代产品采用香槟金与银色胸部背壳，四肢与灵巧手均由黑色材料全包裹，隐藏了此前外露的机械线束。目前，特斯拉加州弗里蒙特工厂已于2026年10月启动早期生产，但该版本暂未开放销售及公布售价，马斯克预计将于2027年底开始向外部企业客户交付。\", \"verify\": \"机器人执行器概念 +3.91%/+6.7亿\"}, {\"arrow\": \"利多\", \"fgn\": 0, \"grp\": \"R23\", \"head\": \"华为乾崑智驾云端智算规模占全国2% 财联社1月1日电，记者获悉，华为乾崑智驾2026年研发投入接近200亿元，其中云端训练算力投入80亿元，云端智算规模达60 EFLOPS，约占全国智算总规模的2%。\", \"ind\": [\"算力硬件\", \"液冷\", \"电源设备\"], \"link\": [\"云厂 capex→服务器/电力设备；电力是新的瓶颈环节\"], \"lvl\": \"B\", \"n\": 1, \"pos\": [\"上游 电力/冷却 → 中游 服务器/芯片 → 下游 云厂\"], \"pushed\": false, \"stk\": [[\"000977\", \"浪潮信息\", 4.11], [\"603019\", \"中科曙光\", 2.76], [\"601138\", \"工业富联\", 1.11], [\"000938\", \"紫光股份\", 10.02], [\"688256\", \"寒武纪\", -0.24], [\"688041\", \"海光信息\", 0.87], [\"300442\", \"润泽科技\", 3.99], [\"300383\", \"光环新网\", 5.34]], \"t\": \"09:38\", \"t2\": \"09:38\", \"theme\": \"算力/数据中心\", \"txt\": \"华为乾崑智驾云端智算规模占全国2% 财联社1月1日电，记者获悉，华为乾崑智驾2026年研发投入接近200亿元，其中云端训练算力投入80亿元，云端智算规模达60 EFLOPS，约占全国智算总规模的2%。\", \"verify\": \"液冷概念 +2.75%/+59.9亿\"}], 6, 30]",
  "foreign": [
-  {
-   "ts": 1798766620,
-   "t": "01-01 09:23",
-   "src": "Bloomberg",
-   "tt": "Ricardo Martinelli, Ex-President of Panama, Convicted in Odebrecht Graft Case",
-   "u": "https://www.bloomberg.com/news/articles/2027-01-01/ricardo-martinelli-ex-president-of-panama-convicted-odebrecht-graft-case",
-   "th": "",
-   "zh": "巴拿马前总统里卡多·马丁内利因奥德布雷希特贪污案被判有罪"
-  },
-  {
-   "ts": 1798764915,
-   "t": "01-01 08:55",
-   "src": "Bloomberg",
-   "tt": "The AI Story Is Getting Weird",
-   "u": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNUUtlcmFGd1pjMHBiVzhTOExoS05lVmpKTV9oZkVweW1iNUVwZXNBdldWVkRGeXlBdm5sU0dESlUxeWpsVGRGelNVQ09RWmNmX255SGVVZnBKVjFNUFhsVll1LVRYNEIxY0JFaTdKaFRjOU9ZRHNzdThEQUlzaXdaT3FTSmdGOXJTQ1Bn?oc=5",
-   "th": "人工智能",
-   "zh": "人工智能的故事变得奇怪"
-  },
-  {
-   "ts": 1798764429,
-   "t": "01-01 08:47",
-   "src": "Reuters",
-   "tt": "Trump urges federal probes using Cold War-era law that outlawed Communist Party",
-   "u": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQMEhaWXRYdHVSUVJCSUZmb3RkSXZTR0xlakdaaVZ6dWN6ODd6SVBiV2VKTUxLdUhGUWNpZkFJTldBSnVLUFQzXzUtN18tSV95bEVqWjZtYnJNTlI1cldWclJqLXJlVWZ1Q2hXeVRWUWs0LWRkTkliNnVUYURvekRWWEpYNXhQb3AtQ196eDY1bVhDbmExeDNuWi1kb3A3RHNOSWlYYWN3YktUc1JCREREY2k1RTdKbDhLczFj?oc=5",
-   "th": "",
-   "zh": "特朗普敦促联邦调查使用冷战时期禁止共产党的法律"
-  },
-  {
-   "ts": 1798764417,
-   "t": "01-01 08:46",
-   "src": "Reuters",
-   "tt": "US stocks stumble to end 2026, down for fourth straight day",
-   "u": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPRmtUc0VsQ25MdGJUTkFKSGVWWTVZUS1lVkFDWjVFMF95ekFhSV90cGJKZUtrcmZsSDlzLVF5V2h3ZHF1STRCeEU0WS1teU9WR0I2cTd1RUNnS2NkUUdWS09BazdMTjdxUnRhWWZiTVhNTnlIcjE0azBrdW1xNDRINDE4TzVwbUkzUjNWTGZXci1OdU1ERHBJdTNiUDE4ZVlMcEJNMUtqYXJEZ3A5UXYzRi1fd2tLdTg?oc=5",
-   "th": "美股/纳指",
-   "zh": "美股2026年底跌跌撞撞，连续第四天下跌"
-  },
-  {
-   "ts": 1798763484,
-   "t": "01-01 08:31",
-   "src": "Reuters",
-   "tt": "US raises tariff on Canadian autos, intensifying trade war",
-   "u": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNQlRfZzQ5Ul9ILUZDZWNlMWt1T3RkVEdzbWVWbmZINWctUGpwa05TR2ljR3A3TklhbjUyTWlRRTZnTGtqLU1GbkRFU2VNejlCTGZmb1huRGViTEZtR3p5bHpNYmdQMVhyLVhZWE52SzZodmhvRUszQnpEVHphaUlGVkNnZi1zRXBFVkk0NFBheGdPSGtQdFo4?oc=5",
-   "th": "出口管制/实体清单",
-   "zh": "美国对加拿大汽车加征关税，贸易战加剧"
-  },
-  {
-   "ts": 1798762514,
-   "t": "01-01 08:15",
-   "src": "Reuters",
-   "tt": "China's Xi calls for peaceful Taiwan ties as Trump remarks stir concern",
-   "u": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPZjdKdVY4eDhpTDBDam9FQ3ljWXF1SWEySS0yVGxLZ2JLVmsyWElCLV9IQ3dGZTJORWhUc0FjQ25xSHE2bGUtcHZSTm9iVVNiTEhFSlRxaUR2NVU4bXY1QmgybTl0d2lkajBRdW9MbmNZZXpsZnhQdkstQnVjYWtKMXFibDNtUGpPV2dnOEdvclpfOGkwcndENjNkQmtEU1hfZGVyeUFGU2hPLUV3amtsOHBkdw?oc=5",
-   "th": "",
-   "zh": "特朗普言论引发担忧，中国习近平呼吁和平发展台湾关系"
-  },
-  {
-   "ts": 1798761660,
-   "t": "01-01 08:01",
-   "src": "Bloomberg",
-   "tt": "Burnham Pledges ‘Year of Doing’ for UK Amid Spending Crunch",
-   "u": "https://www.bloomberg.com/news/articles/2027-01-01/burnham-pledges-year-of-doing-for-uk-amid-spending-crunch",
-   "th": "",
-   "zh": "伯纳姆承诺在支出紧缩之际为英国提供“行动年”"
-  },
-  {
-   "ts": 1798760858,
-   "t": "01-01 07:47",
-   "src": "Reuters",
-   "tt": "S&P 500 advances for 2026 despite losses in final four months",
-   "u": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNU3ZyTDhjSXQ3UmVoR01JcjA0SXBLdVNrd0FrSWtTQUpCUU1qWHpBV05vT1ZpZlpjQUM3aDNkYUdfVUl2Q0lOcldSVU5PLXdHeVpWVFA5NWh6bWUtQl9mUUxwUGJKN1R5eE5DbUQ3M1A1NE4wa0ctQTNDcjRWUUxYX1dOTEV6Ml92TUUxaWdXb2lGN2ZXSHpiYS1rUDVudzQ?oc=5",
-   "th": "美股/纳指",
-   "zh": "尽管最后四个月下跌，标普 500 指数 2026 年仍上涨"
-  },
-  {
-   "ts": 1798760388,
-   "t": "01-01 07:39",
-   "src": "Reuters",
-   "tt": "Trump-backed golf course wins approval as allies rush to reshape Washington",
-   "u": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPcFFqM0RSVkJtN1lzaE96UE91QVBwd1BScWUyRE9XR09NNkhsUlpnZElzWmFBa3NwcHpUUzMzd0hUZDRiSmx6RHVidEkzMXpqSmk0NVVTQkdHUHp6empVeTVFeHZnTi1UX3BST1FtTnpxaV9aR05uSEZ2VGFFWVpjSmNEU3dXRldqUHk3R2dJNlJuUkE1MzRIUkI4R0lWNUV4LXc?oc=5",
-   "th": "",
-   "zh": "特朗普支持的高尔夫球场获得批准，盟友急于重塑华盛顿"
-  },
-  {
-   "ts": 1798760266,
-   "t": "01-01 07:37",
-   "src": "Bloomberg",
-   "tt": "Vance Silent on Cuba as Trump Interventions Loom Over 2028 Bid",
-   "u": "https://www.bloomberg.com/news/articles/2026-12-31/vance-silent-cuba-trump-interventions-2028-bid-marco-rubio",
-   "th": "",
-   "zh": "特朗普对 2028 年申奥的干预迫在眉睫，万斯对古巴保持沉默"
-  },
-  {
-   "ts": 1798759844,
-   "t": "01-01 07:30",
-   "src": "Reuters",
-   "tt": "World welcomes 2027 with fireworks and hopes for peace",
-   "u": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOc0RpUWRZQnFYUTN5ckNGdElDWGREaFFYUy1KZnJiS1JCTlBpSlJoR2Z0MUpaU2FiQnloMjFYZ0FZY2ZZbkVPQ1RfQmJOdmU0NU1SWjRibXR1a3pJYXNLYVdNcHdrZXk2amMwWWJTVXFWUmZGVS1FczRKWG1wSGowNkhXRkY3NzI5UldxVThwM0s5cVV5ajFfeA?oc=5",
-   "th": "",
-   "zh": "世界以烟火迎接2027年，寄予和平的希望"
-  },
-  {
-   "ts": 1798759754,
-   "t": "01-01 07:29",
-   "src": "Reuters",
-   "tt": "Lee Zeldin appointed acting US ambassador to the crisis-stricken UN",
-   "u": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQa185OWduNG83VWFpNGRraURCMUdVVkFxRlJ6RDhlelZWbm83VDNBOUx3RlZ2RVlRMHlmRkwyX19uUTdGbk9jV19NMzg2SV9MeFoyeTlfWmxnWUZtV3A5RDlHNThQZ1dhc1hSM2k2LTY2Rjl4V3JicFFwRFUydURyQ0VubnRZQjdSLWRHN1AtX1VOQlAxWFZwTEg1cw?oc=5",
-   "th": "",
-   "zh": "李泽尔丁被任命为美国驻陷入危机的联合国代理大使"
-  },
-  {
-   "ts": 1798759560,
-   "t": "01-01 07:26",
-   "src": "Reuters",
-   "tt": "Iran says it is ready for renewed war as Trump weighs resuming strikes",
-   "u": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQaU9LTlZxU2dmdEZLRnZBTWJ2RlgwZ1R4YllhUzV5NjRVN0tiTVZucGc5NXhtNVpkRjhOay1TOGt2S0d2MmVrdnR4ZHBtU3Iwa1F4MFN4TGY0dEdVWVdSV0I0Snh6UWxFR3c0Z1c3QzQ2R3BuYVMyWjYwN05BQlRjaE1DWE93SzQwUE42NnFFWE41ZlFtNzhUTTR3X3lJbkN6ZGx5NG9zUm4?oc=5",
-   "th": "地缘冲突/军事打击",
-   "zh": "特朗普考虑恢复打击，伊朗表示已做好重新发动战争的准备"
-  },
   {
    "ts": 1798759328,
    "t": "01-01 07:22",
@@ -130,34 +9,7 @@
    "tt": "Trump hikes Canada auto tariffs to 35%",
    "u": "https://www.cnbc.com/2026/12/31/trump-canada-auto-tariffs.html",
    "th": "出口管制/实体清单",
-   "zh": "特朗普将加拿大汽车关税提高至35%"
-  },
-  {
-   "ts": 1798758925,
-   "t": "01-01 07:15",
-   "src": "Reuters",
-   "tt": "Trump bans money transfers from US to Somalia, threatening vital lifeline",
-   "u": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOMjRoWGhuX1JyZ3ZpLTBPY2ttZGFMTUIwRmxCTko2OGYtMXU3cjc3MDVRUS12dlI3czNCWmsxRHZ3T2k2WERKZU1qYmRVZmFIQ0RZdE1iRGdVVlNBUzNiU2tzcHNEVjdHdTUwN0FDbFpnSEJWeVoyX2lKSVVxVGJGbjBzM2Q0bWlyM2JKM3BnTTZsUXRQbTEyb2VuNjUtOEZ6WjlveTIwU3FEMEJOS1dZ?oc=5",
-   "th": "",
-   "zh": "特朗普禁止从美国向索马里汇款，威胁重要生命线"
-  },
-  {
-   "ts": 1798758912,
-   "t": "01-01 07:15",
-   "src": "Bloomberg",
-   "tt": "Trump Directs Use of Cold War Law to Probe Cuba-Linked Groups",
-   "u": "https://www.bloomberg.com/news/articles/2026-12-31/trump-cold-war-law-probe-cuba-democratic-socialists-america-dsa-communist-control-act",
-   "th": "",
-   "zh": "特朗普指示使用冷战法调查与古巴有关的组织"
-  },
-  {
-   "ts": 1798758005,
-   "t": "01-01 07:00",
-   "src": "Bloomberg",
-   "tt": "How the Stock Market Crash in ’87 Led to a Marriage Proposal",
-   "u": "https://www.bloomberg.com/news/videos/2026-12-31/how-the-stock-market-crash-in-87-led-to-a-marriage-proposal",
-   "th": "",
-   "zh": "87 年股市崩盘如何导致求婚"
+   "zh": "特朗普将加拿大汽车关税上调至35%"
   },
   {
    "ts": 1798757901,
@@ -166,81 +18,228 @@
    "tt": "Trump taps EPA boss Lee Zeldin for acting UN ambassador",
    "u": "https://www.cnbc.com/2026/12/31/trump-lee-zeldin-un-ambassador.html",
    "th": "",
-   "zh": "特朗普任命美国环保局局长李泽尔丁为代理联合国大使"
+   "zh": "特朗普任命环保署署长李·泽尔丁担任代理联合国大使"
   },
   {
-   "ts": 1798757251,
-   "t": "01-01 06:47",
-   "src": "Bloomberg",
-   "tt": "Bloomberg Businessweek Daily: China Chip Response",
-   "u": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNUXlzcnU3NzNxU01XZmlDSEZqT1BpbGFsMi12d0VvcENLNEJjdHlEMkRKWU9raFJhVUZyckgzSXFucnE4aEtua25Jck1MeXNuR1RKVGxQd3JMZTNfZmJZeDJ2Q3E5TFRQV1I0WGNtVVgyQV9jd1FJaVI2VEdsMzAyQS1FbTFxY0t6Q2JUQXo2aGNOQXd3TWkzZktpeUw2bGNONWNibUE0QQ?oc=5",
-   "th": "",
-   "zh": "彭博商业周刊：中国芯片回应"
-  },
-  {
-   "ts": 1798756733,
-   "t": "01-01 06:38",
-   "src": "Reuters",
-   "tt": "Some loyal Gucci customers shun brand as company stands by CEO",
-   "u": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQdmE3eGRpZHFvWXVoNVUwam1mc0pyLTlyVjdjQ1FBbkJudXNZMHdHOG5SaVNyUlh1ZWcyQnJWT0QyTDdlVUVkRW5iSndTV25razdHOXY5TU5zcm1ZUHRNdld2Ym54UzMtRnBRUDRsaWZld3VhYnNUS3RCS25vUTdmR2tHcEN5T0NYN3FuWkV6R3U3bEFOZjB4VkdQNm8xSXk5NFlUZ0ZhemtSWDdMTW80UUYwd2Foc0Fjal9hSw?oc=5",
-   "th": "",
-   "zh": "由于公司支持首席执行官，一些忠实的古驰客户回避品牌"
-  },
-  {
-   "ts": 1798756049,
-   "t": "01-01 06:27",
-   "src": "Reuters",
-   "tt": "Cybersecurity firm Datadog says partner network issue resolved after leaked employee credentials",
-   "u": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNNGl4SGxwNllSZWk1TENmSU1EVGNGbkR5WF9tQVlRalJzdi1ZUUI4SDctV1hKcS1KdnhwaEtuZVJNaGI5SndUYmZkTGdDZlZiRDhoT2dkSml6YVNEMDFJMGM5VmZ2X1gzR2h6eGtyZy0wVHFMYXBoU0VacGZVRElZOWVOSnNuSXBfRV93eHlXdFY5aUxoaDJ3S29CRUJ6SG04UzVlSzJmZ1Vpc2QwcFl3VzY1WTNyZGU4NFNKbA?oc=5",
-   "th": "",
-   "zh": "网络安全公司 Datadog 表示，在员工凭证泄露后，合作伙伴网络问题已得到解决"
-  },
-  {
-   "ts": 1798755898,
-   "t": "01-01 06:24",
-   "src": "Reuters",
-   "tt": "Rwanda deepens role in Congo conflict despite peace push, UN report says",
-   "u": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNQ2VyMkp2OVpJVTVOLWV0TU1oZG5vOVN4NUVPaUxSVW1xaFVkVk5idGxtLXdaTXdRWTJ1SzRZd3FpTzRiZmh2REZFUVp4U2JmTzZwQVJlczMwVU1td0cxS2oyaUVQM2dfRnY0bmYyMWFvaXJ5Unh4LTBJWlVuY3k2ZnJoMTd3RU5LYXZnek9iWG9UeXV4VnJCRXpqcTdXT2FhcVFjRlp0NUZNQjBYeW1UZlJtTVFyTkl5?oc=5",
-   "th": "",
-   "zh": "联合国报告称，尽管推动和平，卢旺达仍在刚果冲突中发挥更大作用"
-  },
-  {
-   "ts": 1798755188,
-   "t": "01-01 06:13",
-   "src": "Bloomberg",
-   "tt": "Trump Cuts Auto Tariff Rate For Firms That Expand US Production",
-   "u": "https://www.bloomberg.com/news/articles/2026-12-31/trump-cuts-auto-tariff-rate-for-firms-that-expand-us-production",
-   "th": "出口管制/实体清单",
-   "zh": "特朗普降低扩大美国产量的公司的汽车关税"
-  },
-  {
-   "ts": 1798754972,
-   "t": "01-01 06:09",
-   "src": "Reuters",
-   "tt": "US intelligence has not found that Cuba is developing missiles cited by Trump, sources say",
-   "u": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNOUktZmdQSmhkaWVwa2NCY3hCYzFGaGhlNnYwSW1TN0hISGduRjBIRzNkLTVyNGU0NWNkWlAydGRsVEFYTG9SbjdoMjJsOUg5QTRqdHVZS0lRYXFjUnl5VG1PYWJ3WW5Ga0dMaFlLanFPdXRzOUduWXl6cjhIS0JIck8wOWVSdEpRZEhvcUdadEFVdHVXOGt6Zms0c2VGcWtQS3dEWXdJY3FMTzRRR29GNTk1T0RGQVkybWtaRERFcmtnR1RiVDdkNUlFajh5RU82eEtxWXJzTQ?oc=5",
+   "ts": 1798751893,
+   "t": "01-01 05:18",
+   "src": "CNBC",
+   "tt": "FAA strikes deal for potential stake in AI firm Air Space Intelligence",
+   "u": "https://www.cnbc.com/2026/12/31/faa-air-space-intelligence-deal-equity-stake.html",
    "th": "地缘冲突/军事打击",
-   "zh": "消息人士称，美国情报部门尚未发现古巴正在研发特朗普所说的导弹"
+   "zh": "美国联邦航空管理局（FAA）就收购人工智能公司Air Space Intelligence的潜在股份达成协议"
   },
   {
-   "ts": 1798754740,
-   "t": "01-01 06:05",
-   "src": "Reuters",
-   "tt": "Trump says he was briefed on Israeli intelligence that Cuban drones could target Florida estate, NBC reports",
-   "u": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNU245UlRROTFkcXZIeHJJWEFCSGx3Mi1tY0pCcHB1UFkySTB0TWhMVGtmUkVOZkhWcFRfenVKME5HNExuWXMwWjljUjQ4YjMzRDh2R1daUVB1eS05SVlGWlVyald4V29JT29rV3Y2WDJSNVZwN3FVRzNWRzJ5TWlsMjMyUVpfcUJOYkdRS1BISmhKX2ljQlNOQ2FCZENTRE1TelpfMXJCeGVFcG1iTDFxeWNTTEZKc2lQWHhxbmJCd0V0dnJVa0E?oc=5",
-   "th": "美联储/利率",
-   "zh": "据美国全国广播公司报道，特朗普表示，他已获悉以色列情报，古巴无人机可能会袭击佛罗里达州的庄园"
+   "ts": 1798751398,
+   "t": "01-01 05:09",
+   "src": "CNBC",
+   "tt": "10-year Treasury yield jumps to 5.2% to end 2026 as oil rallies on Iran report",
+   "u": "https://www.cnbc.com/2026/12/31/treasury-yields-iran-war.html",
+   "th": "",
+   "zh": "受伊朗报告提振油价影响，10年期国债收益率飙升至5.2%，直至2026年底"
   },
   {
-   "ts": 1798754120,
-   "t": "01-01 05:55",
-   "src": "Reuters",
-   "tt": "Wall St Week Ahead Jobs data could provide early 2027 jolt for US stocks",
-   "u": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPMmpyeWYySHl6UF9hNk5WZ2NZRktPLUtuQTZ0R0wycmxMSFY1c25KNmctUkFwMnE3eFBVd1pLQ1czZURyaDFsQWNWendEY19ndHRGVmh0THBSaDBYMmhQTjEzalVRaDZCUUI3YU8xcmZ0QVV3dkdWQ2V1RUZiNEZ3RFhBZ05ZejJrTVY4U3VDMmpaT1Jnd0dWNnNGX3lMdGFneWZmdUdpcVRLSkdrMndXeGJkTQ?oc=5",
+   "ts": 1798747676,
+   "t": "01-01 04:07",
+   "src": "CNBC",
+   "tt": "Oil prices post biggest annual gain in 5 years as Trump weighs renewed Iran strikes",
+   "u": "https://www.cnbc.com/2026/12/31/oil-price-trump-iran-war-2026.html",
+   "th": "地缘冲突/军事打击",
+   "zh": "随着特朗普考虑再次对伊朗发动袭击，油价录得5年来最大年度涨幅"
+  },
+  {
+   "ts": 1798745347,
+   "t": "01-01 03:29",
+   "src": "CNBC",
+   "tt": "Our top and bottom 3 stocks this year — and what the laggards need to get back on track",
+   "u": "https://www.cnbc.com/investingclub/2026/12/31/our-top-and-bottom-3-stocks-this-year-and-what-the-laggards-need-to-get-back-on-track.html",
    "th": "美股/纳指",
-   "zh": "华尔街未来一周就业数据可能会给美国股市带来 2027 年初的震动"
+   "zh": "我们今年的前三名和后三名股票——以及落后者需要做些什么才能重回正轨"
+  },
+  {
+   "ts": 1798744891,
+   "t": "01-01 03:21",
+   "src": "CNBC",
+   "tt": "Copper prices jump the most since July 2025 after Trump’s 15% tariff",
+   "u": "https://www.cnbc.com/2026/12/31/copper-prices-trump-tariff.html",
+   "th": "出口管制/实体清单",
+   "zh": "特朗普宣布征收15%关税后，铜价创2025年7月以来最大涨幅"
+  },
+  {
+   "ts": 1798739133,
+   "t": "01-01 01:45",
+   "src": "CNBC",
+   "tt": "Houthis deploy mines at oil chokepoint in southern Red Sea, Saudi military says",
+   "u": "https://www.cnbc.com/2026/12/31/houthi-mine-red-sea-saudi-arabia-iran-war.html",
+   "th": "",
+   "zh": "沙特军方称，胡塞武装在红海南部石油咽喉地带布设地雷"
+  },
+  {
+   "ts": 1798738664,
+   "t": "01-01 01:37",
+   "src": "CNBC",
+   "tt": "Hassett says cyber risks have dropped even as NSA urges faster security upgrades",
+   "u": "https://www.cnbc.com/2026/12/31/-us-ai-post-quantum-cryptography-upgrade-guidance.html",
+   "th": "",
+   "zh": "Hassett表示，即使美国国家安全局敦促更快地进行安全升级，网络风险也已下降。"
+  },
+  {
+   "ts": 1798736601,
+   "t": "01-01 01:03",
+   "src": "CNBC",
+   "tt": "China rehearsed keeping U.S. forces out of a Taiwan conflict, Pentagon says",
+   "u": "https://www.cnbc.com/2026/12/31/china-taiwan-military-us-pentagon-report.html",
+   "th": "",
+   "zh": "五角大楼称，中国演练了将美军排除在台湾冲突之外的行动"
+  },
+  {
+   "ts": 1798736525,
+   "t": "01-01 01:02",
+   "src": "CNBC",
+   "tt": "Energy investing outlook for 2027: Four themes to watch",
+   "u": "https://www.cnbc.com/2026/12/31/energy-investing-outlook-for-2027-four-themes-to-watch.html",
+   "th": "",
+   "zh": "2027年能源投资展望：值得关注的四大主题"
+  },
+  {
+   "ts": 1798734058,
+   "t": "01-01 00:20",
+   "src": "CNBC",
+   "tt": "New Medicaid work requirements are about to go into effect. Many states are not ready",
+   "u": "https://www.cnbc.com/2026/12/31/medicaid-work-requirements-eligibility.html",
+   "th": "",
+   "zh": "新的Medicaid工作要求即将生效。许多州尚未做好准备"
+  },
+  {
+   "ts": 1798730637,
+   "t": "12-31 23:23",
+   "src": "CNBC",
+   "tt": "Your boss can put $5,400 toward your student loans in 2027. Here's what to know",
+   "u": "https://www.cnbc.com/2026/12/31/employer-student-loan-repayment-benefits-2027.html",
+   "th": "",
+   "zh": "2027年，您的老板可以为您的学生贷款提供5,400美元。以下是您需要了解的信息"
+  },
+  {
+   "ts": 1798723685,
+   "t": "12-31 21:28",
+   "src": "CNBC",
+   "tt": "Nike: Just buy it — for less, says Mike Khouw",
+   "u": "https://www.cnbc.com/2026/12/31/nike-just-buy-it-for-less-says-mike-khouw.html",
+   "th": "",
+   "zh": "耐克：迈克·考说，就买吧——而且更便宜"
+  },
+  {
+   "ts": 1798720044,
+   "t": "12-31 20:27",
+   "src": "CNBC",
+   "tt": "Bombshell court ruling takes down one of crypto’s hottest trades",
+   "u": "https://www.cnbc.com/2026/12/30/bombshell-court-ruling-takes-down-one-of-cryptos-hottest-trades.html",
+   "th": "加密/稳定币",
+   "zh": "法院的爆炸性裁决叫停了加密货币领域最热门的交易之一"
+  },
+  {
+   "ts": 1798716120,
+   "t": "12-31 19:22",
+   "src": "CNBC",
+   "tt": "Wall Street's last test of 2026",
+   "u": "https://www.cnbc.com/2026/12/31/fed-reserve-minutes-jobless-claims-copper-tariff.html",
+   "th": "美股/纳指",
+   "zh": "华尔街在 2026 年的最后一次考验"
+  },
+  {
+   "ts": 1798696801,
+   "t": "12-31 14:00",
+   "src": "CNBC",
+   "tt": "Booming pharma stocks face a testing year of cheaper GLP-1s, cancer trials, and patent cliffs",
+   "u": "https://www.cnbc.com/2026/12/31/pharma-2027-obesity-drugs-cancer.html",
+   "th": "美股/纳指",
+   "zh": "蓬勃发展的医药股将面临一个充满考验的年份，包括更便宜的GLP-1药物、癌症临床试验和专利悬崖"
+  },
+  {
+   "ts": 1798687580,
+   "t": "12-31 11:26",
+   "src": "CNBC",
+   "tt": "Crypto hack losses more than tripled to a record high in 2026 with overall theft at $10 billion",
+   "u": "https://www.cnbc.com/2026/12/31/crypto-hack-losses-2026.html",
+   "th": "加密/稳定币",
+   "zh": "2026年，加密货币黑客攻击损失增加两倍多，创历史新高，总被盗金额达100亿美元"
+  },
+  {
+   "ts": 1798684973,
+   "t": "12-31 10:42",
+   "src": "CNBC",
+   "tt": "China's factory activity contracts for a third straight month",
+   "u": "https://www.cnbc.com/2026/12/31/chinas-factory-activity-contracts-for-a-third-straight-month.html",
+   "th": "",
+   "zh": "中国工厂活动连续第三个月萎缩"
+  },
+  {
+   "ts": 1798676653,
+   "t": "12-31 08:24",
+   "src": "CNBC",
+   "tt": "Inside India newsletter: Gold’s worst drop since 2013 puts India’s booming loan industry at risk",
+   "u": "https://www.cnbc.com/2026/12/31/india-gold-loan-bain-blackstone.html",
+   "th": "",
+   "zh": "Inside India通讯：黄金价格创2013年以来最大跌幅，印度蓬勃发展的贷款业面临风险"
+  },
+  {
+   "ts": 1798672394,
+   "t": "12-31 07:13",
+   "src": "CNBC",
+   "tt": "This tiny Asian country is set to be the first to fly tourists in air taxis",
+   "u": "https://www.cnbc.com/2026/12/31/sri-lanka-tourism-air-taxis-ehang-china.html",
+   "th": "",
+   "zh": "这个小小的亚洲国家将成为首个让游客乘坐空中出租车的国家"
+  },
+  {
+   "ts": 1798669299,
+   "t": "12-31 06:21",
+   "src": "CNBC",
+   "tt": "Snap agrees to pay up to $500 million in settlement with state AGs over child social media use",
+   "u": "https://www.cnbc.com/2026/12/30/snap-to-pay-up-to-500-million-in-settlement-child-social-media-use.html",
+   "th": "",
+   "zh": "Snap同意向各州总检察长支付高达5亿美元的和解金，以解决儿童使用社交媒体的问题"
+  },
+  {
+   "ts": 1798665467,
+   "t": "12-31 05:17",
+   "src": "CNBC",
+   "tt": "Short-term Treasury yields inch lower as investors assess Fed minutes",
+   "u": "https://www.cnbc.com/2026/12/30/us-treasurys-bonds-yields.html",
+   "th": "美联储/利率",
+   "zh": "随着投资者评估美联储会议纪要，短期国债收益率小幅走低"
+  },
+  {
+   "ts": 1798660069,
+   "t": "12-31 03:47",
+   "src": "CNBC",
+   "tt": "Prediction market traders are split on rate outlook for 2027",
+   "u": "https://www.cnbc.com/2026/12/30/prediction-market-traders-are-split-on-rate-outlook-for-2027.html",
+   "th": "",
+   "zh": "预测市场交易员对 2027 年利率展望存在分歧"
+  },
+  {
+   "ts": 1798659821,
+   "t": "12-31 03:43",
+   "src": "CNBC",
+   "tt": "Fed officials see more rate hikes ahead, with some open to bigger moves, minutes show",
+   "u": "https://www.cnbc.com/2026/12/30/fed-officials-see-more-rate-hikes-ahead-with-some-open-to-bigger-moves-minutes-show.html",
+   "th": "美联储/利率",
+   "zh": "会议纪要显示，美联储官员认为未来将有更多次加息，一些官员倾向于更大幅度的加息。"
+  },
+  {
+   "ts": 1798655055,
+   "t": "12-31 02:24",
+   "src": "CNBC",
+   "tt": "Google says the Gemini hack was material. It hasn’t said why",
+   "u": "https://www.cnbc.com/2026/12/30/google-says-the-gemini-hack-was-material-it-hasnt-said-why.html",
+   "th": "",
+   "zh": "谷歌表示，Gemini 被黑客攻击是一件重大事件。但未说明原因"
   }
  ],
+ "total": 29,
+ "clusters": 7,
+ "unmatched": 5,
  "counts": {
   "S": 1,
   "A": 0,
@@ -252,7 +251,7 @@
    "lvl": "S",
    "t": "08:11",
    "t2": "07:22",
-   "n": 4,
+   "n": 3,
    "theme": "关税",
    "head": "特朗普将加拿大汽车关税上调至35% 财联社1月1日电，美国总统特朗普于当地时间2026年12月31日签署总统公告，正式调整对加拿大汽车及零部件的关税，具体内容包括：将原产于加拿大的乘用车及核心汽车零部件的进口关税从25%",
    "txt": "特朗普将加拿大汽车关税上调至35% 财联社1月1日电，美国总统特朗普于当地时间2026年12月31日签署总统公告，正式调整对加拿大汽车及零部件的关税，具体内容包括：将原产于加拿大的乘用车及核心汽车零部件的进口关税从25%提高至‌35%‌。此税率低于此前威胁的50%，但仍显著高于《美墨加协定》（USMCA）原有的零关税待遇。对于符合USMCA条件的车辆，35%的关税仅适用于‌非美国制造‌的价值部分。进口商可申报扣除在美国本土生产的零部件、子组件以及符合条件的美国钢铁、铝、铜和半导体价值。承诺扩大美国本土产能并获得批准的企业，可享受更优惠的关税待遇，综合税率可降至‌10%‌，或对非美国含量部分征收20%的关税。新关税将在美国商务部于《联邦公报》发布通知后的一周内生效，最迟不超过通知发布后一周。‌‌ （第一财经） 加拿大总理回应美加征汽车关税：毫无正当理由 当地时间2026年12月31日，针对美国宣布将加拿大产乘用车及核心汽车零部件附加关税提高至35%，加拿大总理马克·卡尼表态称，美方这些关税措施完全缺乏正当理由，且直接违反了美国在《加拿大-美国-墨西哥协定》项下的义务。卡尼表示，加拿大方面正在认真评估美国这些新的关税举措。卡尼称，如果这些关税付诸实施，加方“将毫不犹豫地采取相应行动，以保护加拿大工人和企业”。美方当天在2025年3月启动的“232条款”汽车及零部件关税框架下签署公告，称",
@@ -262,6 +261,7 @@
     "家电"
    ],
    "arrow": "双向",
+   "verify": "无对应板块数据（可能今日未发酵）",
    "stk": [
     [
      "600448",
@@ -304,8 +304,7 @@
      1.29
     ]
    ],
-   "fgn": 2,
-   "verify": "无对应板块数据（可能今日未发酵）",
+   "fgn": 1,
    "pos": [
     "下游出口（成本/订单转移）"
    ],
@@ -319,7 +318,7 @@
    "lvl": "B",
    "t": "07:30",
    "t2": "09:36",
-   "n": 7,
+   "n": 5,
    "theme": "地缘冲突/军事打击＋古巴/镍钴供应",
    "head": "刚果（金）政府与反政府联盟同意人道主义停火 财联社1月1日电，刚果（金）政府12月31日发布声明说，刚政府与反政府政治军事联盟“国家重建阵线”同意实施为期一个月的人道主义停火。声明说，停火将于刚果（金）东部时间31日22",
    "txt": "刚果（金）政府与反政府联盟同意人道主义停火 财联社1月1日电，刚果（金）政府12月31日发布声明说，刚政府与反政府政治军事联盟“国家重建阵线”同意实施为期一个月的人道主义停火。声明说，停火将于刚果（金）东部时间31日22时生效，为期一个月，经双方同意可延长。停火期间，双方将为受冲突影响地区的人道主义援助提供便利，保障人员及物资自由通行。 胡塞武装媒体：沙特空袭也门塞利夫港致4人死亡 财联社1月1日电，也门胡塞武装控制的马西拉电视台12月31日报道称，沙特阿拉伯当天两次空袭也门西部荷台达省塞利夫港，造成至少4人死亡、11人受伤。报道称，沙特当天还空袭拉赫季省南部一处临时住所，造成包括妇女和儿童在内8人死亡。胡塞武装军事发言人叶海亚·萨雷亚同日称，沙特在过去24小时内对包括也门首都萨那在内的多个目标发动206次空袭。2014年，胡塞武装夺取萨那，也门政府被迫迁至南部城市亚丁。2015年，沙特主导的多国联军介入也门冲突，支持也门政府打击胡塞武装。近期，沙特与胡塞武装互袭力度增强。 伊朗多地跨年夜传出爆炸声 美军否认对伊朗发动袭击 财联社1月1日电，据媒体援引美国中央司令部（CENTCOM）消息人士报道，针对伊朗南部多地于跨年夜传出爆炸声的消息，美军方面已明确否认对伊朗发动了任何军事袭击。此前，伊朗南部阿巴斯港、格什姆岛及中部伊斯法罕等地接连传出爆炸声，伊朗国家电视台随后亦否认阿巴斯港机场",
@@ -333,6 +332,7 @@
     "有色金属"
    ],
    "arrow": "双向",
+   "verify": "涨停 军工电子×3；军工 +2.66%/+51.5亿；黄金概念 +2.69%/+52.9亿；航运概念 +0.64%/-2.5亿；有色金属 +4.26%/+51.4亿",
    "stk": [
     [
      "600760",
@@ -375,8 +375,7 @@
      2.89
     ]
    ],
-   "fgn": 2,
-   "verify": "涨停 军工电子×3；军工 +2.66%/+51.5亿；黄金概念 +2.69%/+52.9亿；航运概念 +0.64%/-2.5亿；有色金属 +4.26%/+51.4亿",
+   "fgn": 0,
    "pos": [
     "事件驱动（不落产业链，属风险溢价）",
     "上游资源（古巴镍钴，全球储量约 5%，Moa 镍矿）"
@@ -400,6 +399,7 @@
     "出口链"
    ],
    "arrow": "双向",
+   "verify": "无对应板块数据（可能今日未发酵）",
    "stk": [
     [
      "600690",
@@ -433,7 +433,6 @@
     ]
    ],
    "fgn": 0,
-   "verify": "无对应板块数据（可能今日未发酵）",
    "pos": [
     "宏观（汇率/套息）"
    ],
@@ -456,6 +455,7 @@
     "电网设备"
    ],
    "arrow": "利多",
+   "verify": "电力物联网 +3.04%/+5.1亿；涨停 电网设备×1",
    "stk": [
     [
      "600406",
@@ -499,7 +499,6 @@
     ]
    ],
    "fgn": 0,
-   "verify": "电力物联网 +3.04%/+5.1亿；涨停 电网设备×1",
    "pos": [
     "上游 煤/风/光 → 中游 电网调度 → 下游 工商业"
    ],
@@ -522,6 +521,7 @@
     "物流"
    ],
    "arrow": "利多",
+   "verify": "无对应板块数据（可能今日未发酵）",
    "stk": [
     [
      "000905",
@@ -565,7 +565,6 @@
     ]
    ],
    "fgn": 0,
-   "verify": "无对应板块数据（可能今日未发酵）",
    "pos": [
     "中游 流通"
    ],
@@ -587,6 +586,7 @@
     "机器人"
    ],
    "arrow": "利多",
+   "verify": "机器人执行器概念 +3.91%/+6.7亿",
    "stk": [
     [
      "002050",
@@ -630,7 +630,6 @@
     ]
    ],
    "fgn": 0,
-   "verify": "机器人执行器概念 +3.91%/+6.7亿",
    "pos": [
     "上游 减速器/丝杠/电机 → 中游 本体 → 下游 场景"
    ],
@@ -654,6 +653,7 @@
     "电源设备"
    ],
    "arrow": "利多",
+   "verify": "液冷概念 +2.75%/+59.9亿",
    "stk": [
     [
      "000977",
@@ -697,7 +697,6 @@
     ]
    ],
    "fgn": 0,
-   "verify": "液冷概念 +2.75%/+59.9亿",
    "pos": [
     "上游 电力/冷却 → 中游 服务器/芯片 → 下游 云厂"
    ],
@@ -712,7 +711,6 @@
   "08:01｜韩国12月出口较上年同期增长103.3% 财联社1月1日电，韩国12月出口较上年同期增长103.3%，预估为87.9%，前值由100.2%修正为100.3%。韩国12月进口较上年同",
   "08:16｜朱鹤新：扎实推进外汇管理改革 持续构建“四个更加”外汇管理体制机制 财联社1月1日电，中国人民银行副行长、国家外汇管理局局长在《中国外汇》发表文章指出，2027年将扎实推进外汇管理",
   "08:23｜受芯片热潮推动 韩国2026年出口额创下1.193万亿美元纪录 财联社1月1日电，受全球半导体需求强劲推动，韩国2026年出口额增长68.2%，达到创纪录的1.193万亿美元。韩国",
-  "09:40｜2026年上海港跨境电商箱量突破7.6万标箱 约为2025年的3.9倍 财联社1月1日电，12月31日，随着最后一箱跨境电商集装箱在上港集团振东码头（外高桥二期、三期码头）吊装上船",
-  "09:43｜国家统计局今年将继续组织开展劳动力调查 财联社1月1日电，国家统计局发布公告，为真实准确地监测和反映我国的就业状况，为党和政府制定就业政策、完善就业服务、保障和改善民生提供基础依据"
+  "09:40｜2026年上海港跨境电商箱量突破7.6万标箱 约为2025年的3.9倍 财联社1月1日电，12月31日，随着最后一箱跨境电商集装箱在上港集团振东码头（外高桥二期、三期码头）吊装上船"
  ]
 }
