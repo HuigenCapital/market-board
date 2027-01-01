@@ -1,6 +1,6 @@
 {
  "date": "2027-01-01",
- "updated": "22:38",
+ "updated": "22:43",
  "foreign": [
   {
    "ts": 1798801201,
@@ -190,15 +190,6 @@
    "u": "https://www.cnbc.com/2026/12/31/crypto-hack-losses-2026.html",
    "th": "加密/稳定币",
    "zh": "2026年，加密货币黑客攻击损失增加两倍多，创历史新高，总被盗金额达100亿美元"
-  },
-  {
-   "ts": 1798684973,
-   "t": "12-31 10:42",
-   "src": "CNBC",
-   "tt": "China's factory activity contracts for a third straight month",
-   "u": "https://www.cnbc.com/2026/12/31/chinas-factory-activity-contracts-for-a-third-straight-month.html",
-   "th": "",
-   "zh": "中国工厂活动连续第三个月萎缩"
   }
  ],
  "total": 120,
