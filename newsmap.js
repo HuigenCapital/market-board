@@ -6,7 +6,77 @@
       return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c];
     });
   };
-  var S = { data: null, f: 'all', names: null };
+  var S = { data: null, f: 'all', names: null, alertOn: true };
+
+  /* ---------------- 浏览器通知（与通知中心 mb_nmcfg 同步） ---------------- */
+  function loadCfg() {
+    try { var o = JSON.parse(localStorage.getItem('mb_nmcfg') || '{}') || {}; S.alertOn = o.notifyOn !== false; } catch (e) { S.alertOn = true; }
+  }
+  function saveCfg() { try { localStorage.setItem('mb_nmcfg', JSON.stringify({ notifyOn: !!S.alertOn })); } catch (e) { } }
+  function hubAlive() {
+    try { var h = +localStorage.getItem('mb_hub'); return h && (Date.now() - h) < 45000; } catch (e) { return false; }
+  }
+  function logAlert(src, title, body) {
+    try {
+      var a = JSON.parse(localStorage.getItem('mb_log') || '[]');
+      a.unshift({ t: Date.now(), s: src, ti: title, bd: body || '' });
+      localStorage.setItem('mb_log', JSON.stringify(a.slice(0, 40)));
+    } catch (e) { }
+  }
+  function paintBell() {
+    var b = $('#btn-bell'); if (!b) return;
+    if (!('Notification' in window)) { b.textContent = '🔔 不支持通知'; return; }
+    var granted = Notification.permission === 'granted';
+    var on = granted && S.alertOn;
+    if (on) { b.textContent = '🔔 已开 · 点此关闭'; b.style.borderColor = '#2b6e46'; b.title = '点击即关闭通知'; }
+    else if (granted) { b.textContent = '🔕 已关 · 点此开启'; b.style.borderColor = ''; b.title = '点击即重新开启通知'; }
+    else { b.textContent = '🔔 开启通知'; b.style.borderColor = ''; b.title = '点击授权并开启浏览器通知'; }
+  }
+  function askNotify() {
+    if (!('Notification' in window)) return;
+    var perm = Notification.permission;
+    if (perm === 'granted' && S.alertOn) { S.alertOn = false; saveCfg(); paintBell(); return; }
+    if (perm === 'granted') { S.alertOn = true; saveCfg(); paintBell(); return; }
+    if (perm === 'denied') return;
+    Notification.requestPermission().then(function (p) {
+      if (p === 'granted') { S.alertOn = true; saveCfg(); paintBell(); }
+    });
+  }
+  var lastNote = {};
+  function notifyNs(title, body, tag) {
+    if (!S.alertOn) return;
+    var now = Date.now();
+    if (tag && lastNote[tag] && now - lastNote[tag] < 300000) return;
+    if (tag) lastNote[tag] = now;
+    if (window.self === window.top && hubAlive()) return;   // 通知中心在值 → 交给她弹，避免重复
+    logAlert('news', title, body);
+    if (!('Notification' in window) || Notification.permission !== 'granted') return;
+    try { new Notification(title, { body: body || '', tag: tag || undefined, silent: false }); } catch (e) { }
+  }
+  function seenGet() { try { return JSON.parse(localStorage.getItem('mb_nmseen') || '[]') || []; } catch (e) { return []; } }
+  function seenSet(a) { try { localStorage.setItem('mb_nmseen', JSON.stringify(a.slice(0, 400))); } catch (e) { } }
+  function checkAlerts(d) {
+    loadCfg();
+    var fresh = false;
+    try { fresh = localStorage.getItem('mb_nmseen') == null; } catch (e) { }
+    var seen = seenGet(), has = {};
+    seen.forEach(function (k) { has[k] = 1; });
+    var day = String(d.date || ''), added = [];
+    (d.items || []).forEach(function (it) {
+      var k = day + '|' + it.grp + '|' + it.lvl;
+      if (has[k]) return;
+      has[k] = 1; added.push(k);
+      if (fresh) return;                       // 首次打开只登记不弹，避开历史簇
+      var n = +it.n || 0;
+      if (it.lvl === 'S' || (it.lvl === 'A' && n >= 3)) {
+        var body = String(it.head || '');
+        if (it.verify) body += '｜盘面 ' + it.verify;
+        notifyNs((it.lvl === 'S' ? '新闻 S 级 · ' : '新闻 A 级 · ') + (it.theme || it.grp), body, 'nm-' + k);
+      }
+    });
+    if (added.length) seenSet(added.concat(seen).slice(0, 400));
+    paintBell();
+  }
 
   function clock() {
     var d = new Date(), p = function (n) { return n < 10 ? '0' + n : '' + n; };
@@ -178,6 +248,7 @@
       if (!r.ok) throw new Error('http ' + r.status);
       S.data = await r.json();
       await loadNames();
+      checkAlerts(S.data);
       render();
       var _i = $('#nm-win'); if (_i) _i.value = watchSet().join(',');
     } catch (e) {
@@ -191,6 +262,13 @@
     document.querySelectorAll('.nm-bar .tab').forEach(function (x) { x.classList.remove('on'); });
     b.classList.add('on'); S.f = b.getAttribute('data-f'); render();
   });
+
+  var _bell = $('#btn-bell');
+  if (_bell) _bell.addEventListener('click', askNotify);
+  window.addEventListener('storage', function (ev) {
+    if (ev.key === 'mb_nmcfg' || ev.key === 'mb_hub') { loadCfg(); paintBell(); }
+  });
+  loadCfg(); paintBell();
 
   clock(); setInterval(clock, 1000);
   load();

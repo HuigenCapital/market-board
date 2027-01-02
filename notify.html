@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>金融动态看板 · 通知中心</title>
-<link rel="stylesheet" href="style.css?v=202612282322">
+<link rel="stylesheet" href="style.css?v=202701021930">
 <style>
 .ny-box{display:flex;flex-direction:column;gap:10px}
 .ny-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -17,6 +17,7 @@
 .ny-it .sd{flex:0 0 44px;font-size:11px;padding:1px 5px;border-radius:4px;text-align:center}
 .ny-it .sd.s{color:#7aa7ff}
 .ny-it .sd.f{color:#f0b64a}
+.ny-it .sd.n{color:#a78bfa}
 .ny-it .ti{font-weight:600;color:#e5e7eb}
 .ny-it .bd{color:#9aa4b2;background:none}
 .ny-frames{position:absolute;left:-9999px;top:-9999px;width:1280px;height:900px;overflow:hidden;opacity:0;pointer-events:none}
@@ -33,13 +34,14 @@
 
 <main>
   <section class="card">
-    <div class="card-h">🔔 统一通知（股票 + 期货） <span class="hint">开着本页即可，不用守着股票页/期货页</span></div>
+    <div class="card-h">🔔 统一通知（股票 + 期货 + 新闻映射） <span class="hint">开着本页即可，不用守着股票页/期货页/新闻页</span></div>
     <div class="ny-box">
       <div class="ny-row">
         <button class="btn ny-big" id="ny-btn">🔔 开启通知</button>
         <span class="ny-state" id="ny-state">—</span>
         <label class="ny-row" style="gap:4px;font-size:12.5px;color:#9aa4b2"><input type="checkbox" id="ny-stock"> 股票</label>
         <label class="ny-row" style="gap:4px;font-size:12.5px;color:#9aa4b2"><input type="checkbox" id="ny-fut"> 期货</label>
+        <label class="ny-row" style="gap:4px;font-size:12.5px;color:#9aa4b2"><input type="checkbox" id="ny-news"> 新闻映射</label>
       </div>
       <div class="ny-live" id="ny-live">等待初始化…</div>
       <div class="hint">
@@ -58,10 +60,11 @@
 <div class="ny-frames" aria-hidden="true">
   <iframe id="ny-f-stock" src="index.html" title="stock"></iframe>
   <iframe id="ny-f-fut" src="fut_live.html" title="futures"></iframe>
+  <iframe id="ny-f-news" src="newsmap.html" title="newsmap"></iframe>
 </div>
 
-<script src="nav.js?v=202612282322"></script>
-<script src="notify.js?v=202612282322"></script>
-<script src="widget.js?v=202612282322"></script>
+<script src="nav.js?v=202701021930"></script>
+<script src="notify.js?v=202701021930"></script>
+<script src="widget.js?v=202701021930"></script>
 </body>
 </html>
